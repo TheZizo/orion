@@ -10,24 +10,24 @@ import { ConstellationLeadershipGrid } from '@/components/about/ConstellationLea
 import { OperationalPillarsObservatory } from '@/components/about/OperationalPillarsObservatory';
 
 export const metadata: Metadata = {
-  title: 'About Orion — Origin, Capacity & Leadership',
+  title: 'About Us — Debrecen Erasmus+ Youth Group',
   description:
-    'Official profile of Orion Fiatalok Informális Csoportja (Orion Informal Group of Young People) in Debrecen, Hungary: dual hosting and sending mandate, four operational pillars, and founding leadership team.',
+    'Meet Orion Fiatalok Informális Csoportja (Orion Informal Group of Young People) in Debrecen: our dual hosting and sending mandate, four operational pillars, and founding team.',
   alternates: {
     canonical: '/about',
   },
   openGraph: {
-    title: 'About Orion — Origin, Capacity & Leadership — Orion',
+    title: 'About Us — Debrecen Erasmus+ Youth Group — Orion',
     description:
-      'Official profile of Orion Fiatalok Informális Csoportja (Orion Informal Group of Young People) in Debrecen, Hungary: dual hosting and sending mandate, four operational pillars, and founding leadership team.',
+      'Meet Orion Fiatalok Informális Csoportja (Orion Informal Group of Young People) in Debrecen: our dual hosting and sending mandate, four operational pillars, and founding team.',
     url: '/about',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'About Orion — Origin, Capacity & Leadership — Orion',
+    title: 'About Us — Debrecen Erasmus+ Youth Group — Orion',
     description:
-      'Official profile of Orion Fiatalok Informális Csoportja (Orion Informal Group of Young People) in Debrecen, Hungary: dual hosting and sending mandate, four operational pillars, and founding leadership team.',
+      'Meet Orion Fiatalok Informális Csoportja (Orion Informal Group of Young People) in Debrecen: our dual hosting and sending mandate, four operational pillars, and founding team.',
   },
 };
 
@@ -212,7 +212,7 @@ export default function AboutPage() {
                 </div>
                 <h3 className="type-h3 text-2xl text-[#F8F9FA]">Sending across Europe</h3>
                 <p className="type-body text-[rgba(248,249,250,0.82)] leading-relaxed">
-                  Partnering actively with European youth organizations to send young residents abroad, providing arrival preparation and mentoring so participants who might otherwise miss out travel with confidence.
+                  Partnering actively with youth organisations to send young residents living in Hungary abroad, regardless of citizenship, providing arrival preparation and mentoring so participants who might otherwise miss out travel with confidence.
                 </p>
               </div>
               <div className="border-t border-[rgba(248,249,250,0.14)] pt-4 text-xs text-[rgba(248,249,250,0.78)]">
@@ -269,7 +269,7 @@ export default function AboutPage() {
                 Partner with Orion or join an upcoming exchange
               </h2>
               <p className="type-body text-[rgba(248,249,250,0.78)]">
-                We collaborate with European youth organizations on KA152 and KA2 mobilities and welcome first-time participants across our open calls.
+                We collaborate with youth organisations on KA152 and KA2 mobilities and welcome first-time participants across our open calls.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4 shrink-0">

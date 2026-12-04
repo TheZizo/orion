@@ -5,24 +5,24 @@ import { MotionTrailDivider } from '@/components/motifs/MotionTrailDivider';
 import { InstitutionalDossier } from '@/components/partners/InstitutionalDossier';
 
 export const metadata: Metadata = {
-  title: 'Partner With Us — Consortium & Mobility Inquiries',
+  title: 'Erasmus+ Partner in Hungary — KA1 & KA2 Consortia',
   description:
-    'Partner with Orion Fiatalok Informális Csoportja in Debrecen, Hungary for Erasmus+ KA1 Youth Exchanges, youth worker mobilities, and KA2 cooperation partnerships.',
+    'Partner with Orion Fiatalok Informális Csoportja in Debrecen, Hungary for Erasmus+ KA1 Youth Exchanges, youth worker mobilities, and KA2 collaborations.',
   alternates: {
     canonical: '/partners',
   },
   openGraph: {
-    title: 'Partner With Us — Consortium & Mobility Inquiries — Orion',
+    title: 'Erasmus+ Partner in Hungary — KA1 & KA2 Consortia — Orion',
     description:
-      'Partner with Orion Fiatalok Informális Csoportja in Debrecen, Hungary for Erasmus+ KA1 Youth Exchanges, youth worker mobilities, and KA2 cooperation partnerships.',
+      'Partner with Orion Fiatalok Informális Csoportja in Debrecen, Hungary for Erasmus+ KA1 Youth Exchanges, youth worker mobilities, and KA2 collaborations.',
     url: '/partners',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Partner With Us — Consortium & Mobility Inquiries — Orion',
+    title: 'Erasmus+ Partner in Hungary — KA1 & KA2 Consortia — Orion',
     description:
-      'Partner with Orion Fiatalok Informális Csoportja in Debrecen, Hungary for Erasmus+ KA1 Youth Exchanges, youth worker mobilities, and KA2 cooperation partnerships.',
+      'Partner with Orion Fiatalok Informális Csoportja in Debrecen, Hungary for Erasmus+ KA1 Youth Exchanges, youth worker mobilities, and KA2 collaborations.',
   },
 };
 
@@ -33,7 +33,7 @@ export default function PartnersPage() {
         className="!border-b-0"
         eyebrow="Consortium & mobility inquiries"
         title="Partner with Orion Fiatalok Informális Csoportja"
-        lead="Direct Erasmus+ KA1 and KA2 consortium coordination for European youth NGOs, grassroots collectives, and educational initiatives."
+        lead="Direct Erasmus+ KA1 and KA2 consortium coordination for youth NGOs, grassroots collectives, and educational initiatives."
         aside={
           <div className="bg-[#111D3B]/65 backdrop-blur-md border border-[rgba(248,249,250,0.14)] border-t-[rgba(248,249,250,0.22)] p-5 text-xs text-[rgba(248,249,250,0.85)] space-y-2 tabular-nums">
             <div className="font-semibold text-[#F8F9FA]">Consortium Desk</div>

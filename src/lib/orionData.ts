@@ -51,8 +51,8 @@ export const SEED_OPEN_CALLS: OpenCall[] = [
     title: 'The Financial Blueprint — Erasmus+ Youth Exchange',
     actionType: 'Youth Exchange',
     country: 'Hungary',
-    city: 'Location TBA',
-    venue: 'Location TBA, Hungary',
+    city: 'Eastern Hungary',
+    venue: 'Eastern Hungary (exact venue shared upon selection)',
     coordinates: { lat: 47.53, lng: 21.62 },
     startDate: '2027-03-01',
     endDate: '2027-03-09',
@@ -64,7 +64,7 @@ export const SEED_OPEN_CALLS: OpenCall[] = [
     emotionalPayoff:
       'Gain practical financial clarity, budgeting habits, and cross-cultural friendships at Orion’s hosted Youth Exchange in Hungary.',
     summary:
-      'Hosted by Orion Fiatalok Informális Csoportja in Hungary in March 2027 (Location TBA). Bringing together 32 young people aged 18–26 across Hungary, Romania, Spain, and Czechia (with 50% fewer opportunities inclusion) across 9 activity days exploring banking realities, AI budgeting tools, anti-fraud awareness, and collaborative financial booklet publishing.',
+      'Hosted by Orion Fiatalok Informális Csoportja in Eastern Hungary in March 2027. Bringing together 32 young people aged 18–26 across Hungary, Romania, Spain, and Czechia (with 50% fewer opportunities inclusion) across 9 activity days exploring banking realities, AI budgeting tools, anti-fraud awareness, and collaborative financial booklet publishing.',
     dailyExperience: [
       {
         label: 'Phase 1: Foundations & Group Cohesion',
@@ -79,7 +79,7 @@ export const SEED_OPEN_CALLS: OpenCall[] = [
       {
         label: 'Phase 3: Co-Creation & Dissemination',
         description:
-          'Co-designing a practical Financial Booklet in Canva, interactive financial quizzes, DEOR dissemination plans, and 360° evaluation.',
+          'Co-designing a practical Financial Booklet in Canva, interactive financial quizzes, local sharing plans, and 360° evaluation.',
       },
     ],
     travelReimbursement: [],
@@ -87,8 +87,8 @@ export const SEED_OPEN_CALLS: OpenCall[] = [
     reimbursementNotes:
       '100% of accommodation, meals, and educational activities funded by Erasmus+. Travel reimbursed per official Erasmus+ standards upon submission of original tickets.',
     eligibility: [
-      'Young people aged 18–26 resident in Hungary, Romania, Spain, or Czechia',
-      'Committed to full active attendance across all 9 activity days in Hungary (Location TBA)',
+      'Young people aged 18–26 legally residing in Hungary, Romania, Spain, or Czechia (any nationality; citizenship is not required)',
+      'Committed to full active attendance across all 9 activity days in Eastern Hungary',
       'Motivated to explore personal finance, AI budgeting tools, and cross-cultural teamwork',
       '50% of places reserved for participants facing fewer opportunities (social, economic, educational, or geographical hurdles)',
     ],
@@ -256,7 +256,7 @@ export const SEED_PROJECTS: Project[] = [
     title: 'The Financial Blueprint — Erasmus+ Youth Exchange',
     actionType: 'Youth Exchange',
     status: 'Upcoming',
-    locationLabel: 'Location TBA, Hungary',
+    locationLabel: 'Eastern Hungary (venue TBA)',
     country: 'Hungary',
     coordinates: { lat: 47.53, lng: 21.62 },
     startDate: '2027-03-01',
@@ -289,7 +289,7 @@ export const SEED_PROJECTS: Project[] = [
       {
         label: 'Activity duration',
         value: '9 days',
-        detail: 'March 2027 in Hungary (Location TBA)',
+        detail: 'March 2027 in Eastern Hungary',
       },
       {
         label: 'Target age range',
@@ -521,10 +521,10 @@ export function getAtlasNodes(): AtlasNode[] {
     kind: 'open-call',
     title: 'The Financial Blueprint — Hungary',
     coordinates: { lat: 47.53, lng: 21.62 },
-    dateLabel: 'March 2027, Location TBA, Hungary',
+    dateLabel: 'March 2027, Eastern Hungary',
     statusLabel: 'Opening soon',
     summary:
-      'Our upcoming Orion-hosted project in Hungary in March 2027 (Location TBA). Applications are not open yet—preview the mission and register early interest.',
+      'Our upcoming Orion-hosted project in Eastern Hungary in March 2027. Applications are not open yet; preview the mission and register early interest.',
     href: '/open-calls/the-financial-blueprint',
     ctaLabel: 'Preview March 2027 project',
   };

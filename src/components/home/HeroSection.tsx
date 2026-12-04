@@ -97,11 +97,6 @@ export function HeroSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           {/* Left 5 Columns: Pure Editorial Poise & Breathing Room */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex flex-wrap items-center gap-2.5 px-3.5 py-1.5 bg-[#111D3B] border border-[#1D356B] text-xs text-[#F8F9FA]">
-              <span className="w-2 h-2 rounded-full bg-[#E35619] animate-pulse" aria-hidden="true" />
-              <span>Orion Fiatalok Informális Csoportja, Debrecen</span>
-            </div>
-
             <h1 className="type-display text-[#F8F9FA] tracking-[-0.02em]">
               Spark something <span className="text-[#e35619]">bigger.</span>
             </h1>

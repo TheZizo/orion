@@ -1,24 +1,11 @@
 import React from 'react';
+import Link from 'next/link';
 import { AtlasNode } from '@/types/orion';
-import { StatusBadge, StatusBadgeValue } from '@/components/ui/StatusBadge';
-import { Button } from '@/components/ui/Button';
 
 export interface NodeInspectorProps {
   node?: AtlasNode | null;
   className?: string;
   seamless?: boolean;
-}
-
-const VALID_STATUSES: readonly StatusBadgeValue[] = [
-  'Open',
-  'Closing soon',
-  'Closed',
-  'Completed',
-  'Ongoing',
-];
-
-function isValidStatus(status: string): status is StatusBadgeValue {
-  return VALID_STATUSES.includes(status as StatusBadgeValue);
 }
 
 function getVectorFromHq(id: string): string {
@@ -54,11 +41,11 @@ function getActionType(id: string): string {
 /**
  * NodeInspector Component — Quiet Editorial Caption & Geodesic Telemetry
  *
- * Sits below the 3D celestial orrery as a quiet, disciplined caption with NO panel,
- * NO background, and NO border:
- * - 3-cell geodesic telemetry bar (Vector from HQ, Action Type, Status)
- * - Complete untruncated mission description (<65ch)
- * - Single high-contrast action CTA
+ * Sits below the 3D celestial orrery as a soft, borderless caption with NO panel,
+ * NO background, and NO heavy border:
+ * - Airy inline geodesic telemetry strip (Vector from HQ, Action Type, Status)
+ * - Complete untruncated mission description (<60ch)
+ * - Calm inline text action link
  */
 export function NodeInspector({
   node,
@@ -67,8 +54,10 @@ export function NodeInspector({
   if (!node) {
     return (
       <aside aria-live="polite" className={`pt-2.5 text-[#F8F9FA] ${className}`.trim()}>
-        <h3 className="type-h3 text-[#F8F9FA]">Select a mission</h3>
-        <p className="type-body text-sm text-[rgba(248,249,250,0.72)] mt-1 max-w-[65ch]">
+        <h3 className="font-display text-lg font-medium text-[rgba(248,249,250,0.92)] leading-snug">
+          Select a mission
+        </h3>
+        <p className="type-body text-[13px] text-[rgba(248,249,250,0.62)] leading-relaxed mt-1 max-w-[60ch]">
           Explore Orion&apos;s Debrecen core, completed Transylvanian mobilities, and upcoming hosted projects.
         </p>
       </aside>
@@ -77,74 +66,68 @@ export function NodeInspector({
 
   const vectorStr = getVectorFromHq(node.id);
   const actionTypeStr = getActionType(node.id);
+  const isEmberStatus = node.statusLabel === 'Opening soon' || node.statusLabel === 'Open';
 
   return (
     <aside
       aria-live="polite"
-      className={`pt-2.5 text-[#F8F9FA] space-y-3.5 ${className}`.trim()}
+      className={`pt-2.5 text-[#F8F9FA] space-y-2.5 ${className}`.trim()}
     >
-      {/* 3-cell structured geodesic telemetry bar */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 pb-3 border-b border-[rgba(248,249,250,0.12)]">
-        <div>
-          <span className="block text-[11px] font-medium text-[rgba(248,249,250,0.55)] font-display">
+      {/* Airy inline geodesic telemetry strip */}
+      <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 pt-1 pb-2">
+        <div className="inline-flex items-baseline gap-2">
+          <span className="text-[11px] text-[rgba(248,249,250,0.44)] font-normal">
             Vector from HQ
           </span>
-          <span className="text-xs text-[#F8F9FA] tabular-nums font-medium">
+          <span className="text-xs text-[rgba(248,249,250,0.72)] font-normal tabular-nums">
             {vectorStr}
           </span>
         </div>
-        <div>
-          <span className="block text-[11px] font-medium text-[rgba(248,249,250,0.55)] font-display">
+        <div className="inline-flex items-baseline gap-2">
+          <span className="text-[11px] text-[rgba(248,249,250,0.44)] font-normal">
             Action Type
           </span>
-          <span className="text-xs text-[#F8F9FA] font-medium">
+          <span className="text-xs text-[rgba(248,249,250,0.72)] font-normal">
             {actionTypeStr}
           </span>
         </div>
-        <div>
-          <span className="block text-[11px] font-medium text-[rgba(248,249,250,0.55)] font-display mb-1">
+        <div className="inline-flex items-baseline gap-2">
+          <span className="text-[11px] text-[rgba(248,249,250,0.44)] font-normal">
             Status
           </span>
-          {isValidStatus(node.statusLabel) ? (
-            <StatusBadge status={node.statusLabel} tone="dark" />
-          ) : (
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-normal border border-white/20 text-[#F8F9FA]">
-              <span
-                className={`w-1.5 h-1.5 rounded-full ${
-                  node.statusLabel === 'Opening soon' ? 'bg-[#E35619]' : 'bg-[#F8F9FA]'
-                }`}
-                aria-hidden="true"
-              />
-              <span>{node.statusLabel}</span>
-            </span>
-          )}
+          <span className="inline-flex items-center gap-1.5 text-xs text-[rgba(248,249,250,0.76)]">
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                isEmberStatus ? 'bg-[#E35619]' : 'bg-[rgba(248,249,250,0.55)]'
+              }`}
+              aria-hidden="true"
+            />
+            <span>{node.statusLabel}</span>
+          </span>
         </div>
       </div>
 
-      {/* Main Row: Title & Summary on Left, Action CTA on Right */}
+      {/* Main Row: Title & Summary on Left, Calm Inline Link on Right */}
       <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-4 pt-0.5">
-        <div className="space-y-1.5 max-w-xl">
-          <div className="text-xs text-[rgba(248,249,250,0.65)] font-normal tabular-nums">
+        <div className="space-y-1 max-w-xl">
+          <div className="text-[11px] text-[rgba(248,249,250,0.45)] font-normal tabular-nums">
             {node.dateLabel}
           </div>
-          <h3 className="type-h3 text-[#F8F9FA] leading-tight">
+          <h3 className="font-display text-lg font-medium text-[rgba(248,249,250,0.92)] leading-snug">
             {node.title}
           </h3>
-          <p className="type-body text-sm text-[rgba(248,249,250,0.82)] leading-relaxed max-w-[65ch]">
+          <p className="type-body text-[13px] text-[rgba(248,249,250,0.62)] leading-relaxed max-w-[60ch]">
             {node.summary}
           </p>
         </div>
 
         <div className="shrink-0 pt-1 sm:pt-0">
-          <Button
-            variant="secondary"
-            tone="dark"
-            size="sm"
+          <Link
             href={node.href}
-            className="w-full sm:w-auto text-center whitespace-nowrap"
+            className="inline-flex items-center gap-1 text-xs font-medium text-[rgba(248,249,250,0.78)] hover:text-[#E35619] underline underline-offset-4 decoration-[rgba(248,249,250,0.28)] hover:decoration-[#E35619] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F8F9FA]"
           >
             {node.ctaLabel}
-          </Button>
+          </Link>
         </div>
       </div>
     </aside>

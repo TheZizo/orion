@@ -8,24 +8,24 @@ import { Container } from '@/components/ui/Container';
 import { OpenCallsDirectory } from '@/components/open-calls/OpenCallsDirectory';
 
 export const metadata: Metadata = {
-  title: 'Open Calls',
+  title: 'Open Calls — Funded Erasmus+ Youth Exchanges',
   description:
-    'Explore fully funded Erasmus+ youth exchanges and training courses. Find your next European mobility trajectory.',
+    'Explore fully funded Erasmus+ youth exchanges and training courses open to legal residents of partner countries.',
   alternates: {
     canonical: '/open-calls',
   },
   openGraph: {
-    title: 'Open Calls — Orion',
+    title: 'Open Calls — Funded Erasmus+ Youth Exchanges — Orion',
     description:
-      'Explore fully funded Erasmus+ youth exchanges and training courses. Find your next European mobility trajectory.',
+      'Explore fully funded Erasmus+ youth exchanges and training courses open to legal residents of partner countries.',
     url: '/open-calls',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Open Calls — Orion',
+    title: 'Open Calls — Funded Erasmus+ Youth Exchanges — Orion',
     description:
-      'Explore fully funded Erasmus+ youth exchanges and training courses. Find your next European mobility trajectory.',
+      'Explore fully funded Erasmus+ youth exchanges and training courses open to legal residents of partner countries.',
   },
 };
 
@@ -38,7 +38,7 @@ export default function OpenCallsPage() {
         className="!border-b-0"
         eyebrow="Open calls"
         title="Find your next trajectory."
-        lead="Explore fully funded Erasmus+ mobilities organized by Orion and accredited European partners. Every exchange is an intentional arc toward personal growth, human connection, and cross-border leadership."
+        lead="Explore fully funded Erasmus+ mobilities organised by Orion and accredited partners, open to legal residents of each project’s partner countries regardless of citizenship."
       />
       <MotionTrailDivider from="navy" to="offwhite" height={56} />
 

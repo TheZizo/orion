@@ -6,24 +6,24 @@ import { MotionTrailDivider } from '@/components/motifs/MotionTrailDivider';
 import { ProjectsArchive } from '@/components/projects/ProjectsArchive';
 
 export const metadata: Metadata = {
-  title: 'Projects Archive',
+  title: 'Projects Archive — Erasmus+ Youth Exchanges',
   description:
-    'Documented European youth mobilities organized and hosted by Orion Fiatalok Informális Csoportja from Debrecen.',
+    'A record of Erasmus+ youth exchanges organised and hosted by Orion Fiatalok Informális Csoportja from Debrecen.',
   alternates: {
     canonical: '/projects',
   },
   openGraph: {
-    title: 'Projects Archive — Orion',
+    title: 'Projects Archive — Erasmus+ Youth Exchanges — Orion',
     description:
-      'Documented European youth mobilities organized and hosted by Orion Fiatalok Informális Csoportja from Debrecen.',
+      'A record of Erasmus+ youth exchanges organised and hosted by Orion Fiatalok Informális Csoportja from Debrecen.',
     url: '/projects',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Projects Archive — Orion',
+    title: 'Projects Archive — Erasmus+ Youth Exchanges — Orion',
     description:
-      'Documented European youth mobilities organized and hosted by Orion Fiatalok Informális Csoportja from Debrecen.',
+      'A record of Erasmus+ youth exchanges organised and hosted by Orion Fiatalok Informális Csoportja from Debrecen.',
   },
 };
 
@@ -36,7 +36,7 @@ export default function ProjectsPage() {
         className="!border-b-0"
         eyebrow="Mobility archive"
         title="Past and upcoming initiatives"
-        lead="A record of European youth exchanges organized and hosted by Orion Fiatalok Informális Csoportja from Debrecen."
+        lead="A record of Erasmus+ youth exchanges organised and hosted by Orion Fiatalok Informális Csoportja from Debrecen."
       />
       <MotionTrailDivider from="navy" to="offwhite" height={56} />
 

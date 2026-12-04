@@ -11,7 +11,7 @@ const KA131_ROWS = [
 
 const KA152_ROWS = [
   { term: 'Duration', detail: '7–12 days', tabular: true },
-  { term: 'Eligibility', detail: 'Anyone aged 18–30', tabular: true },
+  { term: 'Eligibility', detail: 'Any resident aged 18–30 (any nationality)', tabular: true },
   { term: 'Cost', detail: '€0 lodging, food & workshops', tabular: true },
   { term: 'Format', detail: 'Hands-on labs, group leader', tabular: false },
 ] as const;
@@ -27,7 +27,7 @@ export function ErasmusHorizonSlider() {
         {/* Section Header */}
         <div className="max-w-3xl space-y-2.5">
           <h2 className="type-h2 text-[#0B132B]">
-            Two European paths. One is open to everyone.
+            Two Erasmus+ paths. One is open to everyone.
           </h2>
           <p className="type-body-lg text-[rgba(11,19,43,0.80)] max-w-[65ch]">
             Not a six-month university term—an Orion Youth Exchange takes a week and costs nothing.

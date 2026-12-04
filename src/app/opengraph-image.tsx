@@ -83,8 +83,8 @@ export default function OpenGraphImage() {
               maxWidth: '920px',
             }}
           >
-            An international youth initiative turning European participation
-            into memories, growth, and human connection.
+            An international youth initiative turning participation into
+            memories, growth, and human connection.
           </div>
         </div>
 
@@ -100,7 +100,7 @@ export default function OpenGraphImage() {
             color: 'rgba(248, 249, 250, 0.7)',
           }}
         >
-          <div>Debrecen, Hungary (47.53° N, 21.62° E) — Erasmus+ Youth Mobility</div>
+          <div>100% EU-Funded Erasmus+ Youth Exchanges • Debrecen, Hungary</div>
           <div style={{ color: '#E35619', fontWeight: 600 }}>orionyouth.eu</div>
         </div>
       </div>

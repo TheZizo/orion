@@ -11,21 +11,23 @@ import { PartnerBand } from '@/components/home/PartnerBand';
 
 export const metadata: Metadata = {
   description:
-    'Orion Fiatalok Informális Csoportja is an international Erasmus+ youth initiative based in Debrecen, Hungary. Explore interactive European youth exchanges, training courses, and mobility wayfinding.',
+    'Orion Fiatalok Informális Csoportja organises funded Erasmus+ youth exchanges and training courses from Debrecen, Hungary. Open to legal residents of partner countries, regardless of citizenship.',
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'Orion — Spark something bigger.',
+    title: 'Orion — Funded Erasmus+ Youth Exchanges from Debrecen, Hungary',
     description:
-      'Orion Fiatalok Informális Csoportja is an international Erasmus+ youth initiative based in Debrecen, Hungary. Explore interactive European youth exchanges, training courses, and mobility wayfinding.',
+      'Orion Fiatalok Informális Csoportja organises funded Erasmus+ youth exchanges and training courses from Debrecen, Hungary. Open to legal residents of partner countries, regardless of citizenship.',
+    siteName: 'Orion Youth',
+    locale: 'en_GB',
     url: '/',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Orion — Spark something bigger.',
+    title: 'Orion — Funded Erasmus+ Youth Exchanges from Debrecen, Hungary',
     description:
-      'Orion Fiatalok Informális Csoportja is an international Erasmus+ youth initiative based in Debrecen, Hungary. Explore interactive European youth exchanges, training courses, and mobility wayfinding.',
+      'Orion Fiatalok Informális Csoportja organises funded Erasmus+ youth exchanges and training courses from Debrecen, Hungary. Open to legal residents of partner countries, regardless of citizenship.',
   },
 };
 

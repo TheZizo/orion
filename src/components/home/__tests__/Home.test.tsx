@@ -31,13 +31,13 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
   });
 
   describe('HeroSection', () => {
-    it('renders the live telemetry pill, Space Grotesk bold headline with orange bigger (no italic serif), and CTAs', () => {
+    it('renders Space Grotesk bold headline with orange bigger (no italic serif), lead copy, and CTAs without the telemetry pill', () => {
       render(<HeroSection />);
 
-      // Live Telemetry Pill with updated name
+      // Live Telemetry Pill removed
       expect(
-        screen.getByText(/Orion Fiatalok Informális Csoportja/i)
-      ).toBeInTheDocument();
+        screen.queryByText(/Orion Fiatalok Informális Csoportja/i)
+      ).toBeNull();
 
       // Display headline
       const headline = screen.getByRole('heading', { level: 1 });

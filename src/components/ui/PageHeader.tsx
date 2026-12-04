@@ -41,6 +41,10 @@ const FIXED_STARS = [
   { x: 88, y: 40, r: 0.9, o: 0.3 },
 ];
 
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://www.orionyouth.eu'
+).replace(/\/$/, '');
+
 /**
  * PageHeader (Server Component)
  *
@@ -62,11 +66,33 @@ export function PageHeader({
   id,
   className = '',
 }: PageHeaderProps) {
+  const breadcrumbJsonLd =
+    breadcrumb && breadcrumb.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumb.map((item, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: item.label,
+            ...(item.href ? { item: `${siteUrl}${item.href}` } : {}),
+          })),
+        }
+      : null;
+
   return (
     <section
       id={id}
       className={`relative bg-[#0B132B] text-[#F8F9FA] overflow-hidden pt-16 pb-16 md:pt-24 md:pb-20 border-b border-[rgba(248,249,250,0.14)] ${className}`.trim()}
     >
+      {breadcrumbJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(breadcrumbJsonLd).replace(/</g, '\\u003c'),
+          }}
+        />
+      )}
       {/* Background celestial decoration: deterministic star dots and one thin elliptical orbit arc */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden select-none" aria-hidden="true">
         <svg

@@ -30,20 +30,20 @@ export const metadata: Metadata = {
   },
   title: {
     template: '%s — Orion',
-    default: 'Orion — Spark something bigger.',
+    default: 'Orion — Funded Erasmus+ Youth Exchanges from Debrecen, Hungary',
   },
   description: ORION_ORG.shortBoilerplate,
   openGraph: {
-    title: 'Orion — Spark something bigger.',
+    title: 'Orion — Funded Erasmus+ Youth Exchanges from Debrecen, Hungary',
     description: ORION_ORG.shortBoilerplate,
     siteName: 'Orion Youth',
-    locale: 'en_EU',
+    locale: 'en_GB',
     type: 'website',
     url: siteUrl,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Orion — Spark something bigger.',
+    title: 'Orion — Funded Erasmus+ Youth Exchanges from Debrecen, Hungary',
     description: ORION_ORG.shortBoilerplate,
   },
 };
@@ -59,7 +59,19 @@ export default function RootLayout({
     name: ORION_ORG.legalName,
     alternateName: ORION_ORG.legalNameLatin,
     url: siteUrl,
+    logo: `${siteUrl}/icon.svg`,
+    description: ORION_ORG.longBoilerplate,
     email: ORION_ORG.email,
+    areaServed: ['Hungary', 'European Union'],
+    foundingLocation: {
+      '@type': 'Place',
+      name: 'Debrecen, Hungary',
+    },
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: ORION_ORG.email,
+      contactType: 'coordination',
+    },
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Debrecen',

@@ -182,16 +182,16 @@ export function CelestialAtlas({
         return {
           ...node,
           summary:
-            'Orion Fiatalok Informális Csoportja home base in Debrecen, Hungary (Grant 2026-1-HU01-KA152-YOU-000399636).',
+            'Home base of Orion Fiatalok Informális Csoportja in Debrecen, Hungary.',
         };
       }
       if (node.id === 'call-the-financial-blueprint') {
         return {
           ...node,
           title: 'The Financial Blueprint — Hungary',
-          dateLabel: 'March 2027, Location TBA, Hungary',
+          dateLabel: 'March 2027, Eastern Hungary',
           summary:
-            'Our upcoming Orion-hosted project in Hungary in March 2027. Practical financial literacy, budgeting confidence, and real-world economic navigation skills.',
+            'An upcoming Orion-hosted exchange in Eastern Hungary exploring practical budgeting, everyday banking, and AI money tools.',
         };
       }
       if (node.id === 'project-reforest') {
@@ -200,7 +200,7 @@ export function CelestialAtlas({
           title: 'ReForest — Transylvania, Romania',
           dateLabel: 'October 11–22, 2026, Lacu Roșu Mountain Lodge, Harghita',
           summary:
-            'Ecological regeneration youth exchange in Lacu Roșu Mountain Lodge, Harghita, Romania with Asociația Agoje, AzorEarth, Youth Group Novae & Orion Fiatalok.',
+            'A 12-day ecological regeneration youth exchange in Lacu Roșu with Asociația Agoje, AzorEarth, Youth Group Novae, and Orion Fiatalok.',
         };
       }
       if (node.id === 'partner-horizon') {
@@ -209,7 +209,7 @@ export function CelestialAtlas({
           title: 'Next Horizon — Partner With Orion',
           dateLabel: 'Erasmus+ KA1 & KA2 Consortia',
           summary:
-            'Represent an international youth NGO? Partner with Orion Fiatalok Informális Csoportja for upcoming mobilities. Direct consortium inquiries to zeid@orionyouth.eu.',
+            'Open consortium partnership for European youth NGOs collaborating with Orion on upcoming Erasmus+ KA1 and KA2 mobilities.',
         };
       }
       return node;
@@ -517,7 +517,7 @@ export function CelestialAtlas({
         ref={containerRef}
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="w-full relative select-none bg-transparent lg:-mr-12 xl:-mr-16 touch-pan-y"
+        className="w-full relative select-none bg-transparent touch-pan-y"
       >
         <svg
           viewBox="0 0 740 440"
@@ -744,12 +744,12 @@ export function CelestialAtlas({
           })}
         </svg>
 
-        {/* Quiet Caption: Text Tabs Row + Editorial NodeInspector */}
-        <div className="mt-4 bg-[#111D3B]/65 backdrop-blur-md border border-[rgba(248,249,250,0.14)] border-t-[rgba(248,249,250,0.22)] px-5 py-4">
+        {/* Soft, Open, Borderless Caption: Text Tabs Row + Quiet NodeInspector */}
+        <div className="mt-3 pt-4 border-t border-[rgba(248,249,250,0.10)] bg-transparent">
           {/* Plain Text Tab Strip */}
           <div
             role="tablist"
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 pb-2 text-sm"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 pb-2.5 text-xs"
           >
             {TAB_ITEMS.map((tab) => {
               const node = allNodes.find((n) => n.id === tab.id);
@@ -766,12 +766,12 @@ export function CelestialAtlas({
                   aria-selected={isSelected}
                   onClick={() => handleSelectNode(node)}
                   onMouseEnter={() => handleSelectNode(node)}
-                  className={`pb-1 text-sm font-medium transition-colors border-b-2 rounded-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F8F9FA] ${
+                  className={`pb-1 text-xs font-medium transition-colors border-b rounded-none focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F8F9FA] ${
                     isSelected
                       ? isEmber
-                        ? 'border-[#E35619] text-[#F8F9FA]'
-                        : 'border-[#F8F9FA] text-[#F8F9FA]'
-                      : 'border-transparent text-[rgba(248,249,250,0.60)] hover:text-[#F8F9FA]'
+                        ? 'border-[#E35619] text-[rgba(248,249,250,0.92)]'
+                        : 'border-[rgba(248,249,250,0.65)] text-[rgba(248,249,250,0.92)]'
+                      : 'border-transparent text-[rgba(248,249,250,0.45)] hover:text-[rgba(248,249,250,0.78)]'
                   }`}
                 >
                   {tab.label}

@@ -38,21 +38,34 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     };
   }
 
+  const pageTitle =
+    call.status === 'Closed'
+      ? `${call.title.replace(' — Erasmus+ Youth Exchange (Completed Cohort)', '')} — Closed Call Archive`
+      : `Apply: ${call.title.replace(' — Erasmus+ Youth Exchange', '')} (${call.country})`;
+
   return {
-    title: call.title,
+    title: pageTitle,
     description: call.summary,
+    ...(call.status === 'Closed'
+      ? {
+          robots: {
+            index: false,
+            follow: true,
+          },
+        }
+      : {}),
     alternates: {
       canonical: `/open-calls/${call.slug}`,
     },
     openGraph: {
-      title: `${call.title} — Orion`,
+      title: `${pageTitle} — Orion`,
       description: call.summary,
       url: `/open-calls/${call.slug}`,
       type: 'article',
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${call.title} — Orion`,
+      title: `${pageTitle} — Orion`,
       description: call.summary,
     },
   };
@@ -67,6 +80,13 @@ export default async function OpenCallDetailPage({ params }: PageProps) {
   }
 
   const datesFormatted = formatDateRange(call.startDate, call.endDate);
+  const siteUrl = (
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://www.orionyouth.eu'
+  ).replace(/\/$/, '');
+  const cleanVenueName =
+    call.venue && !call.venue.includes('TBA')
+      ? call.venue
+      : `${call.country} (Exact venue TBA)`;
 
   const educationEventJsonLd = {
     '@context': 'https://schema.org',
@@ -75,20 +95,36 @@ export default async function OpenCallDetailPage({ params }: PageProps) {
     description: call.summary,
     startDate: call.startDate,
     endDate: call.endDate,
+    eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    image: call.slug.includes('reforest')
+      ? `${siteUrl}/images/projects/reforest-2.jpg`
+      : `${siteUrl}/opengraph-image`,
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'EUR',
+      availability:
+        call.status === 'Closed'
+          ? 'https://schema.org/SoldOut'
+          : 'https://schema.org/PreOrder',
+      url: `${siteUrl}/open-calls/${call.slug}`,
+    },
     location: {
       '@type': 'Place',
-      name: call.venue || `${call.city}, ${call.country}`,
+      name: cleanVenueName,
       address: {
         '@type': 'PostalAddress',
-        addressLocality: call.city,
+        ...(call.city && !call.city.includes('TBA')
+          ? { addressLocality: call.city }
+          : {}),
         addressCountry: call.country,
       },
     },
     organizer: {
       '@type': 'Organization',
       name: ORION_ORG.legalName,
-      url: (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.orionyouth.eu').replace(/\/$/, ''),
+      url: siteUrl,
     },
   };
 
@@ -148,6 +184,17 @@ export default async function OpenCallDetailPage({ params }: PageProps) {
           <div className="grid-orion">
             {/* Left 8 Columns: Narrative, Timeline & Logistics */}
             <div className="col-span-12 lg:col-span-8 space-y-12">
+              {call.status === 'Closed' && (
+                <div className="border-l-2 border-[#E35619] bg-white border-y border-r border-[rgba(11,19,43,0.12)] p-4 sm:p-5">
+                  <Link
+                    href={call.slug.includes('reforest') ? '/projects/reforest' : '/projects'}
+                    className="text-sm font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B132B] focus-visible:ring-offset-2"
+                  >
+                    This cohort has returned home. Explore the ReForest impact story and photo gallery
+                  </Link>
+                </div>
+              )}
+
               {/* Emotional Payoff */}
               <div className="space-y-4">
                 <p className="type-body-lg text-[#0B132B] font-medium leading-relaxed">
@@ -204,7 +251,9 @@ export default async function OpenCallDetailPage({ params }: PageProps) {
 
                   <p className="type-body text-[#0B132B]/80">
                     <strong className="text-[#0B132B] font-medium">Venue:</strong>{' '}
-                    {call.venue ?? 'Host center details provided in official Infopack'}
+                    {call.venue && !call.venue.includes('TBA')
+                      ? call.venue
+                      : `${call.country} (exact host centre details shared in the official Infopack)`}
                   </p>
                   <p className="type-caption text-[#0B132B]/70">
                     Host accommodation, full board (3 meals per day + coffee breaks), and workshop facilities are 100% funded by Erasmus+.
@@ -270,11 +319,11 @@ export default async function OpenCallDetailPage({ params }: PageProps) {
                 </div>
               </div>
 
-              {/* Partner Organizations & Themes */}
+              {/* Partner Organisations & Themes */}
               <div className="space-y-6 pt-6 border-t border-[rgba(11,19,43,0.10)]">
                 <div className="space-y-2">
                   <h3 className="type-caption font-semibold text-[#0B132B]">
-                    Partner organizations:
+                    Partner organisations:
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {call.partnerOrgs.map((org, idx) => (

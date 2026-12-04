@@ -3,32 +3,52 @@ import { Metadata } from 'next';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { MotionTrailDivider } from '@/components/motifs/MotionTrailDivider';
 import { TwoModeContactForm } from '@/components/contact/TwoModeContactForm';
+import { PARTICIPANT_FAQS } from '@/components/contact/ParticipantFaq';
 
 export const metadata: Metadata = {
-  title: 'Contact & FAQ',
+  title: 'Contact & Erasmus+ FAQ',
   description:
-    'Direct lines to Orion Fiatalok Informális Csoportja in Debrecen, Hungary. Ask questions about applying or establish formal Erasmus+ consortium partnerships.',
+    'Direct lines to Orion Fiatalok Informális Csoportja in Debrecen, Hungary. Ask questions about applying or establish Erasmus+ consortium partnerships.',
   alternates: {
     canonical: '/contact',
   },
   openGraph: {
-    title: 'Contact & FAQ — Orion',
+    title: 'Contact & Erasmus+ FAQ — Orion',
     description:
-      'Direct lines to Orion Fiatalok Informális Csoportja in Debrecen, Hungary. Ask questions about applying or establish formal Erasmus+ consortium partnerships.',
+      'Direct lines to Orion Fiatalok Informális Csoportja in Debrecen, Hungary. Ask questions about applying or establish Erasmus+ consortium partnerships.',
     url: '/contact',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact & FAQ — Orion',
+    title: 'Contact & Erasmus+ FAQ — Orion',
     description:
-      'Direct lines to Orion Fiatalok Informális Csoportja in Debrecen, Hungary. Ask questions about applying or establish formal Erasmus+ consortium partnerships.',
+      'Direct lines to Orion Fiatalok Informális Csoportja in Debrecen, Hungary. Ask questions about applying or establish Erasmus+ consortium partnerships.',
   },
 };
 
 export default function ContactPage() {
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: PARTICIPANT_FAQS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqJsonLd).replace(/</g, '\\u003c'),
+        }}
+      />
       {/* Editorial Shared PageHeader */}
       <PageHeader
         className="!border-b-0"

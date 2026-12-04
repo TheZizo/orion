@@ -11,7 +11,7 @@ describe('ErasmusHorizonSlider Component — Zero-Widget 12-Column Architectural
     expect(
       screen.getByRole('heading', {
         level: 2,
-        name: /Two European paths\. One is open to everyone\./i,
+        name: /Two Erasmus\+ paths\. One is open to everyone\./i,
       })
     ).toBeInTheDocument();
     expect(
@@ -50,7 +50,7 @@ describe('ErasmusHorizonSlider Component — Zero-Widget 12-Column Architectural
     expect(screen.getAllByText('Format')).toHaveLength(2);
 
     expect(screen.getByText('7–12 days')).toBeInTheDocument();
-    expect(screen.getByText('Anyone aged 18–30')).toBeInTheDocument();
+    expect(screen.getByText('Any resident aged 18–30 (any nationality)')).toBeInTheDocument();
     expect(screen.getByText('€0 lodging, food & workshops')).toBeInTheDocument();
     expect(screen.getByText('Hands-on labs, group leader')).toBeInTheDocument();
   });

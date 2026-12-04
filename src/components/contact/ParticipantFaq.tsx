@@ -14,7 +14,7 @@ export const PARTICIPANT_FAQS: FaqItem[] = [
   {
     question: "I've never travelled alone before — is that okay?",
     answer:
-      'Completely okay! A huge portion of Orion participants have never traveled outside their home region or flown on an airplane. We provide pre-departure preparation meetings, connect you with your national travel group so you journey together, and assign a dedicated group leader who supports you every step of the way.',
+      'Completely okay! A huge portion of Orion participants have never travelled outside their home region or flown on an airplane. We provide pre-departure preparation meetings, connect you with your national travel group so you journey together, and assign a dedicated group leader who supports you every step of the way.',
   },
   {
     question: 'Do I need to speak perfect English?',
@@ -34,7 +34,7 @@ export const PARTICIPANT_FAQS: FaqItem[] = [
   {
     question: 'Who can apply?',
     answer:
-      'Anyone legally residing in the participating countries for that specific mobility within the specified age range (usually 18–30 for Youth Exchanges, and 18+ for Training Courses). Zero prior international experience or university degree is required.',
+      'Anyone legally residing in one of the partner countries for that specific project within the listed age range (usually 18–30 for Youth Exchanges, and 18+ for Training Courses). You do not need to be a citizen of that country: international students, expats, and non-citizen residents living in Hungary or another partner country are equally eligible. No university degree or prior international experience is required.',
   },
 ];
 

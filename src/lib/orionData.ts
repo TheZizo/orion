@@ -495,10 +495,10 @@ export function getAtlasNodes(): AtlasNode[] {
     kind: 'hq',
     title: 'Orion Headquarters — Debrecen',
     coordinates: ORION_ORG.coordinates,
-    dateLabel: 'Core Anchor, Debrecen, HU',
-    statusLabel: 'HQ Anchor',
+    dateLabel: 'Youth-led group, Debrecen, Hungary',
+    statusLabel: 'Home base',
     summary:
-      'Orion Fiatalok Informális Csoportja home base in Debrecen, Hungary (Grant 2026-1-HU01-KA152-YOU-000399636).',
+      'A youth-led team in Debrecen designing and hosting fully funded Erasmus+ youth exchanges. We send local residents abroad, host international cohorts in Hungary, and build practical skills through hands-on learning.',
     href: '/about',
     ctaLabel: 'Meet our team',
   };

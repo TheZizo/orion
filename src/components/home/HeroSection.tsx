@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { CelestialAtlas } from '@/components/motifs/CelestialAtlas';
+import { HeroResponsiveShell } from '@/components/home/HeroResponsiveShell';
 
 /**
  * Deterministic celestial star-dust coordinates for hero background.
@@ -20,20 +21,45 @@ const STATIC_STAR_DUST = [
 ];
 
 /**
- * HeroSection Component — Option 2: "The Orbital System" (Editorial Sculpture)
+ * HeroSection Component — Responsive Server Component Shell
  *
  * Grounded on Midnight Navy (#0B132B) night-sky canvas.
- * Perfectly poised 12-column 5 / 7 layout:
- * - Left 5 cols: Quiet editorial statement with Eyebrow, Display headline with locked
- *   Ember Orange keyword "bigger.", verbatim lead copy, and high-contrast dual CTAs.
- * - Right 7 cols: Floating 3D Tilted Elliptical Celestial Atlas & Sleek Glass Dock.
- * - Atmospheric cosmic nebula glow radiating behind the right stage.
+ * - Mobile (< lg): Upper-right constellation sky, Horizontal Star-Track Rail, and Open-Sky Meridian Ledger.
+ * - Desktop (>= lg): 12-column 5 / 7 layout with floating 3D Tilted Elliptical Celestial Atlas & Sleek Glass Dock.
  */
 export function HeroSection() {
+  const editorialContent = (
+    <div>
+      <h1 className="font-display text-[46px] sm:text-[54px] lg:text-[64px] font-bold leading-[1.01] lg:leading-[1.05] tracking-[-0.03em] lg:tracking-[-0.02em] text-[#F8F9FA]">
+        Spark something <span className="text-[#e35619]">bigger.</span>
+      </h1>
+
+      <p className="mt-3.5 lg:mt-6 text-[15.5px] lg:text-lg text-[rgba(248,249,250,0.82)] lg:text-[rgba(248,249,250,0.85)] leading-[1.52] lg:leading-relaxed max-w-[34ch] lg:max-w-[65ch]">
+        Orion helps young people find direction, cross borders, and grow, together.
+      </p>
+
+      {/* Dual CTAs: Off-White Primary + Outline Secondary */}
+      <div className="mt-5 lg:mt-8 grid grid-cols-2 gap-3 lg:flex lg:flex-wrap lg:items-center lg:gap-4">
+        <Link
+          href="/open-calls"
+          className="inline-flex items-center justify-center bg-[#F8F9FA] text-[#0B132B] font-bold text-[14px] lg:text-base h-11 lg:h-auto px-3 lg:px-6 lg:py-3 rounded-none whitespace-nowrap hover:bg-white active:bg-zinc-200 transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
+        >
+          Explore open calls
+        </Link>
+        <Link
+          href="/partners"
+          className="inline-flex items-center justify-center border border-[rgba(248,249,250,0.24)] bg-[#111D3B]/45 lg:bg-transparent backdrop-blur-sm lg:backdrop-blur-none text-[#F8F9FA] font-semibold text-[14px] lg:text-base h-11 lg:h-auto px-3 lg:px-6 lg:py-3 rounded-none whitespace-nowrap hover:bg-[rgba(248,249,250,0.08)] hover:border-[rgba(248,249,250,0.5)] transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
+        >
+          Partner dossier
+        </Link>
+      </div>
+    </div>
+  );
+
   return (
     <section className="relative w-full bg-[#0B132B] text-[#F8F9FA] overflow-hidden">
-      {/* Deterministic Star Dust Overlay */}
-      <div className="absolute inset-0 pointer-events-none z-10" aria-hidden="true">
+      {/* Desktop-only Deterministic Star Dust Overlay */}
+      <div className="hidden lg:block absolute inset-0 pointer-events-none z-10" aria-hidden="true">
         {STATIC_STAR_DUST.map((star, idx) => (
           <span
             key={`stardust-${idx}`}
@@ -49,9 +75,9 @@ export function HeroSection() {
         ))}
       </div>
 
-      {/* Atmospheric Celestial Coordinate Graticule */}
+      {/* Desktop-only Atmospheric Celestial Coordinate Graticule */}
       <svg
-        className="pointer-events-none absolute inset-0 z-0 opacity-60 w-full h-full"
+        className="hidden lg:block pointer-events-none absolute inset-0 z-0 opacity-60 w-full h-full"
         viewBox="0 0 1440 800"
         preserveAspectRatio="xMidYMid slice"
         aria-hidden="true"
@@ -87,47 +113,13 @@ export function HeroSection() {
         </g>
       </svg>
 
-      {/* Atmospheric Cosmic Ambient Glow behind right planetary system */}
+      {/* Desktop-only Atmospheric Cosmic Ambient Glow behind right planetary system */}
       <div
-        className="pointer-events-none absolute -right-[5%] top-[10%] w-[640px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(29,53,107,0.55)_0%,rgba(227,86,25,0.08)_40%,transparent_72%)] blur-2xl z-0"
+        className="hidden lg:block pointer-events-none absolute -right-[5%] top-[10%] w-[640px] h-[460px] rounded-full bg-[radial-gradient(circle,rgba(29,53,107,0.55)_0%,rgba(227,86,25,0.08)_40%,transparent_72%)] blur-2xl z-0"
         aria-hidden="true"
       />
 
-      <div className="container-orion py-12 md:py-20 relative z-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left 5 Columns: Pure Editorial Poise & Breathing Room */}
-          <div className="lg:col-span-5 space-y-6">
-            <h1 className="type-display text-[#F8F9FA] tracking-[-0.02em]">
-              Spark something <span className="text-[#e35619]">bigger.</span>
-            </h1>
-
-            <p className="type-body-lg text-[rgba(248,249,250,0.85)] leading-relaxed max-w-[65ch]">
-              Orion helps young people find direction, cross borders, and grow, together.
-            </p>
-
-            {/* Dual CTAs: Off-White Primary (respecting single-orange budget) + Outline Secondary */}
-            <div className="pt-2 flex flex-wrap items-center gap-4">
-              <Link
-                href="/open-calls"
-                className="inline-flex items-center justify-center bg-[#F8F9FA] text-[#0B132B] font-bold text-base px-6 py-3 rounded-none hover:bg-white active:bg-zinc-200 transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
-              >
-                Explore open calls
-              </Link>
-              <Link
-                href="/partners"
-                className="inline-flex items-center justify-center border border-[rgba(248,249,250,0.25)] text-[#F8F9FA] font-semibold text-base px-6 py-3 rounded-none hover:bg-[rgba(248,249,250,0.08)] hover:border-[rgba(248,249,250,0.5)] transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
-              >
-                Partner dossier
-              </Link>
-            </div>
-          </div>
-
-          {/* Right 7 Columns: Floating 3D Celestial Sculpture & Glass Dock */}
-          <div className="lg:col-span-7 w-full">
-            <CelestialAtlas />
-          </div>
-        </div>
-      </div>
+      <HeroResponsiveShell editorialContent={editorialContent} desktopAtlas={<CelestialAtlas />} />
     </section>
   );
 }

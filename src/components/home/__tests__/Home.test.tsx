@@ -1,6 +1,6 @@
 import React from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { HeroSection } from '@/components/home/HeroSection';
 import { NextDeparture } from '@/components/home/NextDeparture';
 import { HowToApply } from '@/components/home/HowToApply';
@@ -70,6 +70,36 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
         name: /Partner dossier/i,
       })[0];
       expect(ctaPartners).toHaveAttribute('href', '/partners');
+    });
+
+    it('renders mobile Star-Track Rail tabs (Debrecen, ReForest, Blueprint, Partners) and switches to Debrecen Meridian Ledger without grant code', () => {
+      render(<HeroSection />);
+
+      const mobileTablist = screen.getByRole('tablist', {
+        name: /Orion mission highlights/i,
+      });
+
+      const debrecenTab = within(mobileTablist).getByRole('tab', { name: 'Debrecen' });
+      const reforestTab = within(mobileTablist).getByRole('tab', { name: 'ReForest' });
+      const blueprintTab = within(mobileTablist).getByRole('tab', { name: 'Blueprint' });
+      const partnersTab = within(mobileTablist).getByRole('tab', { name: 'Partners' });
+
+      expect(debrecenTab).toBeInTheDocument();
+      expect(reforestTab).toBeInTheDocument();
+      expect(blueprintTab).toHaveAttribute('aria-selected', 'true');
+      expect(partnersTab).toBeInTheDocument();
+
+      fireEvent.click(debrecenTab);
+
+      expect(debrecenTab).toHaveAttribute('aria-selected', 'true');
+      const mobilePanel = screen.getByRole('tabpanel');
+      expect(within(mobilePanel).getByText('Home base')).toBeInTheDocument();
+      expect(
+        within(mobilePanel).getByText(/youth-led team in Debrecen/i)
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByText(/2026-1-HU01-KA152-YOU-000399636/i)
+      ).toBeNull();
     });
   });
 

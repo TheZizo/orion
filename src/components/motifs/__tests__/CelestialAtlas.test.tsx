@@ -84,6 +84,8 @@ describe('CelestialAtlas component & projection math', () => {
       expect(
         screen.getByRole('heading', { level: 3, name: /Orion Headquarters/i })
       ).toBeInTheDocument();
+      expect(screen.getByText(/youth-led team in Debrecen/i)).toBeInTheDocument();
+      expect(screen.queryByText(/2026-1-HU01-KA152-YOU-000399636/i)).toBeNull();
     });
 
     it('updates NodeInspector when Enter key is pressed on a focused node', () => {

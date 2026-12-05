@@ -145,6 +145,11 @@ describe('orionData', () => {
       expect(hq.kind).toBe('hq');
       expect(hq.coordinates).toEqual(ORION_ORG.coordinates);
       expect(hq.href).toBe('/about');
+      expect(hq.statusLabel).toBe('Home base');
+      expect(hq.dateLabel).toBe('Youth-led group, Debrecen, Hungary');
+      expect(hq.summary).toContain('youth-led team in Debrecen');
+      expect(hq.summary).not.toContain('2026-1-HU01-KA152-YOU-000399636');
+      expect(hq.summary).not.toContain('Grant');
 
       expect(reforest.id).toBe('project-reforest');
       expect(reforest.kind).toBe('project');

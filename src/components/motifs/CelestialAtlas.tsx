@@ -178,13 +178,6 @@ export function CelestialAtlas({
 }: CelestialAtlasProps) {
   const allNodes = useMemo(() => {
     return getAtlasNodes().map((node) => {
-      if (node.id === 'orion-hq') {
-        return {
-          ...node,
-          summary:
-            'Home base of Orion Fiatalok Informális Csoportja in Debrecen, Hungary.',
-        };
-      }
       if (node.id === 'call-the-financial-blueprint') {
         return {
           ...node,

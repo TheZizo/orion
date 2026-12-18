@@ -56,7 +56,7 @@ export function InfopackToc({ sections, applyUrl }: InfopackTocProps) {
   }, [sections]);
 
   return (
-    <div className="sticky top-16 md:top-20 z-30 w-full bg-[#F8F9FA]/95 backdrop-blur-md border-b border-[rgba(11,19,43,0.12)] print:hidden">
+    <div className="sticky top-[var(--orion-nav-h)] z-30 w-full bg-[#F8F9FA]/95 backdrop-blur-md border-b border-[rgba(11,19,43,0.12)] transition-[top] duration-200 ease-out print:hidden">
       <div className="container-orion flex items-center justify-between gap-4 h-12">
         <nav
           aria-label="Infopack sections"

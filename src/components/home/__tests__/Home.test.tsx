@@ -111,8 +111,9 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
       expect(section?.className).toContain('bg-[#F8F9FA]');
 
       expect(
-        screen.getByText(/46\.78° N, 25\.78° E, Lacu Roșu, Romania/i)
+        screen.getByText(/Lacu Roșu, Harghita, Romania/i)
       ).toBeInTheDocument();
+      expect(screen.queryByText(/46\.78° N/i)).toBeNull();
 
       // Both documentary images
       const images = screen.getAllByRole('img');

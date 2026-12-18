@@ -114,3 +114,47 @@ export const VENUE_PHOTO_SLOTS: VenuePhotoSlot[] = [
   },
 ];
 
+export interface ExchangeMomentPhoto {
+  id: string;
+  label: string;
+  src: string;
+  alt: string;
+  caption: string;
+  projectCredit: string;
+}
+
+/**
+ * Authentic documentary photos from real Orion Erasmus+ exchanges.
+ * Add more entries here whenever new project photos are added to public/images/projects/ or public/photos/projects/.
+ */
+export const EXCHANGE_MOMENT_PHOTOS: ExchangeMomentPhoto[] = [
+  {
+    id: 'intercultural-night',
+    label: 'Intercultural night',
+    src: '/images/projects/reforest-1.jpg',
+    alt: 'Participants laughing together while presenting their illustrated national poster during an intercultural night',
+    caption:
+      'Swapping stories, dishes, and traditions during the intercultural night.',
+    projectCredit: 'ReForest exchange, October 2026',
+  },
+  {
+    id: 'full-cohort',
+    label: '40 people, one group',
+    src: '/images/projects/reforest-2.jpg',
+    alt: 'Forty international youth exchange participants and group leaders smiling together outdoors',
+    caption:
+      'Ten days together turns four national groups into one circle of friends.',
+    projectCredit: 'ReForest exchange, October 2026',
+  },
+  {
+    id: 'hands-on',
+    label: 'Learning side by side',
+    src: '/images/projects/reforest-3.jpg',
+    alt: 'Participants collaborating outdoors during a hands-on youth exchange activity',
+    caption:
+      'Hands-on teamwork where everyone joins in, no matter their background.',
+    projectCredit: 'ReForest exchange, October 2026',
+  },
+];
+
+

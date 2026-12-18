@@ -46,8 +46,8 @@ export function ReForestStory() {
             className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0B132B]/55 via-[#0B132B]/15 to-transparent"
             aria-hidden="true"
           />
-          <div className="absolute top-3 left-3 bg-[#0B132B] text-[#F8F9FA] px-3 py-1.5 text-xs font-display tracking-tight tabular-nums z-10">
-            46.78° N, 25.78° E, Lacu Roșu, Romania
+          <div className="absolute top-3 left-3 bg-[#0B132B] text-[#F8F9FA] px-3 py-1.5 text-xs font-display tracking-tight z-10">
+            Lacu Roșu, Harghita, Romania
           </div>
         </div>
 

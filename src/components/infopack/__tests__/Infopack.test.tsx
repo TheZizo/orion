@@ -6,7 +6,7 @@ import { EligibilitySelfCheck } from '../EligibilitySelfCheck';
 import { CountryTravelSelector } from '../CountryTravelSelector';
 import { BlueprintCurriculumExplorer } from '../BlueprintCurriculumExplorer';
 import { EurobarometerChart } from '../EurobarometerChart';
-import { CohortConstellation } from '../CohortConstellation';
+import { ExchangeMomentsDeck } from '../ExchangeMomentsDeck';
 import { ProgrammeFlightPlan } from '../ProgrammeFlightPlan';
 import { VenuePhotoShowcase } from '../VenuePhotoShowcase';
 import { VENUE_PHOTO_SLOTS } from '@/lib/financialBlueprintInfopack';
@@ -98,10 +98,13 @@ describe('Infopack components & page', () => {
   });
 
   describe('BlueprintCurriculumExplorer', () => {
-    it('switches observatory tracks, toggles motion control, and expands the 3-tab full syllabus drawer', () => {
+    it('renders the labeled 50/30/20 budget ring, switches observatory tracks, toggles motion, and expands the 3-tab drawer', () => {
       render(<BlueprintCurriculumExplorer />);
 
-      expect(screen.getByText(/50 \/ 30 \/ 20 astrolabe/i)).toBeInTheDocument();
+      expect(screen.getByText(/50 \/ 30 \/ 20 budget ring/i)).toBeInTheDocument();
+      expect(screen.getByText('Needs')).toBeInTheDocument();
+      expect(screen.getByText('Wants')).toBeInTheDocument();
+      expect(screen.getByText('Savings')).toBeInTheDocument();
       expect(screen.getByText(/50\/30\/20 rule/i)).toBeInTheDocument();
 
       // Pause/Play motion control
@@ -144,28 +147,40 @@ describe('Infopack components & page', () => {
     });
   });
 
-  describe('EurobarometerChart & CohortConstellation', () => {
-    it('updates the contextual gap readout when selecting different countries', () => {
+  describe('EurobarometerChart & ExchangeMomentsDeck', () => {
+    it('renders all four 2023 Eurobarometer country scores cleanly', () => {
       render(<EurobarometerChart />);
 
-      expect(screen.getByText(/Romania: 13% scored high \(87% room to grow\)/i)).toBeInTheDocument();
-
-      fireEvent.click(screen.getByRole('button', { name: /Hungary/i }));
-      expect(screen.getByText(/Hungary: 22% scored high \(78% room to grow\)/i)).toBeInTheDocument();
+      expect(screen.getByText('Romania')).toBeInTheDocument();
+      expect(screen.getByText('13%')).toBeInTheDocument();
+      expect(screen.getByText('Spain')).toBeInTheDocument();
+      expect(screen.getByText('19%')).toBeInTheDocument();
+      expect(screen.getByText('Hungary')).toBeInTheDocument();
+      expect(screen.getByText('22%')).toBeInTheDocument();
+      expect(screen.getByText('Czech Republic')).toBeInTheDocument();
+      expect(screen.getAllByText('25%').length).toBeGreaterThanOrEqual(1);
     });
 
-    it('switches delegation readout cleanly in CohortConstellation', () => {
-      render(<CohortConstellation />);
+    it('cycles through real Orion exchange photos and opens Lightbox in ExchangeMomentsDeck', () => {
+      render(<ExchangeMomentsDeck />);
 
-      expect(screen.getByText(/Spain: Txokosarea/i)).toBeInTheDocument();
-
-      fireEvent.click(screen.getByRole('tab', { name: /Romania/i }));
-      expect(screen.getByText(/Romania: Asociația Elemdiar/i)).toBeInTheDocument();
-
-      fireEvent.click(screen.getByRole('tab', { name: /Hungary/i }));
       expect(
-        screen.getByText(/Host team in Bodrogkeresztúr \(Tokaj\)/i)
+        screen.getByText(/Swapping stories, dishes, and traditions/i)
       ).toBeInTheDocument();
+      expect(screen.getByText('01 / 03')).toBeInTheDocument();
+
+      fireEvent.click(screen.getByRole('tab', { name: /40 people, one group/i }));
+      expect(
+        screen.getByText(/Ten days together turns four national groups/i)
+      ).toBeInTheDocument();
+      expect(screen.getByText('02 / 03')).toBeInTheDocument();
+
+      fireEvent.click(
+        screen.getByRole('button', { name: /Open full view: 40 people, one group/i })
+      );
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: /Close photo viewer/i }));
+      expect(screen.queryByRole('dialog')).toBeNull();
     });
   });
 

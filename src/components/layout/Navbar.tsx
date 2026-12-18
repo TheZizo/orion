@@ -32,6 +32,7 @@ export const NAV_LINKS: NavLinkItem[] = [
  */
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
   const [prevPathname, setPrevPathname] = useState(pathname);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
@@ -41,6 +42,22 @@ export function Navbar() {
     setPrevPathname(pathname);
     setIsOpen(false);
   }
+
+  // Track vertical scroll to slim the sticky navbar and keep --orion-nav-h in sync
+  useEffect(() => {
+    const syncScroll = () => {
+      const scrolled = window.scrollY > 24;
+      setIsScrolled(scrolled);
+      document.documentElement.dataset.navScrolled = scrolled ? 'true' : 'false';
+    };
+
+    syncScroll();
+    window.addEventListener('scroll', syncScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', syncScroll);
+      delete document.documentElement.dataset.navScrolled;
+    };
+  }, []);
 
   // Handle Escape key to dismiss mobile drawer and return focus to toggle button
   useEffect(() => {
@@ -88,15 +105,34 @@ export function Navbar() {
   );
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-[#0B132B]/90 backdrop-blur-md supports-[backdrop-filter]:bg-[#0B132B]/85 border-b border-[rgba(248,249,250,0.14)]">
-      <div className="container-orion flex items-center justify-between h-16 md:h-20">
-        {/* Brand Wordmark & Mark */}
+    <header
+      data-scrolled={isScrolled ? 'true' : 'false'}
+      className={`sticky top-0 z-50 w-full backdrop-blur-md border-b border-[rgba(248,249,250,0.14)] transition-colors duration-200 ${
+        isScrolled
+          ? 'bg-[#0B132B]/95 supports-[backdrop-filter]:bg-[#0B132B]/92'
+          : 'bg-[#0B132B]/90 supports-[backdrop-filter]:bg-[#0B132B]/85'
+      }`}
+    >
+      <div
+        className={`container-orion flex items-center justify-between transition-[height] duration-200 ease-out ${
+          isScrolled ? 'h-[52px] md:h-14' : 'h-16 md:h-20'
+        }`}
+      >
+        {/* Brand Wordmark & Mark — optically centered on the "ORION" lettering (y=20..40 of 44px viewBox) */}
         <Link
           href="/"
-          className="inline-flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
+          className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
           aria-label="Orion Homepage"
         >
-          <OrionLogo variant="full-dark" height={28} />
+          <OrionLogo
+            variant="full-dark"
+            height={28}
+            className={`origin-left transition-transform duration-200 ease-out ${
+              isScrolled
+                ? '-translate-y-[18%] scale-[0.88]'
+                : '-translate-y-[18%] scale-100'
+            }`}
+          />
         </Link>
 
         {/* Desktop Navigation Links */}
@@ -127,7 +163,9 @@ export function Navbar() {
         <div className="hidden md:flex items-center">
           <Link
             href="/open-calls"
-            className="inline-flex items-center justify-center bg-[#F8F9FA] text-[#0B132B] font-semibold text-sm px-4 py-2 rounded-none hover:bg-white active:bg-zinc-200 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
+            className={`inline-flex items-center justify-center bg-[#F8F9FA] text-[#0B132B] font-semibold text-sm rounded-none hover:bg-white active:bg-zinc-200 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA] ${
+              isScrolled ? 'px-3.5 py-1.5 text-xs' : 'px-4 py-2 text-sm'
+            }`}
           >
             Explore open calls
           </Link>

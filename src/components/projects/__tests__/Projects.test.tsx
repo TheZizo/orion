@@ -9,7 +9,7 @@ import { GalleryItem } from '@/types/orion';
 
 describe('Projects Partition Components', () => {
   describe('ProjectsArchive', () => {
-    it('renders all initial projects with live count', () => {
+    it('renders all initial projects with filters hidden by default', () => {
       render(<ProjectsArchive initialProjects={SEED_PROJECTS} />);
 
       expect(
@@ -21,13 +21,12 @@ describe('Projects Partition Components', () => {
         })
       ).toBeInTheDocument();
 
-      const count = screen.getByText(/showing 2 projects/i);
-      expect(count).toBeInTheDocument();
-      expect(count).toHaveAttribute('aria-live', 'polite');
+      expect(screen.queryByLabelText(/status/i)).not.toBeInTheDocument();
+      expect(screen.queryByText(/showing 2 projects/i)).not.toBeInTheDocument();
     });
 
-    it('filters projects by status (Completed vs Upcoming)', () => {
-      render(<ProjectsArchive initialProjects={SEED_PROJECTS} />);
+    it('filters projects by status (Completed vs Upcoming) when showFilters is enabled', () => {
+      render(<ProjectsArchive initialProjects={SEED_PROJECTS} showFilters />);
 
       const statusSelect = screen.getByLabelText(/status/i);
       fireEvent.change(statusSelect, { target: { value: 'Completed' } });
@@ -55,8 +54,8 @@ describe('Projects Partition Components', () => {
       ).not.toBeInTheDocument();
     });
 
-    it('filters projects by country', () => {
-      render(<ProjectsArchive initialProjects={SEED_PROJECTS} />);
+    it('filters projects by country when showFilters is enabled', () => {
+      render(<ProjectsArchive initialProjects={SEED_PROJECTS} showFilters />);
 
       const countrySelect = screen.getByLabelText(/country/i);
       fireEvent.change(countrySelect, { target: { value: 'Hungary' } });
@@ -71,8 +70,8 @@ describe('Projects Partition Components', () => {
       ).not.toBeInTheDocument();
     });
 
-    it('shows empty state and allows resetting filters', () => {
-      render(<ProjectsArchive initialProjects={SEED_PROJECTS} />);
+    it('shows empty state and allows resetting filters when showFilters is enabled', () => {
+      render(<ProjectsArchive initialProjects={SEED_PROJECTS} showFilters />);
 
       const countrySelect = screen.getByLabelText(/country/i);
       fireEvent.change(countrySelect, { target: { value: 'Romania' } });

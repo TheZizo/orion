@@ -550,20 +550,20 @@ export function OperationalPillarsObservatory() {
           })}
         </div>
 
-        {/* Right 6 cols: Translucent Observatory Console */}
+        {/* Right 6 cols: Observatory Console (isolated from backdrop-filter to prevent macOS GPU compositing jitter) */}
         <div className="lg:col-span-6 min-w-0">
-          <div className="bg-[#111D3B]/70 backdrop-blur-md border border-[#1D356B] border-t-2 border-t-[#E35619] p-6 sm:p-8 space-y-6">
+          <div className="bg-[#111D3B] border border-[#1D356B] border-t-2 border-t-[#E35619] p-6 sm:p-8 space-y-6">
             {/* Top Animated SVG Instrument */}
             <div className="space-y-3">
               <div className="text-xs font-display text-[rgba(248,249,250,0.62)]">
                 {activePillar.instrumentLabel}
               </div>
-              <div className="w-full bg-[radial-gradient(circle,rgba(29,53,107,0.42)_0%,rgba(227,86,25,0.05)_52%,transparent_75%)]">
+              <div className="w-full isolate [contain:layout_paint] overflow-hidden bg-[radial-gradient(circle,rgba(29,53,107,0.42)_0%,rgba(227,86,25,0.05)_52%,transparent_75%)]">
                 <svg
                   viewBox="0 0 360 180"
                   role="img"
                   aria-label={activePillar.diagramAria}
-                  className="w-full h-auto block overflow-visible"
+                  className="w-full h-auto block"
                   fill="none"
                 >
                   {/* Faint instrument frame corner ticks */}

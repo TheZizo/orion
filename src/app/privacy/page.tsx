@@ -46,7 +46,7 @@ export default function PrivacyPage() {
               Orion Fiatalok Informális Csoportja
             </div>
             <div className="text-[rgba(248,249,250,0.65)]">
-              Debrecen, Hungary (47.53° N, 21.62° E)
+              Debrecen, Hungary
             </div>
           </div>
         }
@@ -60,7 +60,7 @@ export default function PrivacyPage() {
               <h2 className="type-h2 text-[#0B132B]">1. Data controller identity</h2>
               <p className="type-body text-[rgba(11,19,43,0.85)] leading-relaxed">
                 This website (<span className="font-medium">orionyouth.eu</span>) is operated by{' '}
-                <strong>Orion Fiatalok Informális Csoportja</strong>, an informal youth group anchored in Debrecen, Hungary (<span className="tabular-nums">47.53° N, 21.62° E</span>).
+                <strong>Orion Fiatalok Informális Csoportja</strong>, an informal youth group anchored in Debrecen, Hungary.
               </p>
               <p className="type-body text-[rgba(11,19,43,0.85)] leading-relaxed">
                 For any questions regarding personal data, Erasmus+ participant records, or requests to exercise your rights under the European Union General Data Protection Regulation (GDPR, Regulation (EU) 2016/679), contact our coordination desk directly at{' '}

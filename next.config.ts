@@ -54,6 +54,15 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  async redirects() {
+    return [
+      {
+        source: '/projects/the-financial-blueprint',
+        destination: '/open-calls/the-financial-blueprint/infopack',
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {

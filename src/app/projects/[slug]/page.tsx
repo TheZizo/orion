@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { getProjects, getProjectBySlug, ORION_ORG } from '@/lib/orionData';
 import { ProjectDetailView } from '@/components/projects/ProjectDetailView';
 
@@ -9,7 +9,9 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const projects = getProjects();
+  const projects = getProjects().filter(
+    (p) => p.slug !== 'the-financial-blueprint'
+  );
   return projects.map((p) => ({
     slug: p.slug,
   }));
@@ -53,6 +55,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ProjectSlugPage({ params }: PageProps) {
   const { slug } = await params;
+
+  if (slug === 'the-financial-blueprint') {
+    redirect('/open-calls/the-financial-blueprint/infopack');
+  }
+
   const project = getProjectBySlug(slug);
 
   if (!project) {

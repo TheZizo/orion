@@ -1,11 +1,36 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pause, Play, ChevronDown, ChevronUp } from 'lucide-react';
 import { SparkleStar } from '@/components/motifs/SparkleStar';
 
 type TrackId = 'everyday' | 'protection' | 'enterprise';
 type DrawerTabId = 'all' | 'learning' | 'activities';
+
+interface Point {
+  x: number;
+  y: number;
+}
+
+const MAX_POINTER_POINTS = 5;
+const HOVER_INTENT_CHECK_MS = 50;
+
+function cross(o: Point, a: Point, b: Point): number {
+  return (a.x - o.x) * (b.y - o.y) - (a.y - o.y) * (b.x - o.x);
+}
+
+function isPointInTriangle(p: Point, a: Point, b: Point, c: Point): boolean {
+  const d1 = cross(p, a, b);
+  const d2 = cross(p, b, c);
+  const d3 = cross(p, c, a);
+  const hasNeg = d1 < 0 || d2 < 0 || d3 < 0;
+  const hasPos = d1 > 0 || d2 > 0 || d3 > 0;
+  return !(hasNeg && hasPos);
+}
+
+function distanceBetween(a: Point, b: Point): number {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
 
 interface CurriculumTrack {
   id: TrackId;
@@ -24,9 +49,9 @@ const TRACKS: CurriculumTrack[] = [
     id: 'everyday',
     num: '01',
     indexLabel: '01 / 03',
-    instrumentLabel: '50 / 30 / 20 astrolabe',
+    instrumentLabel: '50 / 30 / 20 budget ring',
     diagramAria:
-      'Concentric budget proportion arcs sweeping to 50 percent, 30 percent, and 20 percent around a central Ember compass star',
+      'Circular 100 percent income ring split into three clearly labeled arcs: 50 percent Needs, 30 percent Wants, and 20 percent Savings around a central star',
     title: 'Everyday Money',
     subtitle: 'Budgeting, saving, and real-life choices',
     topics: [
@@ -85,8 +110,8 @@ const TRACKS: CurriculumTrack[] = [
 const DIAL_TICKS = Array.from({ length: 24 }, (_, idx) => {
   const angleRad = (idx * 15 * Math.PI) / 180;
   const isMajor = idx % 6 === 0;
-  const innerR = isMajor ? 74 : 78;
-  const outerR = 82;
+  const innerR = isMajor ? 73 : 77;
+  const outerR = 81;
   return {
     x1: Number((180 + Math.cos(angleRad) * innerR).toFixed(2)),
     y1: Number((100 + Math.sin(angleRad) * innerR).toFixed(2)),
@@ -118,12 +143,12 @@ function renderTrackInstrument(id: TrackId) {
     case 'everyday':
       return (
         <g key="everyday">
-          {/* Outer faint astrolabe dial with calibration ticks */}
+          {/* Outer faint calibration dial */}
           <circle
             cx="180"
             cy="100"
-            r="82"
-            stroke="rgba(248,249,250,0.12)"
+            r="81"
+            stroke="rgba(248,249,250,0.10)"
             strokeWidth="1"
           />
           <g className="belief-spin-slow">
@@ -136,125 +161,188 @@ function renderTrackInstrument(id: TrackId) {
                 y2={tick.y2}
                 stroke={
                   tick.isMajor
-                    ? 'rgba(248,249,250,0.45)'
-                    : 'rgba(248,249,250,0.16)'
+                    ? 'rgba(248,249,250,0.36)'
+                    : 'rgba(248,249,250,0.14)'
                 }
-                strokeWidth={tick.isMajor ? '1.3' : '1'}
+                strokeWidth={tick.isMajor ? '1.2' : '1'}
               />
             ))}
           </g>
 
-          {/* 50% Needs Arc (upper semicircle, radius 64, length ~201) */}
+          {/* Subtle full 100% budget track (radius 62) */}
+          <circle
+            cx="180"
+            cy="100"
+            r="62"
+            stroke="rgba(248,249,250,0.10)"
+            strokeWidth="5"
+          />
+
+          {/* 50% Needs — exact right half of the 100% ring (-87deg to +87deg) */}
           <path
-            d="M 116 100 A 64 64 0 0 1 244 100"
+            d="M 183.2 38.1 A 62 62 0 0 1 183.2 161.9"
             stroke="#E35619"
-            strokeWidth="2.6"
+            strokeWidth="5"
             strokeLinecap="round"
             className="belief-trace"
-            style={{ '--trace-len': 210 } as React.CSSProperties}
+            style={{ '--trace-len': 195 } as React.CSSProperties}
           />
 
-          {/* 30% Wants Arc (radius 48, ~108deg sweep, length ~92) */}
+          {/* 30% Wants — bottom-left arc (+93deg to +195deg) */}
           <path
-            d="M 228 100 A 48 48 0 0 1 154 140"
-            stroke="rgba(248,249,250,0.78)"
-            strokeWidth="2"
+            d="M 176.8 161.9 A 62 62 0 0 1 120.1 84.0"
+            stroke="#F8F9FA"
+            strokeWidth="5"
             strokeLinecap="round"
             className="belief-trace"
             style={
               {
-                '--trace-len': 115,
-                animationDelay: '0.16s',
+                '--trace-len': 120,
+                animationDelay: '0.18s',
               } as React.CSSProperties
             }
           />
 
-          {/* 20% Savings Arc (radius 34, ~72deg sweep, length ~44) */}
+          {/* 20% Savings — top-left arc (+201deg to +267deg) */}
           <path
-            d="M 152 120 A 34 34 0 0 1 146 100"
-            stroke="rgba(227,86,25,0.72)"
-            strokeWidth="2"
+            d="M 122.1 77.8 A 62 62 0 0 1 176.8 38.1"
+            stroke="rgba(248,249,250,0.48)"
+            strokeWidth="5"
             strokeLinecap="round"
             className="belief-trace"
             style={
               {
-                '--trace-len': 60,
-                animationDelay: '0.32s',
+                '--trace-len': 80,
+                animationDelay: '0.34s',
               } as React.CSSProperties
             }
           />
 
-          {/* Subtle reference rings */}
-          <circle
-            cx="180"
-            cy="100"
-            r="48"
-            stroke="rgba(248,249,250,0.12)"
-            strokeWidth="1"
-            strokeDasharray="3 5"
-          />
-          <circle
-            cx="180"
-            cy="100"
-            r="34"
-            stroke="rgba(248,249,250,0.12)"
-            strokeWidth="1"
-          />
-
-          {/* Proportion readouts */}
-          <g className="belief-bloom" style={{ animationDelay: '0.22s' }}>
-            <circle cx="244" cy="100" r="4" fill="#E35619" />
+          {/* Direct pointer + label for 50% Needs (anchored to 50% arc midpoint at 242, 100) */}
+          <g className="belief-bloom" style={{ animationDelay: '0.2s' }}>
+            <circle cx="242" cy="100" r="3.5" fill="#E35619" />
+            <line
+              x1="248"
+              y1="100"
+              x2="266"
+              y2="100"
+              stroke="rgba(227,86,25,0.65)"
+              strokeWidth="1"
+            />
             <text
-              x="258"
-              y="104"
-              fill="rgba(248,249,250,0.88)"
-              fontSize="11"
+              x="272"
+              y="98"
+              fill="#F8F9FA"
+              fontSize="13"
               fontWeight="700"
               fontFamily="var(--font-display), sans-serif"
             >
               50%
             </text>
+            <text
+              x="272"
+              y="112"
+              fill="rgba(248,249,250,0.72)"
+              fontSize="10"
+              fontWeight="500"
+              fontFamily="var(--font-body), sans-serif"
+            >
+              Needs
+            </text>
           </g>
 
+          {/* Direct pointer + label for 30% Wants (anchored to 30% arc midpoint at 130, 136) */}
           <g className="belief-bloom" style={{ animationDelay: '0.34s' }}>
-            <circle cx="154" cy="140" r="3.5" fill="#F8F9FA" />
+            <circle cx="129.8" cy="136.4" r="3.5" fill="#F8F9FA" />
+            <line
+              x1="124"
+              y1="141"
+              x2="104"
+              y2="152"
+              stroke="rgba(248,249,250,0.55)"
+              strokeWidth="1"
+            />
             <text
-              x="128"
-              y="156"
-              fill="rgba(248,249,250,0.75)"
-              fontSize="10"
-              fontWeight="600"
+              x="98"
+              y="151"
+              textAnchor="end"
+              fill="#F8F9FA"
+              fontSize="13"
+              fontWeight="700"
               fontFamily="var(--font-display), sans-serif"
             >
               30%
             </text>
+            <text
+              x="98"
+              y="165"
+              textAnchor="end"
+              fill="rgba(248,249,250,0.72)"
+              fontSize="10"
+              fontWeight="500"
+              fontFamily="var(--font-body), sans-serif"
+            >
+              Wants
+            </text>
           </g>
 
-          <g className="belief-bloom" style={{ animationDelay: '0.44s' }}>
-            <circle cx="146" cy="100" r="3.5" fill="#E35619" />
+          {/* Direct pointer + label for 20% Savings (anchored directly to 20% arc midpoint at 143.6, 49.8) */}
+          <g className="belief-bloom" style={{ animationDelay: '0.46s' }}>
+            <circle cx="143.6" cy="49.8" r="3.5" fill="#F8F9FA" />
+            <line
+              x1="138"
+              y1="44"
+              x2="116"
+              y2="34"
+              stroke="rgba(248,249,250,0.45)"
+              strokeWidth="1"
+            />
             <text
-              x="92"
-              y="104"
-              fill="rgba(248,249,250,0.75)"
-              fontSize="10"
-              fontWeight="600"
+              x="110"
+              y="34"
+              textAnchor="end"
+              fill="#F8F9FA"
+              fontSize="13"
+              fontWeight="700"
               fontFamily="var(--font-display), sans-serif"
             >
               20%
             </text>
+            <text
+              x="110"
+              y="48"
+              textAnchor="end"
+              fill="rgba(248,249,250,0.72)"
+              fontSize="10"
+              fontWeight="500"
+              fontFamily="var(--font-body), sans-serif"
+            >
+              Savings
+            </text>
           </g>
 
-          {/* Floating center star beacon */}
+          {/* Center 100% Income Anchor */}
           <g className="belief-float">
             <circle
               cx="180"
               cy="100"
-              r="18"
-              fill="rgba(227,86,25,0.14)"
-              stroke="rgba(227,86,25,0.42)"
+              r="28"
+              fill="rgba(227,86,25,0.10)"
+              stroke="rgba(248,249,250,0.16)"
               strokeWidth="1"
             />
-            <path d={starPath(180, 100, 11)} fill="#E35619" />
+            <path d={starPath(180, 91, 9)} fill="#E35619" />
+            <text
+              x="180"
+              y="114"
+              textAnchor="middle"
+              fill="rgba(248,249,250,0.78)"
+              fontSize="9"
+              fontWeight="600"
+              fontFamily="var(--font-display), sans-serif"
+            >
+              INCOME
+            </text>
           </g>
         </g>
       );
@@ -463,8 +551,9 @@ function renderTrackInstrument(id: TrackId) {
  * BlueprintCurriculumExplorer
  *
  * Full Observatory-grade interactive curriculum console set on Midnight Navy.
- * Pairs 3 auto-cycling animated SVG instruments with a clean expandable
- * 3-tab full syllabus drawer (Full syllabus, What you will learn, Activities).
+ * Implements 5-point pointer history + 50ms safe-triangle / Pythagorean hover intent
+ * so moving diagonally from a pillar tab to the right-hand animation console never
+ * accidentally triggers an intermediate tab.
  */
 export function BlueprintCurriculumExplorer() {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -473,7 +562,24 @@ export function BlueprintCurriculumExplorer() {
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
   const [isIndexExpanded, setIsIndexExpanded] = useState(false);
   const [drawerTab, setDrawerTab] = useState<DrawerTabId>('all');
+
   const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const panelRef = useRef<HTMLDivElement | null>(null);
+  const pointerTrailRef = useRef<Point[]>([]);
+  const pendingTabRef = useRef<number | null>(null);
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const clearPendingHover = useCallback(() => {
+    pendingTabRef.current = null;
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => clearPendingHover();
+  }, [clearPendingHover]);
 
   useEffect(() => {
     if (
@@ -513,6 +619,95 @@ export function BlueprintCurriculumExplorer() {
     return () => window.clearInterval(timer);
   }, [isPaused, isHovering, prefersReducedMotion]);
 
+  const recordPointer = useCallback((e: React.MouseEvent) => {
+    const trail = pointerTrailRef.current;
+    trail.push({ x: e.clientX, y: e.clientY });
+    if (trail.length > MAX_POINTER_POINTS) {
+      trail.shift();
+    }
+  }, []);
+
+  const isAimingAtConsole = useCallback((): boolean => {
+    const panelEl = panelRef.current;
+    const trail = pointerTrailRef.current;
+    if (!panelEl || trail.length < 2) return false;
+
+    const rect = panelEl.getBoundingClientRect();
+    // Only apply horizontal safe-triangle on desktop side-by-side layout
+    if (rect.width === 0 || rect.height === 0) return false;
+
+    const prev = trail[0];
+    const curr = trail[trail.length - 1];
+
+    // If cursor is already inside or past the left edge of the console, don't switch
+    if (curr.x >= rect.left) return true;
+
+    // Must be moving rightward toward the console
+    if (curr.x <= prev.x + 1) return false;
+
+    // Pythagorean distance check: verify pointer is getting closer to the console edge
+    const targetMid: Point = {
+      x: rect.left,
+      y: rect.top + rect.height / 2,
+    };
+    const prevDist = distanceBetween(prev, targetMid);
+    const currDist = distanceBetween(curr, targetMid);
+    if (currDist >= prevDist) return false;
+
+    // Safe triangle formed by anchor point (oldest of last 5 points) and console upper/lower left corners
+    const upperCorner: Point = { x: rect.left, y: rect.top - 24 };
+    const lowerCorner: Point = { x: rect.left, y: rect.bottom + 24 };
+
+    return isPointInTriangle(curr, prev, upperCorner, lowerCorner);
+  }, []);
+
+  const handleTabHover = useCallback(
+    (idx: number) => {
+      if (idx === activeIndex) {
+        clearPendingHover();
+        return;
+      }
+
+      clearPendingHover();
+      pendingTabRef.current = idx;
+
+      const evaluateHoverIntent = () => {
+        if (pendingTabRef.current !== idx) return;
+
+        if (isAimingAtConsole()) {
+          hoverTimerRef.current = setTimeout(
+            evaluateHoverIntent,
+            HOVER_INTENT_CHECK_MS
+          );
+          return;
+        }
+
+        pendingTabRef.current = null;
+        hoverTimerRef.current = null;
+        setActiveIndex(idx);
+      };
+
+      if (isAimingAtConsole()) {
+        hoverTimerRef.current = setTimeout(
+          evaluateHoverIntent,
+          HOVER_INTENT_CHECK_MS
+        );
+      } else {
+        pendingTabRef.current = null;
+        setActiveIndex(idx);
+      }
+    },
+    [activeIndex, clearPendingHover, isAimingAtConsole]
+  );
+
+  const activateImmediately = useCallback(
+    (idx: number) => {
+      clearPendingHover();
+      setActiveIndex(idx);
+    },
+    [clearPendingHover]
+  );
+
   const activeTrack = TRACKS[activeIndex] ?? TRACKS[0];
   const isAutoCycling = !isPaused && !isHovering && !prefersReducedMotion;
 
@@ -530,12 +725,12 @@ export function BlueprintCurriculumExplorer() {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       const nextIdx = (idx + 1) % TRACKS.length;
-      setActiveIndex(nextIdx);
+      activateImmediately(nextIdx);
       buttonRefs.current[nextIdx]?.focus();
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
       const prevIdx = (idx - 1 + TRACKS.length) % TRACKS.length;
-      setActiveIndex(prevIdx);
+      activateImmediately(prevIdx);
       buttonRefs.current[prevIdx]?.focus();
     }
   };
@@ -543,8 +738,8 @@ export function BlueprintCurriculumExplorer() {
   return (
     <div className="space-y-10">
       {/* Header Row with WCAG Pause / Play Motion Control */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-        <div className="lg:col-span-6 space-y-2.5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="space-y-2.5 max-w-2xl">
           <div className="type-eyebrow text-[rgba(248,249,250,0.68)]">
             Objectives and curriculum
           </div>
@@ -553,140 +748,150 @@ export function BlueprintCurriculumExplorer() {
           </h2>
         </div>
 
-        <div className="lg:col-span-6 space-y-4">
-          <p className="type-body text-[rgba(248,249,250,0.84)] leading-relaxed">
-            By the end of the exchange, you will be able to understand and design your own personal budget, and you will know the basic principles of how economies work, including the different types of economic systems. Beyond the money skills, you will practise teamwork, intercultural communication, public speaking and critical thinking.
-          </p>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setIsPaused((p) => !p)}
-              className="inline-flex items-center gap-2 rounded-full border border-[rgba(248,249,250,0.22)] px-3.5 py-1.5 text-xs font-display font-medium text-[rgba(248,249,250,0.84)] hover:border-[rgba(248,249,250,0.48)] hover:text-[#F8F9FA] transition-colors cursor-pointer"
-            >
-              {isPaused ? (
-                <>
-                  <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Play motion</span>
-                </>
-              ) : (
-                <>
-                  <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Pause motion</span>
-                </>
-              )}
-            </button>
-          </div>
-        </div>
+        <button
+          type="button"
+          onClick={() => setIsPaused((p) => !p)}
+          className="inline-flex items-center gap-2 rounded-full border border-[rgba(248,249,250,0.22)] px-3.5 py-1.5 text-xs font-display font-medium text-[rgba(248,249,250,0.84)] hover:border-[rgba(248,249,250,0.48)] hover:text-[#F8F9FA] transition-colors cursor-pointer"
+        >
+          {isPaused ? (
+            <>
+              <Play className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Play motion</span>
+            </>
+          ) : (
+            <>
+              <Pause className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Pause motion</span>
+            </>
+          )}
+        </button>
       </div>
 
-      {/* Main 12-Column Observatory Split */}
+      {/* Main 12-Column Observatory Split (tracks 5-point pointer trail for safe-triangle aim) */}
       <div
         className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start"
+        onMouseMove={recordPointer}
         onMouseEnter={() => setIsHovering(true)}
-        onMouseLeave={() => setIsHovering(false)}
+        onMouseLeave={() => {
+          setIsHovering(false);
+          clearPendingHover();
+          pointerTrailRef.current = [];
+        }}
       >
-        {/* Left 5 cols: Interactive Pillar List with Sweeping Timer Bar */}
-        <div
-          role="tablist"
-          aria-label="Curriculum pillars"
-          className="lg:col-span-5 border-t border-[rgba(248,249,250,0.14)] min-w-0"
-        >
-          {TRACKS.map((track, idx) => {
-            const isActive = idx === activeIndex;
-            return (
-              <div
-                key={track.id}
-                className="border-b border-[rgba(248,249,250,0.14)] relative"
-              >
-                <h3 className="m-0">
-                  <button
-                    ref={(el) => {
-                      buttonRefs.current[idx] = el;
-                    }}
-                    type="button"
-                    role="tab"
-                    id={`track-tab-${track.id}`}
-                    aria-selected={isActive}
-                    aria-controls={`track-panel-${track.id}`}
-                    onClick={() => setActiveIndex(idx)}
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    onFocus={() => setActiveIndex(idx)}
-                    onKeyDown={(e) => handleRowKeyDown(e, idx)}
-                    className="w-full relative flex items-start gap-4 py-6 sm:py-7 pl-4 pr-2 text-left cursor-pointer"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`absolute left-0 top-4 bottom-4 w-[2px] transition-colors duration-300 ${
-                        isActive ? 'bg-[#E35619]' : 'bg-transparent'
-                      }`}
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="mt-1 inline-flex items-center gap-2.5 shrink-0 font-display text-xs tabular-nums text-[rgba(248,249,250,0.58)]"
+        {/* Left 5 cols: Interactive Pillar List + Objectives Summary Underneath */}
+        <div className="lg:col-span-5 space-y-8 min-w-0">
+          <div
+            role="tablist"
+            aria-label="Curriculum pillars"
+            className="border-t border-[rgba(248,249,250,0.14)]"
+          >
+            {TRACKS.map((track, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <div
+                  key={track.id}
+                  className="border-b border-[rgba(248,249,250,0.14)] relative"
+                >
+                  <h3 className="m-0">
+                    <button
+                      ref={(el) => {
+                        buttonRefs.current[idx] = el;
+                      }}
+                      type="button"
+                      role="tab"
+                      id={`track-tab-${track.id}`}
+                      aria-selected={isActive}
+                      aria-controls={`track-panel-${track.id}`}
+                      onClick={() => activateImmediately(idx)}
+                      onMouseEnter={() => handleTabHover(idx)}
+                      onMouseLeave={() => {
+                        if (pendingTabRef.current === idx) {
+                          clearPendingHover();
+                        }
+                      }}
+                      onFocus={() => activateImmediately(idx)}
+                      onKeyDown={(e) => handleRowKeyDown(e, idx)}
+                      className="w-full relative flex items-start gap-4 py-6 sm:py-7 pl-4 pr-2 text-left cursor-pointer"
                     >
-                      <span>{track.num}</span>
-                      <SparkleStar
-                        size={14}
-                        color={isActive ? '#e35619' : 'rgba(248,249,250,0.3)'}
+                      <span
+                        aria-hidden="true"
+                        className={`absolute left-0 top-4 bottom-4 w-[2px] transition-colors duration-300 ${
+                          isActive ? 'bg-[#E35619]' : 'bg-transparent'
+                        }`}
                       />
-                    </span>
-                    <span className="min-w-0">
                       <span
-                        className={`block font-display text-xl sm:text-2xl font-semibold leading-snug transition-all duration-300 ${
-                          isActive
-                            ? 'text-[#F8F9FA] translate-x-1'
-                            : 'text-[rgba(248,249,250,0.48)] hover:text-[rgba(248,249,250,0.82)]'
-                        }`}
+                        aria-hidden="true"
+                        className="mt-1 inline-flex items-center gap-2.5 shrink-0 font-display text-xs tabular-nums text-[rgba(248,249,250,0.58)]"
                       >
-                        {track.title}
+                        <span>{track.num}</span>
+                        <SparkleStar
+                          size={14}
+                          color={isActive ? '#e35619' : 'rgba(248,249,250,0.3)'}
+                        />
                       </span>
-                      <span
-                        className={`block text-xs mt-1.5 transition-colors duration-300 ${
-                          isActive
-                            ? 'text-[rgba(248,249,250,0.78)] translate-x-1'
-                            : 'text-[rgba(248,249,250,0.42)]'
-                        }`}
-                      >
-                        {track.subtitle}
+                      <span className="min-w-0">
+                        <span
+                          className={`block font-display text-xl sm:text-2xl font-semibold leading-snug transition-all duration-300 ${
+                            isActive
+                              ? 'text-[#F8F9FA] translate-x-1'
+                              : 'text-[rgba(248,249,250,0.48)] hover:text-[rgba(248,249,250,0.82)]'
+                          }`}
+                        >
+                          {track.title}
+                        </span>
+                        <span
+                          className={`block text-xs mt-1.5 transition-colors duration-300 ${
+                            isActive
+                              ? 'text-[rgba(248,249,250,0.78)] translate-x-1'
+                              : 'text-[rgba(248,249,250,0.42)]'
+                          }`}
+                        >
+                          {track.subtitle}
+                        </span>
                       </span>
-                    </span>
-                  </button>
-                </h3>
+                    </button>
+                  </h3>
 
-                {isActive && isAutoCycling && (
-                  <div
-                    key={`timer-${track.id}`}
-                    aria-hidden="true"
-                    className="absolute bottom-0 left-0 right-0 h-[1px] bg-[#E35619] belief-timer-bar"
-                  />
-                )}
-              </div>
-            );
-          })}
+                  {isActive && isAutoCycling && (
+                    <div
+                      key={`timer-${track.id}`}
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-0 right-0 h-[1px] bg-[#E35619] belief-timer-bar"
+                    />
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="type-body text-[rgba(248,249,250,0.82)] leading-relaxed pl-4 border-l-2 border-[rgba(248,249,250,0.18)]">
+            By the end of the exchange, you will be able to understand and design your own personal budget, and you will know the basic principles of how economies work, including the different types of economic systems. Beyond the money skills, you will practise teamwork, intercultural communication, public speaking and critical thinking.
+          </p>
         </div>
 
-        {/* Right 7 cols: Translucent Observatory Instrument Console */}
+        {/* Right 7 cols: Observatory Instrument Console (isolated from backdrop-filter to prevent macOS GPU compositing jitter) */}
         <div
+          ref={panelRef}
           role="tabpanel"
           id={`track-panel-${activeTrack.id}`}
           aria-labelledby={`track-tab-${activeTrack.id}`}
+          onMouseEnter={clearPendingHover}
           className="lg:col-span-7 min-w-0"
         >
-          <div className="bg-[#111D3B]/70 backdrop-blur-md border border-[#1D356B] border-t-2 border-t-[#E35619] p-6 sm:p-8 space-y-7">
-            {/* Instrument Stage */}
+          <div className="bg-[#111D3B] border border-[#1D356B] border-t-2 border-t-[#E35619] p-6 sm:p-8 space-y-7">
+            {/* Instrument Stage — dedicated paint-contained layer so SVG motion never invalidates surrounding text on macOS */}
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-4 text-xs font-display text-[rgba(248,249,250,0.65)] tabular-nums">
                 <span>{activeTrack.instrumentLabel}</span>
                 <span>{activeTrack.indexLabel}</span>
               </div>
 
-              <div className="w-full bg-[radial-gradient(circle,rgba(29,53,107,0.48)_0%,rgba(227,86,25,0.06)_52%,transparent_76%)]">
+              <div className="w-full isolate [contain:layout_paint] overflow-hidden bg-[radial-gradient(circle,rgba(29,53,107,0.48)_0%,rgba(227,86,25,0.06)_52%,transparent_76%)]">
                 <svg
                   viewBox="0 0 360 200"
                   role="img"
                   aria-label={activeTrack.diagramAria}
-                  className="w-full h-auto block overflow-visible"
+                  className="w-full h-auto block"
                   fill="none"
                 >
                   {/* Instrument corner ticks */}

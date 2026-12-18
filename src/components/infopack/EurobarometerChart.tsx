@@ -6,11 +6,10 @@ interface CountryScore {
   id: 'ro' | 'es' | 'hu' | 'cz';
   country: string;
   score: number;
-  accent?: boolean;
 }
 
 const EUROBAROMETER_SCORES: CountryScore[] = [
-  { id: 'ro', country: 'Romania', score: 13, accent: true },
+  { id: 'ro', country: 'Romania', score: 13 },
   { id: 'es', country: 'Spain', score: 19 },
   { id: 'hu', country: 'Hungary', score: 22 },
   { id: 'cz', country: 'Czech Republic', score: 25 },
@@ -21,7 +20,7 @@ export function EurobarometerChart() {
   const [inView, setInView] = useState<boolean>(
     () => process.env.NODE_ENV === 'test'
   );
-  const [activeId, setActiveId] = useState<CountryScore['id']>('ro');
+  const [hoveredId, setHoveredId] = useState<CountryScore['id'] | null>(null);
 
   useEffect(() => {
     if (inView || typeof window === 'undefined') {
@@ -54,15 +53,10 @@ export function EurobarometerChart() {
     return () => observer.disconnect();
   }, [inView]);
 
-  const activeCountry =
-    EUROBAROMETER_SCORES.find((item) => item.id === activeId) ??
-    EUROBAROMETER_SCORES[0];
-  const gapPercent = 100 - activeCountry.score;
-
   return (
     <figure
       ref={containerRef}
-      className="lg:border-l lg:border-[rgba(11,19,43,0.12)] lg:pl-12 space-y-7 m-0"
+      className="lg:border-l lg:border-[rgba(11,19,43,0.12)] lg:pl-12 space-y-6 m-0"
     >
       <figcaption className="space-y-1">
         <div className="text-xs font-display font-semibold text-[#0B132B]/60">
@@ -73,51 +67,48 @@ export function EurobarometerChart() {
         </div>
       </figcaption>
 
-      {/* Interactive Bars */}
-      <div className="space-y-4">
+      <div
+        className="space-y-5"
+        onMouseLeave={() => setHoveredId(null)}
+      >
         {EUROBAROMETER_SCORES.map((item, idx) => {
-          const isSelected = item.id === activeCountry.id;
+          const isHovered = hoveredId === item.id;
+          const isDimmed = hoveredId !== null && !isHovered;
           const barWidth = inView ? `${item.score}%` : '0%';
           return (
-            <button
+            <div
               key={item.id}
-              type="button"
-              onClick={() => setActiveId(item.id)}
-              onMouseEnter={() => setActiveId(item.id)}
-              onFocus={() => setActiveId(item.id)}
-              aria-pressed={isSelected}
-              className="w-full text-left group space-y-2 py-1 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E35619] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F8F9FA]"
+              tabIndex={0}
+              onMouseEnter={() => setHoveredId(item.id)}
+              onFocus={() => setHoveredId(item.id)}
+              onBlur={() => setHoveredId(null)}
+              className={`space-y-2 transition-opacity duration-200 cursor-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E35619] focus-visible:ring-offset-4 focus-visible:ring-offset-[#F8F9FA] ${
+                isDimmed ? 'opacity-50' : 'opacity-100'
+              }`}
             >
               <div className="flex items-baseline justify-between gap-4">
                 <span
-                  className={`font-display text-base transition-colors ${
-                    isSelected
+                  className={`font-display text-base transition-colors duration-200 ${
+                    isHovered
                       ? 'font-bold text-[#0B132B]'
-                      : 'font-semibold text-[#0B132B]/70 group-hover:text-[#0B132B]'
+                      : 'font-semibold text-[#0B132B]'
                   }`}
                 >
                   {item.country}
                 </span>
-                <span className="inline-flex items-baseline gap-2.5 tabular-nums">
-                  <span className="text-[11px] text-[#0B132B]/50">
-                    {100 - item.score}% gap
-                  </span>
-                  <span
-                    className={`font-display text-2xl sm:text-3xl font-bold transition-colors ${
-                      isSelected ? 'text-[#E35619]' : 'text-[#0B132B]'
-                    }`}
-                  >
-                    {item.score}%
-                  </span>
+                <span
+                  className={`font-display text-2xl sm:text-3xl font-bold tabular-nums transition-colors duration-200 ${
+                    isHovered ? 'text-[#E35619]' : 'text-[#0B132B]'
+                  }`}
+                >
+                  {item.score}%
                 </span>
               </div>
 
-              {/* Scale track showing high-score bar vs remaining literacy gap */}
               <div
                 className="h-2.5 w-full bg-[rgba(11,19,43,0.08)] relative overflow-hidden"
                 role="presentation"
               >
-                {/* Faint 25% and 50% gridlines */}
                 <span
                   aria-hidden="true"
                   className="absolute left-1/4 top-0 bottom-0 w-px bg-[rgba(11,19,43,0.08)]"
@@ -131,40 +122,26 @@ export function EurobarometerChart() {
                   className="absolute left-3/4 top-0 bottom-0 w-px bg-[rgba(11,19,43,0.08)]"
                 />
                 <div
-                  className={`h-full transition-all duration-700 ease-out ${
-                    isSelected ? 'bg-[#E35619]' : 'bg-[#0B132B]'
+                  className={`h-full transition-all duration-500 ease-out ${
+                    isHovered ? 'bg-[#E35619]' : 'bg-[#0B132B]'
                   }`}
                   style={{
                     width: barWidth,
-                    transitionDelay: `${idx * 90}ms`,
+                    transitionDelay: inView ? '0ms' : `${idx * 90}ms`,
                   }}
                 />
               </div>
-            </button>
+            </div>
           );
         })}
       </div>
 
-      {/* Baseline Scale Ticks */}
       <div className="flex justify-between text-[11px] text-[#0B132B]/50 tabular-nums pt-1 border-t border-[rgba(11,19,43,0.10)]">
         <span>0%</span>
         <span>25%</span>
         <span>50%</span>
         <span>75%</span>
         <span>100%</span>
-      </div>
-
-      {/* Contextual Gap Readout */}
-      <div
-        aria-live="polite"
-        className="border-l-2 border-[#E35619] pl-4 py-0.5 space-y-0.5"
-      >
-        <p className="text-sm font-semibold text-[#0B132B] tabular-nums">
-          {activeCountry.country}: {activeCountry.score}% scored high ({gapPercent}% room to grow)
-        </p>
-        <p className="type-caption text-[#0B132B]/72">
-          These four partner countries were among the lowest-scoring in Europe in 2023, which is why our groups are coming together in Tokaj.
-        </p>
       </div>
     </figure>
   );

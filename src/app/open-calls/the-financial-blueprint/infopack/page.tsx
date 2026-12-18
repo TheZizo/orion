@@ -19,7 +19,7 @@ import { Eyebrow } from '@/components/ui/Eyebrow';
 import { CopyInfopackLinkButton } from '@/components/infopack/CopyInfopackLinkButton';
 import { InfopackToc, TocSectionItem } from '@/components/infopack/InfopackToc';
 import { EurobarometerChart } from '@/components/infopack/EurobarometerChart';
-import { CohortConstellation } from '@/components/infopack/CohortConstellation';
+import { ExchangeMomentsDeck } from '@/components/infopack/ExchangeMomentsDeck';
 import { BlueprintCurriculumExplorer } from '@/components/infopack/BlueprintCurriculumExplorer';
 import { ProgrammeFlightPlan } from '@/components/infopack/ProgrammeFlightPlan';
 import { VenuePhotoShowcase } from '@/components/infopack/VenuePhotoShowcase';
@@ -337,16 +337,10 @@ export default function FinancialBlueprintInfopackPage() {
                 Ten days of practical money skills, simulations, and international community in Bodrogkeresztúr, Hungary (Tokaj wine region).
               </p>
 
-              {/* Drafting Metadata Strip */}
-              <div className="pt-3 border-t border-white/12 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[rgba(248,249,250,0.74)] tabular-nums">
-                <span className="font-semibold text-[#F8F9FA]">
-                  Project number: {GRANT_NUMBER}
-                </span>
-                <span>48.16° N, 21.36° E (Tokaj, Hungary)</span>
-                <span>
-                  Funded by Erasmus+ (accommodation, meals, workshops and travel up to country limits)
-                </span>
-              </div>
+              {/* Funding Summary Line */}
+              <p className="pt-3 border-t border-white/12 text-xs text-[rgba(248,249,250,0.74)]">
+                Funded by Erasmus+ (accommodation, meals, workshops and travel up to country limits)
+              </p>
             </div>
 
             {/* Right 5 cols: Borderless Dossier Ledger & Primary Actions */}
@@ -420,19 +414,16 @@ export default function FinancialBlueprintInfopackPage() {
       <Section tone="light" spacing="lg" id="story" className="scroll-mt-28">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
-            {/* Left 6 cols: Magazine Narrative */}
-            <div className="lg:col-span-6 space-y-6">
+            {/* Left 6 cols: Two Short, Airy Editorial Paragraphs */}
+            <div className="lg:col-span-6 space-y-5">
               <h2 className="type-h1 text-[#0B132B]">
                 Why we built this exchange
               </h2>
               <p className="type-body-lg text-[#0B132B] leading-relaxed">
-                Money is part of almost every decision we make, from groceries and coffee with friends to rent, bills and saving for the future. Yet many young people finish school without ever learning how to make a budget, read a bank offer or understand what inflation does to their savings. The moment they move out or start university, they face these choices alone for the first time.
+                Money is part of almost every decision we make, from groceries and coffee with friends to rent, bills and saving for the future. Yet many young people finish school without ever learning how to make a budget, read a bank offer or understand what inflation does to their savings.
               </p>
               <p className="type-body text-[#0B132B]/85 leading-relaxed">
-                The gap is real. In the 2023 Eurobarometer survey on financial literacy, Romania (13%), Spain (19%), Hungary (22%) and the Czech Republic (25%) were among the countries with the lowest scores in Europe.
-              </p>
-              <p className="type-body text-[#0B132B]/85 leading-relaxed">
-                The Financial Blueprint brings together young people from these four countries to change that, through hands-on workshops, simulations and a supportive international group where everyone learns together.
+                The moment they move out or start university, they face these choices alone for the first time. The Financial Blueprint brings together young people from four of the lowest-scoring countries in Europe to change that, through hands-on workshops, simulations and a supportive international group where everyone learns together.
               </p>
             </div>
 
@@ -464,7 +455,7 @@ export default function FinancialBlueprintInfopackPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <CohortConstellation />
+              <ExchangeMomentsDeck />
             </div>
           </div>
         </Container>
@@ -1042,9 +1033,12 @@ export default function FinancialBlueprintInfopackPage() {
               />
             </div>
 
-            <p className="pt-8 border-t border-white/10 text-xs text-[rgba(248,249,250,0.58)] leading-relaxed">
-              {ORION_ORG.erasmusDisclaimer}
-            </p>
+            <div className="pt-8 border-t border-white/10 space-y-2 text-xs text-[rgba(248,249,250,0.58)] leading-relaxed">
+              <p className="font-semibold text-[rgba(248,249,250,0.78)] tabular-nums">
+                Project number: {GRANT_NUMBER}
+              </p>
+              <p>{ORION_ORG.erasmusDisclaimer}</p>
+            </div>
           </div>
         </Container>
       </Section>

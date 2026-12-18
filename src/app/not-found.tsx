@@ -52,7 +52,7 @@ export default function NotFound() {
         <div className="max-w-2xl space-y-6">
           <div className="inline-flex items-center gap-2.5 text-xs font-medium text-[rgba(248,249,250,0.75)] tabular-nums">
             <SparkleStar size={14} color="#E35619" />
-            <span>404 / Trajectory off-course (47.53° N, 21.62° E)</span>
+            <span>404 / Trajectory off-course</span>
           </div>
 
           <h1 id="not-found-heading" className="type-h1 text-[#F8F9FA]">

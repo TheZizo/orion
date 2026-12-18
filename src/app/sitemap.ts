@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '/projects', lastModified: activeUpdatedAt, changeFrequency: 'monthly', priority: 0.8 },
     { path: '/partners', lastModified: activeUpdatedAt, changeFrequency: 'monthly', priority: 0.8 },
     { path: '/contact', lastModified: activeUpdatedAt, changeFrequency: 'monthly', priority: 0.7 },
+    { path: '/terms', lastModified: activeUpdatedAt, changeFrequency: 'yearly', priority: 0.5 },
     { path: '/privacy', lastModified: privacyUpdatedAt, changeFrequency: 'yearly', priority: 0.4 },
   ];
 
@@ -43,7 +44,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: call.status === 'Closed' ? 0.5 : 0.9,
   }));
 
-  const projectEntries: MetadataRoute.Sitemap = getProjects().map((project) => ({
+  const projectEntries: MetadataRoute.Sitemap = getProjects()
+    .filter((project) => project.slug !== 'the-financial-blueprint')
+    .map((project) => ({
     url: `${BASE_URL}/projects/${project.slug}`,
     lastModified:
       project.slug === 'reforest' || project.status === 'Completed'

@@ -11,9 +11,13 @@ import { PhotoGalleryGrid } from './PhotoGalleryGrid';
 
 export interface ProjectsArchiveProps {
   initialProjects: Project[];
+  showFilters?: boolean;
 }
 
-export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
+export function ProjectsArchive({
+  initialProjects,
+  showFilters = false,
+}: ProjectsArchiveProps) {
   const [statusFilter, setStatusFilter] = useState<ProjectStatus | 'all'>('all');
   const [actionFilter, setActionFilter] = useState<string>('all');
   const [countryFilter, setCountryFilter] = useState<string>('all');
@@ -74,7 +78,8 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
 
   return (
     <div className="space-y-16 md:space-y-24">
-      {/* Visually Quiet Filter Bar */}
+      {/* Optional Filter Bar (hidden by default while archive is small) */}
+      {showFilters && (
       <div className="border-b border-[rgba(11,19,43,0.10)] pb-6 space-y-6">
         {/* Quick Status Filter Pills */}
         <div
@@ -202,6 +207,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
           )}
         </div>
       </div>
+      )}
 
       {/* Editorial Entries */}
       {filteredProjects.length === 0 ? (
@@ -228,6 +234,14 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
           {filteredProjects.map((project, idx) => {
             const thumbnail = project.gallery[0];
             const isReversed = idx % 2 === 1;
+            const projectHref =
+              project.slug === 'the-financial-blueprint'
+                ? '/open-calls/the-financial-blueprint/infopack'
+                : `/projects/${project.slug}`;
+            const ctaLabel =
+              project.slug === 'the-financial-blueprint'
+                ? 'Read the infopack'
+                : 'Read project details';
 
             return (
               <article
@@ -243,7 +257,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                   <div className="group relative aspect-[16/10] w-full bg-[#0B132B] overflow-hidden border border-[rgba(11,19,43,0.10)]">
                     {thumbnail ? (
                       <Link
-                        href={`/projects/${project.slug}`}
+                        href={projectHref}
                         className="block relative w-full h-full focus-visible:outline-none"
                       >
                         <Image
@@ -469,7 +483,7 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                   {/* Title */}
                   <h2 className="type-h2 text-[#0B132B]">
                     <Link
-                      href={`/projects/${project.slug}`}
+                      href={projectHref}
                       className="hover:underline underline-offset-4"
                     >
                       {project.title}
@@ -491,10 +505,10 @@ export function ProjectsArchive({ initialProjects }: ProjectsArchiveProps) {
                   {/* Action Link */}
                   <div className="pt-2">
                     <Link
-                      href={`/projects/${project.slug}`}
+                      href={projectHref}
                       className="inline-flex items-center text-sm font-semibold text-[#0B132B] hover:text-[#e35619] transition-colors underline underline-offset-4"
                     >
-                      Read project details
+                      {ctaLabel}
                     </Link>
                   </div>
                 </div>

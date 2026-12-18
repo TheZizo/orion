@@ -16,12 +16,38 @@
   --font-body: var(--font-inter), system-ui, sans-serif;
 }
 
+:root {
+  --orion-nav-h: 4rem;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --orion-nav-h: 5rem;
+  }
+}
+
+:root[data-nav-scrolled="true"] {
+  --orion-nav-h: 3.25rem;
+}
+
+@media (min-width: 768px) {
+  :root[data-nav-scrolled="true"] {
+    --orion-nav-h: 3.5rem;
+  }
+}
+
+html {
+  background-color: #0B132B;
+  overscroll-behavior: none;
+}
+
 body {
   background-color: #F8F9FA;
   color: #0B132B;
   font-family: var(--font-body);
   margin: 0;
   padding: 0;
+  overscroll-behavior: none;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

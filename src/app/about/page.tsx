@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { getTeam, ORION_ORG, formatCoordinates } from '@/lib/orionData';
+import { getTeam, ORION_ORG } from '@/lib/orionData';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { MotionTrailDivider } from '@/components/motifs/MotionTrailDivider';
 import { SparkleStar } from '@/components/motifs/SparkleStar';
@@ -75,8 +75,8 @@ export default function AboutPage() {
               <span className="w-2 h-2 rounded-full bg-[#E35619]" aria-hidden="true" />
               <span>Debrecen Anchor Station</span>
             </div>
-            <div className="text-[rgba(248,249,250,0.72)] tabular-nums">
-              {formatCoordinates(ORION_ORG.coordinates)}, {ORION_ORG.region}
+            <div className="text-[rgba(248,249,250,0.72)]">
+              {ORION_ORG.seat}, {ORION_ORG.region}
             </div>
             <div className="border-t border-[rgba(248,249,250,0.12)] pt-3 space-y-1.5">
               <div className="font-semibold text-[#F8F9FA]">{ORION_ORG.legalName}</div>

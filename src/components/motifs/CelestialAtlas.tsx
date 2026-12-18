@@ -182,9 +182,9 @@ export function CelestialAtlas({
         return {
           ...node,
           title: 'The Financial Blueprint — Hungary',
-          dateLabel: 'March 2027, Eastern Hungary',
+          dateLabel: '18–28 March 2027, Bodrogkeresztúr (Tokaj)',
           summary:
-            'An upcoming Orion-hosted exchange in Eastern Hungary exploring practical budgeting, everyday banking, and AI money tools.',
+            'Orion’s hosted exchange in Bodrogkeresztúr (Tokaj wine region) exploring practical budgeting, everyday banking, business simulations, and AI money tools.',
         };
       }
       if (node.id === 'project-reforest') {

@@ -110,6 +110,19 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
                   <dt className="text-xs text-[rgba(11,19,43,0.68)]">Host country</dt>
                   <dd className="font-medium text-[#0B132B] mt-0.5">{project.country}</dd>
                 </div>
+                {project.slug === 'the-financial-blueprint' && (
+                  <div>
+                    <dt className="text-xs text-[rgba(11,19,43,0.68)]">Participant infopack</dt>
+                    <dd className="mt-1">
+                      <Link
+                        href="/open-calls/the-financial-blueprint/infopack"
+                        className="font-semibold text-[#0B132B] underline underline-offset-4 hover:text-[#E35619] transition-colors"
+                      >
+                        Read the official Infopack →
+                      </Link>
+                    </dd>
+                  </div>
+                )}
                 {project.slug === 'reforest' && (
                   <div>
                     <dt className="text-xs text-[rgba(11,19,43,0.68)]">Official project portal</dt>

@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: '', lastModified: activeUpdatedAt, changeFrequency: 'weekly', priority: 1.0 },
     { path: '/about', lastModified: activeUpdatedAt, changeFrequency: 'monthly', priority: 0.8 },
     { path: '/open-calls', lastModified: activeUpdatedAt, changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/open-calls/the-financial-blueprint/infopack', lastModified: activeUpdatedAt, changeFrequency: 'weekly', priority: 0.9 },
     { path: '/projects', lastModified: activeUpdatedAt, changeFrequency: 'monthly', priority: 0.8 },
     { path: '/partners', lastModified: activeUpdatedAt, changeFrequency: 'monthly', priority: 0.8 },
     { path: '/contact', lastModified: activeUpdatedAt, changeFrequency: 'monthly', priority: 0.7 },

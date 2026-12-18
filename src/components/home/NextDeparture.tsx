@@ -15,7 +15,7 @@ export function NextDeparture() {
           {/* Left 7 Columns: Blueprint Editorial Narrative & Actions */}
           <div className="lg:col-span-7 space-y-5 min-w-0">
             <div className="type-eyebrow text-[#0B132B]/60 tabular-nums">
-              Next departure, March 2027
+              Next departure, 18–28 March 2027
             </div>
 
             <h2 className="type-h2 text-[#0B132B]">
@@ -23,7 +23,7 @@ export function NextDeparture() {
             </h2>
 
             <p className="type-body-lg text-[rgba(11,19,43,0.85)] max-w-[65ch] leading-relaxed">
-              Nine days of practical budgeting, AI money tools, and European teamwork in Eastern Hungary.
+              Ten days of practical budgeting, business simulations, AI money tools, and European teamwork in Bodrogkeresztúr, Hungary (Tokaj wine region).
             </p>
 
             {/* Primary Action Row */}
@@ -32,7 +32,7 @@ export function NextDeparture() {
                 href="/open-calls/the-financial-blueprint"
                 className="inline-flex items-center justify-center bg-[#e35619] hover:bg-[#ff6929] text-[#0B132B] font-bold px-6 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B132B]"
               >
-                Register early interest
+                Apply by 4 March 2027
               </Link>
               <span className="border border-[rgba(11,19,43,0.16)] bg-white px-3.5 py-2 text-xs font-semibold text-[#0B132B] tabular-nums">
                 Grant 2026-1-HU01-KA152-YOU-000399636
@@ -46,13 +46,13 @@ export function NextDeparture() {
               <div className="p-5 border-b border-r border-[rgba(11,19,43,0.10)]">
                 <dt className="text-xs text-[rgba(11,19,43,0.68)]">When</dt>
                 <dd className="text-sm font-semibold text-[#0B132B] mt-1 tabular-nums">
-                  March 2027 (9 days)
+                  18–28 Mar 2027 (10 days)
                 </dd>
               </div>
               <div className="p-5 border-b border-[rgba(11,19,43,0.10)]">
                 <dt className="text-xs text-[rgba(11,19,43,0.68)]">Where</dt>
                 <dd className="text-sm font-semibold text-[#0B132B] mt-1">
-                  Eastern Hungary
+                  Bodrogkeresztúr (Tokaj), HU
                 </dd>
               </div>
               <div className="p-5 border-r border-[rgba(11,19,43,0.10)]">

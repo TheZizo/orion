@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Download, MapPin } from 'lucide-react';
+import { Download, MapPin, ArrowRight } from 'lucide-react';
 import {
   SEED_OPEN_CALLS,
   ORION_ORG,
@@ -369,7 +369,7 @@ export default async function OpenCallDetailPage({ params }: PageProps) {
                         : 'View official project page & infopack ↗'}
                     </span>
                   </a>
-                ) : call.infopackUrl && call.infopackUrl.startsWith('/') ? (
+                ) : call.infopackUrl && call.infopackUrl.startsWith('/') && call.infopackUrl.endsWith('.pdf') ? (
                   <a
                     href={call.infopackUrl}
                     download
@@ -378,6 +378,14 @@ export default async function OpenCallDetailPage({ params }: PageProps) {
                     <Download className="w-4 h-4 mr-2" aria-hidden="true" />
                     <span>Download Infopack PDF</span>
                   </a>
+                ) : call.infopackUrl && call.infopackUrl.startsWith('/') ? (
+                  <Link
+                    href={call.infopackUrl}
+                    className="inline-flex items-center justify-center gap-2 rounded-none px-5 py-2.5 text-sm md:text-base font-semibold tracking-tight bg-[#0B132B] text-[#F8F9FA] hover:bg-[#111D3B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E35619] focus-visible:ring-offset-2 transition-colors duration-150 cursor-pointer select-none w-full sm:w-auto"
+                  >
+                    <span>Read the official Infopack</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </Link>
                 ) : (
                   <div className="inline-flex items-center gap-2 px-4 py-2.5 border border-[rgba(11,19,43,0.14)] bg-white text-xs font-semibold text-[rgba(11,19,43,0.7)]">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#E35619]" aria-hidden="true" />

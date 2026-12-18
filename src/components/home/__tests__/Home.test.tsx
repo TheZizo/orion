@@ -171,7 +171,7 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
       const section = container.querySelector('section');
       expect(section?.className).toContain('bg-[#F8F9FA]');
 
-      expect(screen.getByText(/Next departure, March 2027/i)).toBeInTheDocument();
+      expect(screen.getByText(/Next departure, 18–28 March 2027/i)).toBeInTheDocument();
       expect(
         screen.getByRole('heading', {
           level: 2,
@@ -181,9 +181,9 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
 
       // 2x2 specs grid
       expect(screen.getByText('When')).toBeInTheDocument();
-      expect(screen.getAllByText(/March 2027 \(9 days\)/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/18–28 Mar 2027 \(10 days\)/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.getByText('Where')).toBeInTheDocument();
-      expect(screen.getAllByText(/Eastern Hungary/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/Bodrogkeresztúr \(Tokaj\), HU/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.getByText('Who')).toBeInTheDocument();
       expect(screen.getByText(/Ages 18–26 \(32 \+ 8\)/i)).toBeInTheDocument();
       expect(screen.getByText('Cost')).toBeInTheDocument();
@@ -212,7 +212,7 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
 
       // Actions
       const applyBtn = screen.getByRole('link', {
-        name: /Register early interest/i,
+        name: /Apply by 4 March 2027/i,
       });
       expect(applyBtn).toHaveAttribute(
         'href',

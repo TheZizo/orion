@@ -218,7 +218,7 @@ describe('CelestialAtlas component & projection math', () => {
       // Verify geodesic values for The Financial Blueprint
       expect(screen.getByText(/Host Venue, Hungary/i)).toBeInTheDocument();
       expect(screen.getByText('KA152 Youth Exchange')).toBeInTheDocument();
-      expect(screen.getByText('Opening soon')).toBeInTheDocument();
+      expect(screen.getByText('Open')).toBeInTheDocument();
 
       // Verify complete untruncated copy without line-clamp-2
       const summaryParagraph = container.querySelector('p.type-body');

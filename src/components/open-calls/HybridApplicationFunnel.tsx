@@ -180,6 +180,8 @@ export function HybridApplicationFunnel({
     `Application inquiry: ${call.title}`
   )}`;
 
+  const isCoyotePortal = portalUrl.includes('coyotenetwork.eu');
+
   return (
     <div
       data-testid="network-gateway-portal-card"
@@ -190,14 +192,28 @@ export function HybridApplicationFunnel({
       <div className="relative space-y-5">
         <div className="space-y-2">
           <div className="text-xs font-semibold text-[rgba(248,249,250,0.68)]">
-            Centralized network applications
+            {isCoyotePortal ? 'Official application portal' : 'Centralized network applications'}
           </div>
           <h3 className="type-h3 text-[#F8F9FA] font-semibold">
-            Apply via the Orion Network Gateway Portal
+            {isCoyotePortal
+              ? 'Apply via the Coyote Network Portal'
+              : 'Apply via the Orion Network Gateway Portal'}
           </h3>
           <p className="type-body text-[rgba(248,249,250,0.82)] max-w-2xl leading-relaxed">
-            All participant applications across the Orion network are submitted through our centralized gateway portal. Complete your profile and motivation statement there to be considered for{' '}
-            <strong className="text-[#F8F9FA]">{call.title}</strong>.
+            {isCoyotePortal ? (
+              <>
+                Submit your application for{' '}
+                <strong className="text-[#F8F9FA]">{call.title}</strong> directly on the Coyote
+                Network Portal. We select participants based on motivation, interest in the topic,
+                gender balance, and equal opportunities.
+              </>
+            ) : (
+              <>
+                All participant applications across the Orion network are submitted through our
+                centralized gateway portal. Complete your profile and motivation statement there to
+                be considered for <strong className="text-[#F8F9FA]">{call.title}</strong>.
+              </>
+            )}
           </p>
         </div>
 
@@ -211,7 +227,9 @@ export function HybridApplicationFunnel({
               rel="noopener noreferrer"
               className="w-full sm:w-auto"
             >
-              <span>Open Network Gateway Portal</span>
+              <span>
+                {isCoyotePortal ? 'Apply on Coyote Network Portal' : 'Open Network Gateway Portal'}
+              </span>
               <ExternalLink className="w-4 h-4 ml-2" aria-hidden="true" />
               <span className="sr-only">(opens in a new tab)</span>
             </Button>

@@ -44,10 +44,10 @@ describe('orionData', () => {
       const calls = getOpenCalls();
       expect(calls.length).toBe(2);
 
-      const hasOpeningSoon = calls.some((c) => c.status === 'Opening soon');
+      const hasOpen = calls.some((c) => c.status === 'Open');
       const hasClosed = calls.some((c) => c.status === 'Closed');
 
-      expect(hasOpeningSoon).toBe(true);
+      expect(hasOpen).toBe(true);
       expect(hasClosed).toBe(true);
     });
 
@@ -58,9 +58,9 @@ describe('orionData', () => {
     });
 
     it('filters calls by status', () => {
-      const openingSoon = getOpenCalls({ status: 'Opening soon' });
-      expect(openingSoon.length).toBe(1);
-      expect(openingSoon[0].slug).toBe('the-financial-blueprint');
+      const openCalls = getOpenCalls({ status: 'Open' });
+      expect(openCalls.length).toBe(1);
+      expect(openCalls[0].slug).toBe('the-financial-blueprint');
 
       const closed = getOpenCalls({ status: 'Closed' });
       expect(closed.length).toBe(1);
@@ -81,7 +81,7 @@ describe('orionData', () => {
       const blueprint = getOpenCallBySlug('the-financial-blueprint');
       expect(blueprint).toBeDefined();
       expect(blueprint?.title).toContain('The Financial Blueprint');
-      expect(blueprint?.status).toBe('Opening soon');
+      expect(blueprint?.status).toBe('Open');
 
       const reforest = getOpenCallBySlug('reforest-romania');
       expect(reforest).toBeDefined();
@@ -158,7 +158,7 @@ describe('orionData', () => {
 
       expect(blueprint.id).toBe('call-the-financial-blueprint');
       expect(blueprint.kind).toBe('open-call');
-      expect(blueprint.statusLabel).toBe('Opening soon');
+      expect(blueprint.statusLabel).toBe('Open');
       expect(blueprint.href).toBe('/open-calls/the-financial-blueprint');
 
       expect(partner.id).toBe('partner-horizon');

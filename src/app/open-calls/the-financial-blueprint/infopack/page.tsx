@@ -393,7 +393,7 @@ export default function FinancialBlueprintInfopackPage() {
                   </p>
                 </div>
 
-                <ol className="divide-y divide-[rgba(11,19,43,0.12)] border-y border-[rgba(11,19,43,0.14)] list-none m-0 p-0">
+                <ol className="divide-y divide-[rgba(11,19,43,0.12)] border-y border-[rgba(11,19,43,0.14)] list-none p-0">
                   {TOPIC_CARDS.map((card, idx) => (
                     <li
                       key={card.title}
@@ -459,10 +459,10 @@ export default function FinancialBlueprintInfopackPage() {
                     className="shrink-0 mt-1"
                   />
                   <div className="space-y-1">
-                    <p className="font-display text-xl sm:text-2xl font-bold text-[#0B132B] m-0">
+                    <p className="font-display text-xl sm:text-2xl font-bold text-[#0B132B]">
                       Sound like your kind of ten days?
                     </p>
-                    <p className="text-sm text-[#0B132B]/70 m-0 tabular-nums">
+                    <p className="text-sm text-[#0B132B]/70 tabular-nums">
                       Takes about 10 minutes on Coyote Network. Apply by {DEADLINE_LABEL}.
                     </p>
                   </div>
@@ -513,10 +513,10 @@ export default function FinancialBlueprintInfopackPage() {
                     Priority for fewer opportunities
                   </h3>
                 </div>
-                <p className="type-body text-[#0B132B]/80 leading-relaxed m-0">
+                <p className="type-body text-[#0B132B]/80 leading-relaxed">
                   Half of each national group is reserved for young people facing social, economic, geographical, or educational barriers. If this describes you, you will be given priority.
                 </p>
-                <p className="text-xs text-[#0B132B]/62 leading-relaxed pt-4 border-t border-[rgba(11,19,43,0.10)] m-0">
+                <p className="text-xs text-[#0B132B]/62 leading-relaxed pt-4 border-t border-[rgba(11,19,43,0.10)]">
                   Selection is based on motivation, curiosity, gender balance, and equal opportunities.
                 </p>
               </aside>
@@ -625,32 +625,33 @@ export default function FinancialBlueprintInfopackPage() {
                 </ul>
               </div>
 
-              {/* Green travel note positioned directly beneath the travel limits */}
-              <p className="text-sm text-[#0B132B]/80 leading-relaxed border-l-2 border-[#E35619] pl-4 max-w-3xl m-0">
-                <strong className="font-semibold text-[#0B132B]">
-                  Green travel:
-                </strong>{' '}
-                Travel to the project is organised as green travel, meaning using low-emission transport such as trains, buses, or carpooling for most of your round trip whenever practical.
-              </p>
-
-              {/* Apply CTA #3 Right Below Open Ledger */}
+              {/* Balanced Footer Row: Green Travel Explanation (Left) + Apply CTA #3 (Right) */}
               <div
                 id="infopack-cta-travel"
-                className="flex flex-wrap items-center gap-5 print:hidden"
+                className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center pt-2"
               >
-                <a
-                  href={APPLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-[#E35619] hover:bg-[#eb6124] active:bg-[#c9460e] text-[#0B132B] font-bold text-sm px-6 py-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B132B]"
-                >
-                  <span>Apply on Coyote Network</span>
-                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-                <span className="text-xs text-[#0B132B]/65">
-                  No participation fee. You only arrange your mandatory travel insurance.
-                </span>
+                <p className="lg:col-span-7 text-sm text-[#0B132B]/80 leading-relaxed border-l-2 border-[#E35619] pl-4 max-w-[60ch]">
+                  <strong className="font-semibold text-[#0B132B]">
+                    Green travel:
+                  </strong>{' '}
+                  Travel to the project is organised as green travel, meaning using low-emission transport such as trains, buses, or carpooling for most of your round trip whenever practical.
+                </p>
+
+                <div className="lg:col-span-5 flex flex-col items-start lg:items-end gap-2 print:hidden">
+                  <a
+                    href={APPLY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 bg-[#E35619] hover:bg-[#eb6124] active:bg-[#c9460e] text-[#0B132B] font-bold text-sm px-6 py-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B132B]"
+                  >
+                    <span>Apply on Coyote Network</span>
+                    <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                  <span className="text-xs text-[#0B132B]/65 lg:text-right">
+                    No participation fee. You only arrange your mandatory travel insurance.
+                  </span>
+                </div>
               </div>
             </div>
           </Container>
@@ -864,10 +865,10 @@ export default function FinancialBlueprintInfopackPage() {
               </div>
 
               <div className="pt-6 border-t border-white/10 space-y-1.5 text-xs text-[rgba(248,249,250,0.58)] leading-relaxed">
-                <p className="font-semibold text-[rgba(248,249,250,0.78)] tabular-nums m-0">
+                <p className="font-semibold text-[rgba(248,249,250,0.78)] tabular-nums">
                   Project number: {GRANT_NUMBER}
                 </p>
-                <p className="m-0">{ORION_ORG.erasmusDisclaimer}</p>
+                <p>{ORION_ORG.erasmusDisclaimer}</p>
               </div>
             </div>
 

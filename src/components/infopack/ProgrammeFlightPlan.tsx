@@ -330,7 +330,7 @@ export function ProgrammeFlightPlan() {
                       isHighlighted
                         ? '#E35619'
                         : isTravel
-                          ? '#F8F9FA'
+                          ? '#F7F5F0'
                           : '#0B132B'
                     }
                     stroke={

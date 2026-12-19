@@ -2,16 +2,17 @@ import React, { useId } from 'react';
 import { SparkleStar } from '@/components/motifs/SparkleStar';
 
 export interface MotionTrailDividerProps {
-  from?: 'navy' | 'offwhite' | 'white';
-  to?: 'navy' | 'offwhite' | 'white';
+  from?: 'navy' | 'offwhite' | 'white' | 'paper';
+  to?: 'navy' | 'offwhite' | 'white' | 'paper';
   height?: number;
   className?: string;
 }
 
-const SURFACE_HEX: Record<'navy' | 'offwhite' | 'white', string> = {
+const SURFACE_HEX: Record<'navy' | 'offwhite' | 'white' | 'paper', string> = {
   navy: '#0B132B',
   offwhite: '#F8F9FA',
   white: '#FFFFFF',
+  paper: '#F7F5F0',
 };
 
 /**

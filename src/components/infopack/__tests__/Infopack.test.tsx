@@ -278,11 +278,12 @@ describe('Infopack components & page', () => {
       ).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText(/4 March 2027/i).length).toBeGreaterThanOrEqual(1);
 
-      // Multiple Apply CTAs distributed across the single scroll
+      // Multiple Apply CTAs distributed across the single scroll + floating pill
       const applyLinks = screen.getAllByRole('link', {
         name: /Apply on Coyote Network/i,
       });
       expect(applyLinks.length).toBeGreaterThanOrEqual(4);
+      expect(screen.getByTestId('floating-apply-pill')).toBeInTheDocument();
 
       // Verify zero em dashes anywhere in rendered text
       expect(container.textContent).not.toContain('—');

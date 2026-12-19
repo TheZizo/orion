@@ -17,6 +17,11 @@ import { StatusBadge } from '@/components/ui/StatusBadge';
 import { CopyInfopackLinkButton } from '@/components/infopack/CopyInfopackLinkButton';
 import { ProgrammeFlightPlan } from '@/components/infopack/ProgrammeFlightPlan';
 import { VenuePhotoShowcase } from '@/components/infopack/VenuePhotoShowcase';
+import { FloatingApplyPill } from '@/components/infopack/FloatingApplyPill';
+import {
+  TokajContourBackdrop,
+  TokajPassportStamp,
+} from '@/components/infopack/TokajEditorialMotifs';
 import {
   EligibilitySelfCheck,
   EligibilityCriterion,
@@ -207,7 +212,10 @@ export default function FinancialBlueprintInfopackPage() {
       />
 
       {/* 1. Warm Hero Masthead: All Essential Facts Upfront + Apply CTA #1 */}
-      <section className="relative bg-[#0B132B] text-[#F8F9FA] overflow-hidden pt-12 pb-14 md:pt-16 md:pb-16">
+      <section
+        id="infopack-hero"
+        className="relative bg-[#0B132B] text-[#F8F9FA] overflow-hidden pt-12 pb-14 md:pt-16 md:pb-16"
+      >
         <Container className="relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
             {/* Left 7 cols: Title, Warm Hook & Funding Line */}
@@ -328,13 +336,17 @@ export default function FinancialBlueprintInfopackPage() {
         </Container>
       </section>
 
-      <MotionTrailDivider from="navy" to="offwhite" height={48} />
+      <MotionTrailDivider from="navy" to="paper" height={48} />
 
-      {/* UNIFIED OPEN EDITORIAL CANVAS (#F8F9FA) — ZERO CARD GRIDS */}
-      <div className="w-full bg-[#F8F9FA] text-[#0B132B]">
-        {/* 2. The Story — Pure Asymmetric Editorial Typography */}
-        <section className="py-12 md:py-16">
-          <Container>
+      {/* UNIFIED OPEN WARM PAPER EDITORIAL CANVAS (#F7F5F0) — ZERO CARD GRIDS */}
+      <div className="w-full bg-[#F7F5F0] text-[#0B132B]">
+        {/* 2. The Story — Pure Asymmetric Editorial Typography + Whisper-Thin Tokaj Contours */}
+        <section className="relative overflow-hidden py-12 md:py-16">
+          <TokajContourBackdrop
+            variant="right"
+            className="hidden md:block absolute -right-12 -bottom-10 w-[460px] lg:w-[560px] h-auto"
+          />
+          <Container className="relative z-10">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
               <div className="lg:col-span-5 space-y-3">
                 <div className="text-xs font-display font-semibold text-[#E35619] tabular-nums">
@@ -537,72 +549,87 @@ export default function FinancialBlueprintInfopackPage() {
                 </div>
 
                 <ul className="divide-y divide-[rgba(11,19,43,0.12)] border-b border-[rgba(11,19,43,0.16)] md:border-t-0 border-t border-[rgba(11,19,43,0.16)] list-none m-0 p-0">
-                  {COUNTRY_TRAVEL_DATA.map((item) => (
-                    <li
-                      key={item.id}
-                      className="group py-5 sm:py-6 grid grid-cols-12 gap-x-4 gap-y-3 md:gap-6 items-baseline md:items-center border-l-2 border-l-transparent hover:border-l-[#E35619] hover:bg-white/65 pl-3 -ml-3 pr-2 transition-colors"
-                    >
-                      {/* Country + Spots */}
-                      <div className="col-span-7 md:col-span-3">
-                        <h3 className="font-display text-lg font-bold text-[#0B132B] m-0">
-                          {item.country === 'Czechia'
-                            ? 'Czech Republic'
-                            : item.country}
-                        </h3>
-                        <span className="text-xs text-[#0B132B]/55 tabular-nums">
-                          10 participants
-                        </span>
-                      </div>
+                  {COUNTRY_TRAVEL_DATA.map((item) => {
+                    const distancePercent = Math.max(
+                      22,
+                      Math.round((item.maxReimbursementEUR / 309) * 100)
+                    );
+                    return (
+                      <li
+                        key={item.id}
+                        className="group py-5 sm:py-6 grid grid-cols-12 gap-x-4 gap-y-3 md:gap-6 items-baseline md:items-center border-l-2 border-l-transparent hover:border-l-[#E35619] hover:bg-white/65 pl-3 -ml-3 pr-2 transition-colors"
+                      >
+                        {/* Country + Spots */}
+                        <div className="col-span-7 md:col-span-3">
+                          <h3 className="font-display text-lg font-bold text-[#0B132B] m-0">
+                            {item.country === 'Czechia'
+                              ? 'Czech Republic'
+                              : item.country}
+                          </h3>
+                          <span className="text-xs text-[#0B132B]/55 tabular-nums">
+                            10 participants
+                          </span>
+                        </div>
 
-                      {/* Travel Limit (single canonical node, right-aligned on mobile, column 2 on desktop) */}
-                      <div className="col-span-5 md:col-span-2 text-right md:text-left">
-                        <span className="text-[11px] text-[#0B132B]/50 block">
-                          Up to
-                        </span>
-                        <span className="font-display text-2xl font-bold text-[#0B132B] tabular-nums leading-none">
-                          €{item.maxReimbursementEUR}
-                        </span>
-                      </div>
-
-                      {/* Deposit */}
-                      <div className="col-span-12 md:col-span-3 text-sm text-[#0B132B]/78 leading-snug">
-                        <span className="font-semibold text-[#0B132B] block">
-                          {item.depositHeadline}
-                        </span>
-                        <span className="text-xs text-[#0B132B]/65">
-                          {item.id === 'hu'
-                            ? 'Returned after you complete the exchange.'
-                            : 'Your booked travel tickets confirm your spot.'}
-                        </span>
-                      </div>
-
-                      {/* Sending Partner Live Link */}
-                      <div className="col-span-12 md:col-span-4 text-sm">
-                        <span className="md:hidden text-[11px] text-[#0B132B]/50 block mb-0.5">
-                          Sending partner
-                        </span>
-                        {item.isInternalLink ? (
-                          <Link
-                            href={item.partnerUrl}
-                            className="inline-flex items-center gap-1.5 font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 decoration-[rgba(11,19,43,0.28)] hover:decoration-[#E35619] transition-colors"
+                        {/* Travel Limit + Proportional Route Trail */}
+                        <div className="col-span-5 md:col-span-2 text-right md:text-left">
+                          <span className="text-[11px] text-[#0B132B]/50 block">
+                            Up to
+                          </span>
+                          <span className="font-display text-2xl font-bold text-[#0B132B] tabular-nums leading-none">
+                            €{item.maxReimbursementEUR}
+                          </span>
+                          <div
+                            aria-hidden="true"
+                            className="mt-2 ml-auto md:ml-0 h-[3px] w-20 sm:w-24 bg-[rgba(11,19,43,0.11)] relative overflow-hidden"
                           >
-                            <span>{item.partnerName}</span>
-                            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          </Link>
-                        ) : (
-                          <a
-                            href={item.partnerUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1.5 font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 decoration-[rgba(11,19,43,0.28)] hover:decoration-[#E35619] transition-colors"
-                          >
-                            <span>{item.partnerName}</span>
-                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                          </a>
-                        )}
-                      </div>
-                    </li>
-                  ))}
+                            <span
+                              className="block h-full bg-[#0B132B]/40 group-hover:bg-[#E35619] transition-colors duration-300"
+                              style={{ width: `${distancePercent}%` }}
+                            />
+                          </div>
+                        </div>
+
+                        {/* Deposit */}
+                        <div className="col-span-12 md:col-span-3 text-sm text-[#0B132B]/78 leading-snug">
+                          <span className="font-semibold text-[#0B132B] block">
+                            {item.depositHeadline}
+                          </span>
+                          <span className="text-xs text-[#0B132B]/65">
+                            {item.id === 'hu'
+                              ? 'Returned after you complete the exchange.'
+                              : 'Your booked travel tickets confirm your spot.'}
+                          </span>
+                        </div>
+
+                        {/* Sending Partner Live Link */}
+                        <div className="col-span-12 md:col-span-4 text-sm">
+                          <span className="md:hidden text-[11px] text-[#0B132B]/50 block mb-0.5">
+                            Sending partner
+                          </span>
+                          {item.isInternalLink ? (
+                            <Link
+                              href={item.partnerUrl}
+                              className="inline-flex items-center gap-1.5 font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 decoration-[rgba(11,19,43,0.28)] hover:decoration-[#E35619] transition-colors"
+                            >
+                              <span>{item.partnerName}</span>
+                              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            </Link>
+                          ) : (
+                            <a
+                              href={item.partnerUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1.5 font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 decoration-[rgba(11,19,43,0.28)] hover:decoration-[#E35619] transition-colors"
+                            >
+                              <span>{item.partnerName}</span>
+                              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                            </a>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
 
@@ -627,8 +654,12 @@ export default function FinancialBlueprintInfopackPage() {
         </section>
 
         {/* 6. Where You Will Stay, Packing & Contact (Zero Stats Box, Zero Empty Dashed Boxes) */}
-        <section className="py-12 md:py-16 border-t border-[rgba(11,19,43,0.12)]">
-          <Container>
+        <section className="relative overflow-hidden py-12 md:py-16 border-t border-[rgba(11,19,43,0.12)]">
+          <TokajContourBackdrop
+            variant="left"
+            className="hidden md:block absolute -left-24 -top-12 w-[480px] h-auto opacity-75"
+          />
+          <Container className="relative z-10">
             <div className="space-y-12">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
                 <div className="lg:col-span-6 space-y-4">
@@ -785,55 +816,71 @@ export default function FinancialBlueprintInfopackPage() {
         </section>
       </div>
 
-      <MotionTrailDivider from="offwhite" to="navy" height={48} />
+      <MotionTrailDivider from="paper" to="navy" height={48} />
 
-      {/* 6. Warm Closing Invitation Band + Apply CTA #4 */}
-      <section className="w-full bg-[#0B132B] text-[#F8F9FA] py-14 md:py-16">
+      {/* 6. Warm Closing Invitation Band + Tokaj Travel Stamp + Apply CTA #4 */}
+      <section
+        id="infopack-closing"
+        className="w-full bg-[#0B132B] text-[#F8F9FA] py-14 md:py-16"
+      >
         <Container>
-          <div className="max-w-3xl space-y-5">
-            <div className="text-xs font-semibold text-[rgba(248,249,250,0.72)] tabular-nums">
-              Application deadline: {DEADLINE_LABEL}
-            </div>
-            <h2 className="type-h1 sm:text-5xl font-display font-bold text-[#F8F9FA] leading-tight">
-              Come for the money skills, leave with friends from all over the world.
-            </h2>
-            <div className="space-y-3 pt-1 print:hidden">
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href={APPLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 bg-[#E35619] hover:bg-[#eb6124] active:bg-[#c9460e] text-[#0B132B] font-bold text-sm px-6 py-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B132B]"
-                >
-                  <span>Apply on Coyote Network Portal</span>
-                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
-
-                <CopyInfopackLinkButton
-                  tone="dark"
-                  size="md"
-                  label="Copy infopack link"
-                />
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-9 max-w-3xl space-y-5">
+              <div className="text-xs font-semibold text-[rgba(248,249,250,0.72)] tabular-nums">
+                Application deadline: {DEADLINE_LABEL}
               </div>
-              <p className="text-xs text-[rgba(248,249,250,0.68)] leading-relaxed m-0 max-w-xl">
-                Opens{' '}
-                <span className="text-[rgba(248,249,250,0.9)] font-medium">
-                  coyotenetwork.eu
-                </span>
-                , our shared European partner portal used by Hungary, Romania, Spain, and Czechia to manage applications and exchange updates.
-              </p>
+              <h2 className="type-h1 sm:text-5xl font-display font-bold text-[#F8F9FA] leading-tight text-balance">
+                Come for the money skills, leave with friends from all over the world.
+              </h2>
+              <div className="space-y-3 pt-1 print:hidden">
+                <div className="flex flex-wrap items-center gap-4">
+                  <a
+                    href={APPLY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 bg-[#E35619] hover:bg-[#eb6124] active:bg-[#c9460e] text-[#0B132B] font-bold text-sm px-6 py-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B132B]"
+                  >
+                    <span>Apply on Coyote Network Portal</span>
+                    <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+
+                  <CopyInfopackLinkButton
+                    tone="dark"
+                    size="md"
+                    label="Copy infopack link"
+                  />
+                </div>
+                <p className="text-xs text-[rgba(248,249,250,0.68)] leading-relaxed m-0 max-w-xl">
+                  Opens{' '}
+                  <span className="text-[rgba(248,249,250,0.9)] font-medium">
+                    coyotenetwork.eu
+                  </span>
+                  , our shared European partner portal used by Hungary, Romania, Spain, and Czechia to manage applications and exchange updates.
+                </p>
+              </div>
+
+              <div className="pt-6 border-t border-white/10 space-y-1.5 text-xs text-[rgba(248,249,250,0.58)] leading-relaxed">
+                <p className="font-semibold text-[rgba(248,249,250,0.78)] tabular-nums m-0">
+                  Project number: {GRANT_NUMBER}
+                </p>
+                <p className="m-0">{ORION_ORG.erasmusDisclaimer}</p>
+              </div>
             </div>
 
-            <div className="pt-6 border-t border-white/10 space-y-1.5 text-xs text-[rgba(248,249,250,0.58)] leading-relaxed">
-              <p className="font-semibold text-[rgba(248,249,250,0.78)] tabular-nums m-0">
-                Project number: {GRANT_NUMBER}
-              </p>
-              <p className="m-0">{ORION_ORG.erasmusDisclaimer}</p>
+            {/* Decorative Tokaj Postal Cancellation Stamp (Desktop open margin) */}
+            <div className="hidden lg:flex lg:col-span-3 justify-end">
+              <TokajPassportStamp tone="dark" />
             </div>
           </div>
         </Container>
       </section>
+
+      {/* Smart Floating Apply Pill (glides in between Hero and Closing Band) */}
+      <FloatingApplyPill
+        applyUrl={APPLY_URL}
+        deadlineLabel={DEADLINE_LABEL}
+      />
     </>
   );
 }

@@ -541,10 +541,10 @@ export default function FinancialBlueprintInfopackPage() {
                 <div className="space-y-2">
                   <dt className="text-xs font-semibold text-[#E35619]">Who</dt>
                   <dd className="font-display text-2xl sm:text-3xl font-bold text-[#0B132B] tabular-nums leading-tight">
-                    4 countries, 40 people
+                    40 people, ages 18–26
                   </dd>
                   <dd className="type-caption text-[#0B132B]/72 tabular-nums">
-                    Hungary, Romania, Spain and the Czech Republic: 8 participants + 2 group leaders each.
+                    Hungary, Romania, Spain and the Czech Republic: 8 participants (aged 18–26) + 2 group leaders each.
                   </dd>
                 </div>
               </dl>

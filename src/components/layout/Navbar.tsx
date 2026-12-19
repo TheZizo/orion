@@ -43,18 +43,29 @@ export function Navbar() {
     setIsOpen(false);
   }
 
-  // Track vertical scroll to slim the sticky navbar and keep --orion-nav-h in sync
+  // Track vertical scroll with hysteresis (>64px to slim, <16px to restore)
+  // so scroll-clamping on Apple devices can never trigger an oscillation loop.
   useEffect(() => {
+    let rafId = 0;
+
     const syncScroll = () => {
-      const scrolled = window.scrollY > 24;
-      setIsScrolled(scrolled);
-      document.documentElement.dataset.navScrolled = scrolled ? 'true' : 'false';
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        const y = window.scrollY;
+        setIsScrolled((prev) => {
+          const next = prev ? y > 16 : y > 64;
+          document.documentElement.dataset.navScrolled = next ? 'true' : 'false';
+          return next;
+        });
+      });
     };
 
     syncScroll();
     window.addEventListener('scroll', syncScroll, { passive: true });
     return () => {
       window.removeEventListener('scroll', syncScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
       delete document.documentElement.dataset.navScrolled;
     };
   }, []);
@@ -105,14 +116,19 @@ export function Navbar() {
   );
 
   return (
-    <header
-      data-scrolled={isScrolled ? 'true' : 'false'}
-      className={`sticky top-0 z-50 w-full pt-[env(safe-area-inset-top)] backdrop-blur-md border-b border-[rgba(248,249,250,0.14)] transition-colors duration-200 ${
-        isScrolled
-          ? 'bg-[#0B132B]/95 supports-[backdrop-filter]:bg-[#0B132B]/92'
-          : 'bg-[#0B132B]/90 supports-[backdrop-filter]:bg-[#0B132B]/85'
-      }`}
-    >
+    <>
+      {/* Constant-height layout spacer prevents document-height shift when the fixed header slims */}
+      <div
+        aria-hidden="true"
+        className="w-full shrink-0 bg-[#0B132B] border-b border-transparent pt-[env(safe-area-inset-top)]"
+      >
+        <div className="h-16 md:h-20" />
+      </div>
+
+      <header
+        data-scrolled={isScrolled ? 'true' : 'false'}
+        className="fixed top-0 left-0 right-0 z-50 w-full pt-[env(safe-area-inset-top)] bg-[#0B132B] border-b border-[rgba(248,249,250,0.14)] [transform:translate3d(0,0,0)]"
+      >
       <div
         className={`container-orion flex items-center justify-between transition-[height] duration-200 ease-out ${
           isScrolled ? 'h-[52px] md:h-14' : 'h-16 md:h-20'
@@ -223,7 +239,8 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+      </header>
+    </>
   );
 }
 

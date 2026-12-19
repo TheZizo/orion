@@ -206,10 +206,10 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
       expect(screen.getByText('15:00')).toBeInTheDocument();
       expect(screen.getByText('20:00')).toBeInTheDocument();
 
-      // Verified grant reference
+      // Grant code omitted from homepage departure card
       expect(
-        screen.getAllByText(/2026-1-HU01-KA152-YOU-000399636/i).length
-      ).toBeGreaterThanOrEqual(1);
+        screen.queryByText(/2026-1-HU01-KA152-YOU-000399636/i)
+      ).toBeNull();
 
       // Actions
       const applyBtn = screen.getByRole('link', {
@@ -274,10 +274,10 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
         screen.queryByText(/I am starting my first job next autumn/i)
       ).toBeNull();
 
-      const openCallsLink = screen.getByRole('link', {
-        name: /See all open calls/i,
+      const projectsLink = screen.getByRole('link', {
+        name: /See all projects/i,
       });
-      expect(openCallsLink).toHaveAttribute('href', '/open-calls');
+      expect(projectsLink).toHaveAttribute('href', '/projects');
     });
   });
 
@@ -375,35 +375,21 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
       ).toBeInTheDocument();
 
       expect(screen.getByText('zeid@orionyouth.eu')).toBeInTheDocument();
+      expect(screen.getByText('Debrecen, Hungary')).toBeInTheDocument();
       expect(
-        screen.getByText(/2026-1-HU01-KA152-YOU-000399636/i)
-      ).toBeInTheDocument();
+        screen.queryByText(/2026-1-HU01-KA152-YOU-000399636/i)
+      ).toBeNull();
 
-      // 1-Click Copy buttons on dispatch dock
+      // 1-Click Copy button on dispatch dock
       const copyEmailBtn = screen.getByRole('button', {
         name: /Copy coordinator email/i,
       });
-      const copyGrantBtn = screen.getByRole('button', {
-        name: /Copy accredited grant reference/i,
-      });
       expect(copyEmailBtn).toBeInTheDocument();
-      expect(copyGrantBtn).toBeInTheDocument();
 
       // Test copying email
       fireEvent.click(copyEmailBtn);
       expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
         'zeid@orionyouth.eu'
-      );
-      await waitFor(() => {
-        expect(
-          screen.getAllByText(/Copied to clipboard/i).length
-        ).toBeGreaterThan(0);
-      });
-
-      // Test copying grant code
-      fireEvent.click(copyGrantBtn);
-      expect(navigator.clipboard.writeText).toHaveBeenCalledWith(
-        '2026-1-HU01-KA152-YOU-000399636'
       );
       await waitFor(() => {
         expect(

@@ -34,9 +34,6 @@ export function NextDeparture() {
               >
                 Apply by 4 March 2027
               </Link>
-              <span className="border border-[rgba(11,19,43,0.16)] bg-white px-3.5 py-2 text-xs font-semibold text-[#0B132B] tabular-nums">
-                Grant 2026-1-HU01-KA152-YOU-000399636
-              </span>
             </div>
           </div>
 

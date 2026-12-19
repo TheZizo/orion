@@ -82,7 +82,6 @@ export default function AboutPage() {
               <div className="font-semibold text-[#F8F9FA]">{ORION_ORG.legalName}</div>
               <div className="text-[rgba(248,249,250,0.78)]">{ORION_ORG.legalNameLatin}</div>
               <div className="text-[rgba(248,249,250,0.72)]">Mission: &ldquo;{ORION_ORG.tagline}&rdquo;</div>
-              <div className="text-[rgba(248,249,250,0.65)]">Grant {ORION_ORG.grantReference}</div>
             </div>
           </aside>
         }
@@ -199,7 +198,7 @@ export default function AboutPage() {
                 </p>
               </div>
               <div className="border-t border-[rgba(11,19,43,0.10)] pt-4 text-xs text-[rgba(11,19,43,0.72)] tabular-nums">
-                Upcoming hosted exchange: The Financial Blueprint (Grant 2026-1-HU01-KA152-YOU-000399636)
+                Upcoming hosted exchange: The Financial Blueprint (18–28 March 2027, Tokaj)
               </div>
             </div>
 

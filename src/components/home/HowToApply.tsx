@@ -56,10 +56,10 @@ export function HowToApply() {
           </div>
 
           <Link
-            href="/open-calls"
+            href="/projects"
             className="text-sm font-semibold text-[#0B132B] hover:underline whitespace-nowrap self-start sm:self-end"
           >
-            See all open calls
+            See all projects
           </Link>
         </div>
 

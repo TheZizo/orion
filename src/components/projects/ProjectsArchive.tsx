@@ -490,11 +490,9 @@ export function ProjectsArchive({
                           </div>
                         </div>
 
-                        {project.grantReference && (
-                          <div className="relative z-10 border-t border-[rgba(248,249,250,0.16)] pt-3 text-xs text-[rgba(248,249,250,0.8)] tabular-nums">
-                            Grant {project.grantReference}
-                          </div>
-                        )}
+                        <div className="relative z-10 border-t border-[rgba(248,249,250,0.16)] pt-3 text-xs text-[rgba(248,249,250,0.8)]">
+                          {project.country}, funded by Erasmus+
+                        </div>
                       </Link>
                     )}
                   </div>

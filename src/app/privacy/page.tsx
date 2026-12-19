@@ -111,11 +111,7 @@ export default function PrivacyPage() {
                     >
                       Coyote Network Portal (coyotenetwork.eu)
                     </a>{' '}
-                    or designated host-partner registration forms. Selected participants’ mobility records, Youthpass certification details, and travel reimbursement documentation are administered in accordance with Erasmus+ National Agency rules under accredited grant{' '}
-                    <span className="font-semibold text-[#0B132B] tabular-nums">
-                      {ORION_ORG.grantReference}
-                    </span>
-                    .
+                    or designated host-partner registration forms. Selected participants’ mobility records, Youthpass certification details, and travel reimbursement documentation are administered in accordance with Erasmus+ National Agency rules.
                   </p>
                 </div>
               </div>

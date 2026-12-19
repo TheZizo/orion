@@ -135,8 +135,8 @@ describe('About Partition Components', () => {
         screen.getByText('Youthwork / Non-formal education')
       ).toBeInTheDocument();
       expect(
-        screen.getAllByText(/2026-1-HU01-KA152-YOU-000399636/).length
-      ).toBeGreaterThan(0);
+        screen.queryByText(/2026-1-HU01-KA152-YOU-000399636/)
+      ).toBeNull();
       expect(
         screen.getByRole('link', { name: 'zeid@orionyouth.eu' })
       ).toHaveAttribute('href', 'mailto:zeid@orionyouth.eu');

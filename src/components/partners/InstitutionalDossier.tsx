@@ -888,17 +888,16 @@ export function InstitutionalDossier() {
             </span>
             <p className="type-body text-[#0B132B] leading-relaxed">
               Our upcoming hosted initiative <strong>The Financial Blueprint</strong>{' '}
-              (scheduled for March 2027 at Location TBA, Hungary) brings together 32
-              young people aged 18–26 across Hungary, Romania, Spain, and Czechia
-              under accredited grant{' '}
-              <code className="tabular-nums">2026-1-HU01-KA152-YOU-000399636</code>.
+              (18–28 March 2027 in Bodrogkeresztúr, Tokaj wine region) brings together 40
+              young people and leaders aged 18–26 across Hungary, Romania, Spain, and
+              Czechia for ten days of practical financial literacy and simulations.
             </p>
             <div>
               <Link
-                href="/projects/the-financial-blueprint"
+                href="/open-calls/the-financial-blueprint/infopack"
                 className="inline-flex items-center text-xs font-semibold text-[#0B132B] underline underline-offset-4 hover:text-[#E35619] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B132B] focus-visible:ring-offset-2"
               >
-                View Financial Blueprint
+                Read The Financial Blueprint infopack
               </Link>
             </div>
           </div>

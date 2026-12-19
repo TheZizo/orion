@@ -2,7 +2,6 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { ORION_ORG } from '@/lib/orionData';
 
 /**
  * PartnerBand Component — Framed Institutional Dossier on Daylight Off-White (#F8F9FA)
@@ -13,7 +12,7 @@ import { ORION_ORG } from '@/lib/orionData';
  * - Concise 1-sentence Orion Fiatalok Informális Csoportja partnership summary
  * - 2-Column Institutional Dock:
  *   1. Direct Email Dispatch: zeid@orionyouth.eu with 1-click copy
- *   2. Active Grant Reference: 2026-1-HU01-KA152-YOU-000399636
+ *   2. Consortium Profile: Debrecen, Hungary (KA1 & KA2 hosting and sending)
  * - Primary & Secondary CTAs: "Send a partnership inquiry" and "Partner dossier"
  */
 export function PartnerBand() {
@@ -56,7 +55,6 @@ export function PartnerBand() {
   };
 
   const directEmail = 'zeid@orionyouth.eu';
-  const grantRef = ORION_ORG.grantReference || '2026-1-HU01-KA152-YOU-000399636';
 
   return (
     <section className="w-full bg-[#F8F9FA] py-16 md:py-20">
@@ -115,37 +113,19 @@ export function PartnerBand() {
               </div>
             </div>
 
-            {/* Active Grant Reference */}
+            {/* Consortium Profile */}
             <div className="p-5 flex flex-col justify-between gap-3 min-w-0">
               <div>
                 <span className="text-xs text-[rgba(248,249,250,0.55)] font-display block">
-                  Confirmed grant reference
+                  Hosting &amp; sending base
                 </span>
-                <div className="text-lg font-semibold text-[#F8F9FA] tabular-nums mt-1 break-words">
-                  {grantRef}
+                <div className="text-lg font-semibold text-[#F8F9FA] mt-1">
+                  Debrecen, Hungary
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => copyToClipboard('grant', grantRef)}
-                  aria-label="Copy accredited grant reference"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium border border-[rgba(248,249,250,0.22)] text-[rgba(248,249,250,0.85)] hover:text-[#F8F9FA] hover:border-[rgba(248,249,250,0.50)] transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#F8F9FA] cursor-pointer"
-                >
-                  <span aria-hidden="true">⧉</span>
-                  <span>{copiedField === 'grant' ? 'Copied' : 'Copy grant code'}</span>
-                </button>
-
-                {copiedField === 'grant' && (
-                  <div
-                    role="status"
-                    aria-live="polite"
-                    className="px-2.5 py-1 text-xs bg-[#0B132B] border border-[rgba(248,249,250,0.28)] text-[#F8F9FA] font-medium"
-                  >
-                    Copied to clipboard
-                  </div>
-                )}
+              <div className="text-xs text-[rgba(248,249,250,0.72)] leading-relaxed pt-1">
+                Erasmus+ KA1 youth exchanges and KA2 partnerships across Europe. Typical reply within 2 business days.
               </div>
             </div>
           </div>

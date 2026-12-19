@@ -195,22 +195,22 @@ describe('Infopack components & page', () => {
       fireEvent.click(screen.getByRole('tab', { name: /18 March \(Arrival\)/i }));
       expect(screen.getByText(/18 March 2027 \(Arrival day\)/i)).toBeInTheDocument();
 
-      // Click Day 19 (Getting started)
-      fireEvent.click(screen.getByRole('tab', { name: /19 March \(Start\)/i }));
+      // Click Day 19 (Welcome)
+      fireEvent.click(screen.getByRole('tab', { name: /19 March \(Welcome\)/i }));
       expect(screen.getByText(/Phase 01: 19 to 20 March/i)).toBeInTheDocument();
 
-      // Click Day 26 (Bringing it home)
-      fireEvent.click(screen.getByRole('tab', { name: /26 March \(Home\)/i }));
+      // Click Day 26 (Wrap-up)
+      fireEvent.click(screen.getByRole('tab', { name: /26 March \(Wrap-up\)/i }));
       expect(screen.getByText(/Phase 03: 26 to 27 March/i)).toBeInTheDocument();
 
       // Click Day 28 (Departure)
-      fireEvent.click(screen.getByRole('tab', { name: /28 March \(Depart\)/i }));
+      fireEvent.click(screen.getByRole('tab', { name: /28 March \(Departure\)/i }));
       expect(screen.getByText(/28 March 2027 \(Departure day\)/i)).toBeInTheDocument();
     });
   });
 
   describe('VenuePhotoShowcase', () => {
-    it('filters Tokaj and Accommodation photo slots and opens Lightbox for uploaded photos', () => {
+    it('renders venue photo strip and opens Lightbox for uploaded photos without filter tabs', () => {
       const photosWithOneUploaded = VENUE_PHOTO_SLOTS.map((slot, idx) => ({
         ...slot,
         hasFile: idx === 0,
@@ -218,15 +218,7 @@ describe('Infopack components & page', () => {
 
       render(<VenuePhotoShowcase photos={photosWithOneUploaded} />);
 
-      // Filter to Accommodation
-      fireEvent.click(screen.getByRole('tab', { name: /Accommodation/i }));
-      expect(
-        screen.getAllByText(/Betlehem Evangélikus Pihenőház/i).length
-      ).toBeGreaterThanOrEqual(1);
-      expect(screen.queryByText(/Town of Tokaj \(5 km away\)/i)).toBeNull();
-
-      // Filter to Tokaj & region and open Lightbox on uploaded photo
-      fireEvent.click(screen.getByRole('tab', { name: /Tokaj & region/i }));
+      expect(screen.queryByRole('tab', { name: /Tokaj & region/i })).toBeNull();
       fireEvent.click(
         screen.getByRole('button', {
           name: /Open full view: Bodrogkeresztúr & the Tokaj hills/i,
@@ -242,7 +234,7 @@ describe('Infopack components & page', () => {
     it('switches countries and renders exact reimbursement cap, deposit rule, and live partner links', () => {
       render(<CountryTravelSelector />);
 
-      expect(screen.getByText('€20 refundable deposit')).toBeInTheDocument();
+      expect(screen.getByText('€50 refundable deposit')).toBeInTheDocument();
       expect(screen.getAllByText('€56').length).toBeGreaterThanOrEqual(1);
 
       fireEvent.click(screen.getByRole('tab', { name: /Romania/i }));
@@ -265,23 +257,31 @@ describe('Infopack components & page', () => {
   });
 
   describe('FinancialBlueprintInfopackPage', () => {
-    it('renders core infopack sections, grant number, Eurobarometer data, venue, and zero em dashes', () => {
+    it('renders compressed single-scroll infopack with 8+2 split, €50 HU deposit, 4 Apply CTAs, and zero em dashes', () => {
       const { container } = render(<FinancialBlueprintInfopackPage />);
 
       expect(
         screen.getByRole('heading', { level: 1, name: /The Financial Blueprint/i })
       ).toBeInTheDocument();
       expect(
+        screen.getByText(/8 participants \+ 2 leaders from each country/i)
+      ).toBeInTheDocument();
+      expect(
         screen.getByText(/2026-1-HU01-KA152-YOU-000399636/)
       ).toBeInTheDocument();
-      expect(screen.getByText('13%')).toBeInTheDocument();
-      expect(screen.getByText('19%')).toBeInTheDocument();
-      expect(screen.getByText('22%')).toBeInTheDocument();
-      expect(screen.getAllByText('25%').length).toBeGreaterThanOrEqual(1);
+      expect(screen.getByText('€50 refundable deposit')).toBeInTheDocument();
+      expect(screen.getByText('€56')).toBeInTheDocument();
+      expect(screen.getByText('€309')).toBeInTheDocument();
       expect(
         screen.getAllByText(/Betlehem Evangélikus Pihenőház/i).length
       ).toBeGreaterThanOrEqual(1);
       expect(screen.getAllByText(/4 March 2027/i).length).toBeGreaterThanOrEqual(1);
+
+      // Multiple Apply CTAs distributed across the single scroll
+      const applyLinks = screen.getAllByRole('link', {
+        name: /Apply on Coyote Network/i,
+      });
+      expect(applyLinks.length).toBeGreaterThanOrEqual(4);
 
       // Verify zero em dashes anywhere in rendered text
       expect(container.textContent).not.toContain('—');

@@ -18,9 +18,9 @@ export const COUNTRY_TRAVEL_DATA: CountryTravelInfo[] = [
     partnerUrl: '/about',
     isInternalLink: true,
     maxReimbursementEUR: 56,
-    depositHeadline: '€20 refundable deposit',
+    depositHeadline: '€50 refundable deposit',
     depositDetail:
-      'Participants from Hungary pay a €20 deposit to confirm their place. Payment details are shared after selection, and deposits are returned once the project is completed.',
+      'Participants from Hungary pay a €50 refundable deposit to confirm their place. Payment details are shared after selection, and deposits are returned once the project is completed.',
     spotsLabel: '8 participants + 2 group leaders',
   },
   {

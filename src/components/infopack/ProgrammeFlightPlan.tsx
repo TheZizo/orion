@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { SparkleStar } from '@/components/motifs/SparkleStar';
 
 type PhaseKey = 'arrival' | 'start' | 'topic' | 'home' | 'departure';
 
@@ -109,16 +108,16 @@ interface DayTick {
 
 const DAYS: DayTick[] = [
   { day: 18, label: 'Arrival', phase: 'arrival', cx: 45 },
-  { day: 19, label: 'Start', phase: 'start', cx: 145 },
-  { day: 20, label: 'Start', phase: 'start', cx: 245 },
-  { day: 21, label: 'Topic', phase: 'topic', cx: 345 },
-  { day: 22, label: 'Topic', phase: 'topic', cx: 445 },
-  { day: 23, label: 'Topic', phase: 'topic', cx: 545 },
-  { day: 24, label: 'Topic', phase: 'topic', cx: 645 },
-  { day: 25, label: 'Topic', phase: 'topic', cx: 745 },
-  { day: 26, label: 'Home', phase: 'home', cx: 845 },
-  { day: 27, label: 'Home', phase: 'home', cx: 945 },
-  { day: 28, label: 'Depart', phase: 'departure', cx: 1045 },
+  { day: 19, label: 'Welcome', phase: 'start', cx: 145 },
+  { day: 20, label: 'Welcome', phase: 'start', cx: 245 },
+  { day: 21, label: 'Workshops', phase: 'topic', cx: 345 },
+  { day: 22, label: 'Workshops', phase: 'topic', cx: 445 },
+  { day: 23, label: 'Workshops', phase: 'topic', cx: 545 },
+  { day: 24, label: 'Workshops', phase: 'topic', cx: 645 },
+  { day: 25, label: 'Workshops', phase: 'topic', cx: 745 },
+  { day: 26, label: 'Wrap-up', phase: 'home', cx: 845 },
+  { day: 27, label: 'Wrap-up', phase: 'home', cx: 945 },
+  { day: 28, label: 'Departure', phase: 'departure', cx: 1045 },
 ];
 
 const DEPARTURE_RING_R = 9;
@@ -472,51 +471,6 @@ export function ProgrammeFlightPlan() {
           ) : null}
         </div>
       </div>
-
-      {/* Three Full-Visibility Phase Columns (Interactive Sync with Ruler) */}
-      <ol
-        className="grid grid-cols-1 md:grid-cols-3 gap-8 list-none p-0 m-0"
-        onMouseLeave={handleHoverEnd}
-      >
-        {PHASES.map((phase) => {
-          const isSelected = activeKey === phase.id;
-          return (
-            <li key={phase.id}>
-              <button
-                type="button"
-                onClick={() => handleSelectClick(phase.id)}
-                onMouseEnter={() => handleHoverStart(phase.id)}
-                onFocus={() => handleHoverStart(phase.id)}
-                onBlur={handleHoverEnd}
-                aria-pressed={isSelected}
-                className={`w-full h-full text-left border-t-2 pt-5 transition-colors cursor-pointer space-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E35619] ${
-                  isSelected
-                    ? 'border-[#E35619]'
-                    : 'border-[rgba(11,19,43,0.16)] hover:border-[#0B132B]'
-                }`}
-              >
-                <div className="flex items-center gap-2.5">
-                  <SparkleStar
-                    size={13}
-                    color={isSelected ? '#E35619' : 'rgba(11,19,43,0.35)'}
-                  />
-                  <span
-                    className={`text-xs font-display font-bold tabular-nums ${
-                      isSelected ? 'text-[#E35619]' : 'text-[#0B132B]/60'
-                    }`}
-                  >
-                    {phase.dates}
-                  </span>
-                </div>
-                <h3 className="type-h3 text-[#0B132B]">{phase.title}</h3>
-                <p className="type-body text-[#0B132B]/80 leading-relaxed">
-                  {phase.description}
-                </p>
-              </button>
-            </li>
-          );
-        })}
-      </ol>
     </div>
   );
 }

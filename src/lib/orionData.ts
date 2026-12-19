@@ -90,13 +90,13 @@ export const SEED_OPEN_CALLS: OpenCall[] = [
     ],
     travelBands: [],
     reimbursementNotes:
-      'All meals, accommodation at Betlehem Evangélikus Pihenőház, and activities are funded by Erasmus+. Travel is reimbursed after the project up to country limits (HU €56, RO €285, CZ €285, ES €309) upon submitting original tickets, invoices, and boarding passes. Deposit: €20 for participants from Hungary (returned after completion); travel tickets count as deposit for RO, ES, and CZ.',
+      'All meals, accommodation at Betlehem Evangélikus Pihenőház, and activities are funded by Erasmus+. Travel is reimbursed after the project up to country limits (HU €56, RO €285, CZ €285, ES €309) upon submitting original tickets, invoices, and boarding passes. Deposit: €50 for participants from Hungary (returned after completion); travel tickets count as deposit for RO, ES, and CZ.',
     eligibility: [
       'Aged 18–26 and living in Hungary, Romania, Spain, or the Czech Republic',
       'Interested in money, economics, or entrepreneurship (perfect English is not required)',
       'Able to be present for the whole programme, including travel days (18–28 March 2027)',
       'Ready to join online preparation meetings and share the results in your community afterwards',
-      'Holding valid travel or health insurance (for EU citizens, the European Health Insurance Card)',
+      'Mandatory travel insurance for 18–28 March 2027 covering medical emergencies, accidents and repatriation (bring your EHIC too if you have one)',
       'Half of each national group is prioritized for young people facing social, economic, geographical, or educational barriers',
     ],
     infopackUrl: '/open-calls/the-financial-blueprint/infopack',

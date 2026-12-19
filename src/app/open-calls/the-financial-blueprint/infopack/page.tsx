@@ -47,24 +47,6 @@ export const metadata: Metadata = {
   },
 };
 
-const FIRST_TIME_REASSURANCES = [
-  {
-    worry: '“My English isn’t perfect”',
-    answer:
-      'Nobody grades your grammar. We speak everyday English, explain tricky words together, and your country team always has your back.',
-  },
-  {
-    worry: '“I’ve never done an exchange”',
-    answer:
-      'Most people applying are joining for the first time. You travel to Tokaj with your national group and we guide you through every step.',
-  },
-  {
-    worry: '“I’m bad with math or money”',
-    answer:
-      'Zero exams, zero lectures, and zero scary spreadsheets. Everything runs through team games, real-life scenarios, and open discussions.',
-  },
-];
-
 const TOPIC_CARDS = [
   {
     title: 'Everyday money',
@@ -346,62 +328,24 @@ export default function FinancialBlueprintInfopackPage() {
 
       <MotionTrailDivider from="navy" to="offwhite" height={48} />
 
-      {/* 2. What It's Really About + First Time? No Stress. */}
+      {/* 2. What It's Really About (Clean Typography-Only Editorial Intro) */}
       <section className="w-full bg-[#F8F9FA] text-[#0B132B] py-12 md:py-16">
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            <div className="lg:col-span-6 space-y-4">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
+            <div className="lg:col-span-5">
               <h2 className="type-h1 text-[#0B132B]">
                 Money skills school never taught us, with 39 new friends.
               </h2>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4 max-w-[60ch]">
               <p className="type-body-lg text-[#0B132B]/90 leading-relaxed">
                 Most of us finish school without ever learning how to build a real budget, read a bank offer, or spot a scam. The moment we move out or start university, we are left to figure it out alone.
               </p>
               <p className="type-body text-[#0B132B]/80 leading-relaxed">
-                For ten days in the Tokaj hills, 10 participants from each of Hungary, Romania, Spain, and the Czech Republic will live, cook, play, and learn together. You will leave with real money habits, a Youthpass certificate, and friends across Europe.
+                For ten days in the Tokaj hills, 10 participants from each of Hungary, Romania, Spain, and the Czech Republic will live, cook, play, and learn together. You do not need to be outgoing, fluent in English, or good with numbers. Come curious, and the group will do the rest.
               </p>
             </div>
-
-            {/* First time? No stress — 3-row human reassurance sheet */}
-            <aside
-              aria-label="First time? No stress"
-              className="lg:col-span-6 bg-white border border-[rgba(11,19,43,0.12)] border-t-2 border-t-[#E35619]"
-            >
-              <div className="px-6 py-4 border-b border-[rgba(11,19,43,0.09)] flex items-baseline justify-between gap-4">
-                <h3 className="font-display text-lg font-bold text-[#0B132B] m-0">
-                  First time? No stress.
-                </h3>
-                <span className="text-xs text-[#0B132B]/55">
-                  3 quick truths
-                </span>
-              </div>
-
-              <ol className="divide-y divide-[rgba(11,19,43,0.09)] list-none m-0 p-0">
-                {FIRST_TIME_REASSURANCES.map((item, idx) => (
-                  <li
-                    key={item.worry}
-                    className="group px-6 py-4 hover:bg-[#F8F9FA]/80 transition-colors"
-                  >
-                    <div className="flex items-start gap-3.5">
-                      <span
-                        className="font-display text-xs font-bold text-[#E35619] tabular-nums pt-0.5 shrink-0"
-                        aria-hidden="true"
-                      >
-                        0{idx + 1}
-                      </span>
-                      <div className="space-y-1 min-w-0">
-                        <p className="font-display text-sm font-bold text-[#0B132B] m-0">
-                          {item.worry}
-                        </p>
-                        <p className="text-sm text-[#0B132B]/78 leading-relaxed m-0">
-                          {item.answer}
-                        </p>
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </aside>
           </div>
         </Container>
       </section>

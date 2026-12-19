@@ -74,7 +74,16 @@ export default function TermsPage() {
                   Privacy: contact and applications
                 </h2>
                 <p className="text-sm text-[rgba(11,19,43,0.80)] leading-relaxed">
-                  When you use our contact or partner forms, your name, email address and message come to our coordination desk by encrypted email (delivered via Resend) and we use them only to reply. Applications for exchanges are collected through our designated portal or partner forms strictly for participant selection and Erasmus+ administration.
+                  When you use our contact or partner forms, your name, email address and message come to our coordination desk by encrypted email (delivered via Resend) and we use them only to reply. Applications for exchanges are collected through the{' '}
+                  <a
+                    href={ORION_ORG.gatewayPortalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-[#0B132B] underline underline-offset-4 hover:text-[#E35619] transition-colors"
+                  >
+                    Coyote Network Portal (coyotenetwork.eu)
+                  </a>{' '}
+                  or designated partner forms strictly for participant selection and Erasmus+ administration.
                 </p>
                 <p className="text-sm text-[rgba(11,19,43,0.80)] leading-relaxed">
                   To see or delete your data, write to{' '}

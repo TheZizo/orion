@@ -16,7 +16,8 @@ describe('orionData', () => {
       expect(ORION_ORG.legalName).toBe('Orion Fiatalok Informális Csoportja');
       expect(ORION_ORG.email).toBe('zeid@orionyouth.eu');
       expect(ORION_ORG.grantReference).toBe('2026-1-HU01-KA152-YOU-000399636');
-      expect(ORION_ORG.gatewayPortalLive).toBe(false);
+      expect(ORION_ORG.gatewayPortalUrl).toBe('https://coyotenetwork.eu/');
+      expect(ORION_ORG.gatewayPortalLive).toBe(true);
       expect(ORION_ORG.oid).toBe('');
       expect(ORION_ORG.pifUrl).toBe('');
     });

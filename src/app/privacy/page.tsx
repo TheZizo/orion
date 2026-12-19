@@ -102,21 +102,15 @@ export default function PrivacyPage() {
                     Erasmus+ Mobility Applications &amp; Administration
                   </h3>
                   <p className="text-sm text-[rgba(11,19,43,0.80)] leading-relaxed">
-                    Participant applications for active mobilities are collected through our centralized{' '}
-                    {ORION_ORG.gatewayPortalLive ? (
-                      <a
-                        href={ORION_ORG.gatewayPortalUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="underline hover:text-[#E35619]"
-                      >
-                        Orion Network Gateway Portal (portal.orionyouth.eu)
-                      </a>
-                    ) : (
-                      <span className="font-medium text-[#0B132B]">
-                        Orion Network Gateway Portal (portal.orionyouth.eu, launching early 2027)
-                      </span>
-                    )}{' '}
+                    Participant applications for active mobilities are collected through our shared{' '}
+                    <a
+                      href={ORION_ORG.gatewayPortalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-medium text-[#0B132B] underline hover:text-[#E35619] transition-colors"
+                    >
+                      Coyote Network Portal (coyotenetwork.eu)
+                    </a>{' '}
                     or designated host-partner registration forms. Selected participants’ mobility records, Youthpass certification details, and travel reimbursement documentation are administered in accordance with Erasmus+ National Agency rules under accredited grant{' '}
                     <span className="font-semibold text-[#0B132B] tabular-nums">
                       {ORION_ORG.grantReference}

@@ -130,21 +130,15 @@ export function HybridApplicationFunnel({
             </p>
 
             <p className="type-caption text-[rgba(248,249,250,0.75)] max-w-2xl">
-              Participant applications across Orion will open on the{' '}
-              {ORION_ORG.gatewayPortalLive ? (
-                <a
-                  href={ORION_ORG.gatewayPortalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-[#F8F9FA] underline hover:text-[#E35619] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
-                >
-                  Orion Network Gateway Portal
-                </a>
-              ) : (
-                <strong className="text-[#F8F9FA]">
-                  Orion Network Gateway Portal (launching early 2027)
-                </strong>
-              )}
+              Participant applications across Orion open on the{' '}
+              <a
+                href={ORION_ORG.gatewayPortalUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-[#F8F9FA] underline hover:text-[#E35619] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
+              >
+                Coyote Network Portal
+              </a>
               . Register early interest below or reach out with any questions.
             </p>
 
@@ -180,8 +174,6 @@ export function HybridApplicationFunnel({
     `Application inquiry: ${call.title}`
   )}`;
 
-  const isCoyotePortal = portalUrl.includes('coyotenetwork.eu');
-
   return (
     <div
       data-testid="network-gateway-portal-card"
@@ -192,28 +184,17 @@ export function HybridApplicationFunnel({
       <div className="relative space-y-5">
         <div className="space-y-2">
           <div className="text-xs font-semibold text-[rgba(248,249,250,0.68)]">
-            {isCoyotePortal ? 'Official application portal' : 'Centralized network applications'}
+            Official application portal
           </div>
           <h3 className="type-h3 text-[#F8F9FA] font-semibold">
-            {isCoyotePortal
-              ? 'Apply via the Coyote Network Portal'
-              : 'Apply via the Orion Network Gateway Portal'}
+            Apply via the Coyote Network Portal
           </h3>
           <p className="type-body text-[rgba(248,249,250,0.82)] max-w-2xl leading-relaxed">
-            {isCoyotePortal ? (
-              <>
-                Submit your application for{' '}
-                <strong className="text-[#F8F9FA]">{call.title}</strong> directly on the Coyote
-                Network Portal. We select participants based on motivation, interest in the topic,
-                gender balance, and equal opportunities.
-              </>
-            ) : (
-              <>
-                All participant applications across the Orion network are submitted through our
-                centralized gateway portal. Complete your profile and motivation statement there to
-                be considered for <strong className="text-[#F8F9FA]">{call.title}</strong>.
-              </>
-            )}
+            Submit your application for{' '}
+            <strong className="text-[#F8F9FA]">{call.title}</strong> directly on the Coyote
+            Network Portal (coyotenetwork.eu), our shared European partner portal. We select
+            participants based on motivation, interest in the topic, gender balance, and equal
+            opportunities.
           </p>
         </div>
 
@@ -227,9 +208,7 @@ export function HybridApplicationFunnel({
               rel="noopener noreferrer"
               className="w-full sm:w-auto"
             >
-              <span>
-                {isCoyotePortal ? 'Apply on Coyote Network Portal' : 'Open Network Gateway Portal'}
-              </span>
+              <span>Apply on Coyote Network Portal</span>
               <ExternalLink className="w-4 h-4 ml-2" aria-hidden="true" />
               <span className="sr-only">(opens in a new tab)</span>
             </Button>

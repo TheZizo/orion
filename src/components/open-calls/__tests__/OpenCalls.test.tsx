@@ -187,7 +187,7 @@ describe('HybridApplicationFunnel & ExternalApplicationCard', () => {
     expect(screen.getByRole('link', { name: /Explore active open calls/i })).toBeInTheDocument();
   });
 
-  it('renders opening soon panel with early interest contact CTA and no dead portal link when gatewayPortalLive is false', () => {
+  it('renders opening soon panel with early interest contact CTA and Coyote Network Portal link', () => {
     const openingSoonCall: OpenCall = {
       ...mockCalls[0],
       slug: 'the-financial-blueprint',
@@ -201,7 +201,11 @@ describe('HybridApplicationFunnel & ExternalApplicationCard', () => {
       screen.getByText('Applications for this project are not open yet')
     ).toBeInTheDocument();
     expect(screen.getByText(/Hungary \(Location TBA\) in March 2027/i)).toBeInTheDocument();
-    expect(screen.getByText(/Orion Network Gateway Portal/i)).toBeInTheDocument();
+
+    const coyoteLink = screen.getByRole('link', {
+      name: /Coyote Network Portal/i,
+    });
+    expect(coyoteLink).toHaveAttribute('href', 'https://coyotenetwork.eu/');
 
     const earlyInterestLink = screen.getByRole('link', {
       name: /Register early interest/i,
@@ -210,9 +214,6 @@ describe('HybridApplicationFunnel & ExternalApplicationCard', () => {
       'href',
       '/contact?mode=participant&subject=Early%20interest%3A%20The%20Financial%20Blueprint'
     );
-    expect(
-      screen.queryByRole('link', { name: /Network Gateway Portal/i })
-    ).not.toBeInTheDocument();
 
     const contactLink = screen.getByRole('link', {
       name: /Ask a question about this call/i,
@@ -246,38 +247,36 @@ describe('HybridApplicationFunnel & ExternalApplicationCard', () => {
     expect(screen.queryByRole('link', { name: /Open application form/i })).not.toBeInTheDocument();
   });
 
-  it('renders contact inquiry fallback for internal open calls when gatewayPortalLive is false and no externalFormUrl is set', () => {
+  it('renders Coyote Network Portal default CTA for internal open calls when no custom externalFormUrl is set', () => {
     render(<HybridApplicationFunnel call={mockCalls[0]} />);
 
     expect(screen.getByTestId('network-gateway-portal-card')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
-        name: /Apply via the Orion Network Gateway Portal/i,
+        name: /Apply via the Coyote Network Portal/i,
       })
     ).toBeInTheDocument();
 
-    const inquiryLink = screen.getByRole('link', {
-      name: /Submit application inquiry/i,
+    const portalLink = screen.getByRole('link', {
+      name: /Apply on Coyote Network Portal/i,
     });
-    expect(inquiryLink).toHaveAttribute(
-      'href',
-      '/contact?mode=participant&subject=Application%20inquiry%3A%20Coastal%20Horizons%3A%20Ocean%20Stewardship'
-    );
+    expect(portalLink).toHaveAttribute('href', 'https://coyotenetwork.eu/');
+    expect(portalLink).toHaveAttribute('target', '_blank');
   });
 
-  it('renders Network Gateway Portal CTA link for internal open calls when externalFormUrl is provided', () => {
+  it('renders custom Coyote Network Portal link when externalFormUrl is provided', () => {
     const callWithUrl: OpenCall = {
       ...mockCalls[0],
-      externalFormUrl: 'https://portal.orionyouth.eu/apply/coastal',
+      externalFormUrl: 'https://coyotenetwork.eu/projects/coastal/apply',
     };
     render(<HybridApplicationFunnel call={callWithUrl} />);
 
     const portalLink = screen.getByRole('link', {
-      name: /Open Network Gateway Portal/i,
+      name: /Apply on Coyote Network Portal/i,
     });
     expect(portalLink).toHaveAttribute(
       'href',
-      'https://portal.orionyouth.eu/apply/coastal'
+      'https://coyotenetwork.eu/projects/coastal/apply'
     );
     expect(portalLink).toHaveAttribute('target', '_blank');
   });

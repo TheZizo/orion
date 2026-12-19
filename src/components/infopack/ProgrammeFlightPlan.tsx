@@ -1,9 +1,41 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SparkleStar } from '@/components/motifs/SparkleStar';
 
 type PhaseKey = 'arrival' | 'start' | 'topic' | 'home' | 'departure';
+
+const PHASE_ORDER: PhaseKey[] = [
+  'arrival',
+  'start',
+  'topic',
+  'home',
+  'departure',
+];
+
+const SECTION_DURATION_MS = 5000;
+
+interface RailSegment {
+  startX: number;
+  endX: number;
+  isTerminal?: boolean;
+}
+
+/**
+ * Exact SVG rail spans for each section's 5-second transition bar:
+ * - Single-dot Arrival (18 -> 19): 100 units in 5s
+ * - 2-dot Start (19..20 -> 21): 200 units in 5s (2x speed)
+ * - 5-dot Topic (21..25 -> 26): 500 units in 5s (5x speed)
+ * - 2-dot Home (26..27 -> 28): 200 units in 5s (2x speed)
+ * - Terminal Departure (28 -> loops to Arrival): circular progress ring + card bar in 5s
+ */
+const RAIL_SEGMENTS: Record<PhaseKey, RailSegment> = {
+  arrival: { startX: 45, endX: 145 },
+  start: { startX: 145, endX: 345 },
+  topic: { startX: 345, endX: 845 },
+  home: { startX: 845, endX: 1045 },
+  departure: { startX: 1045, endX: 1045, isTerminal: true },
+};
 
 interface ProgrammePhase {
   id: 'start' | 'topic' | 'home';
@@ -26,7 +58,11 @@ const PHASES: ProgrammePhase[] = [
     title: 'Getting started',
     description:
       'Getting to know each other, teambuilding, an introduction to Erasmus+ and Youthpass, our shared group rules, and committees (party, social media, secret friend).',
-    highlights: ['Icebreakers & teambuilding', 'Erasmus+ & Youthpass intro', 'Committees & secret friend'],
+    highlights: [
+      'Icebreakers & teambuilding',
+      'Erasmus+ & Youthpass intro',
+      'Committees & secret friend',
+    ],
     arcPath: 'M 145 34 Q 195 6 245 34',
     arcLen: 115,
   },
@@ -38,7 +74,11 @@ const PHASES: ProgrammePhase[] = [
     title: 'Into the topic',
     description:
       'From the basics of economics to banking, fraud, budgeting and business simulations.',
-    highlights: ['Budgeting & AI scenarios', 'Scams, banking & inflation', 'Tokaj city visit & business games'],
+    highlights: [
+      'Budgeting & AI scenarios',
+      'Scams, banking & inflation',
+      'Tokaj city visit & business games',
+    ],
     arcPath: 'M 345 34 Q 545 -6 745 34',
     arcLen: 420,
   },
@@ -50,7 +90,11 @@ const PHASES: ProgrammePhase[] = [
     title: 'Bringing it home',
     description:
       'Creating the booklet, planning how you will share the results at home, final evaluation, Youthpass certificates, the secret friend reveal and a farewell party.',
-    highlights: ['Youth money tips booklet', 'Youthpass certificates', 'Secret friend reveal & farewell'],
+    highlights: [
+      'Youth money tips booklet',
+      'Youthpass certificates',
+      'Secret friend reveal & farewell',
+    ],
     arcPath: 'M 845 34 Q 895 6 945 34',
     arcLen: 115,
   },
@@ -77,13 +121,114 @@ const DAYS: DayTick[] = [
   { day: 28, label: 'Depart', phase: 'departure', cx: 1045 },
 ];
 
+const DEPARTURE_RING_R = 9;
+const DEPARTURE_RING_CIRCUMFERENCE = 2 * Math.PI * DEPARTURE_RING_R;
+
 export function ProgrammeFlightPlan() {
+  const containerRef = useRef<HTMLDivElement | null>(null);
   const [activeKey, setActiveKey] = useState<PhaseKey>('topic');
+  const [isPaused, setIsPaused] = useState(false);
+  const [isInView, setIsInView] = useState(true);
+  const [progress, setProgress] = useState(0);
+  const [cycleToken, setCycleToken] = useState(0);
+
+  // Track viewport visibility so auto-advance only ticks while visible on screen
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      typeof IntersectionObserver === 'undefined' ||
+      process.env.NODE_ENV === 'test'
+    ) {
+      return;
+    }
+
+    const el = containerRef.current;
+    if (!el) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        setIsInView(entries.some((entry) => entry.isIntersecting));
+      },
+      { threshold: 0.15 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  // 5-second requestAnimationFrame progression per section when not hovered/focused
+  useEffect(() => {
+    if (
+      typeof window === 'undefined' ||
+      process.env.NODE_ENV === 'test' ||
+      isPaused ||
+      !isInView
+    ) {
+      return;
+    }
+
+    const prefersReduced =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      return;
+    }
+
+    let rafId = 0;
+    const startTime = performance.now();
+
+    const tick = (now: number) => {
+      const elapsed = now - startTime;
+      const ratio = Math.min(elapsed / SECTION_DURATION_MS, 1);
+      setProgress(ratio);
+
+      if (ratio >= 1) {
+        setActiveKey((prev) => {
+          const idx = PHASE_ORDER.indexOf(prev);
+          return PHASE_ORDER[(idx + 1) % PHASE_ORDER.length];
+        });
+        setProgress(0);
+        return;
+      }
+
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [activeKey, isPaused, isInView, cycleToken]);
+
+  const handleHoverStart = (phase: PhaseKey) => {
+    setActiveKey(phase);
+    setIsPaused(true);
+    setProgress(0);
+  };
+
+  const handleHoverEnd = () => {
+    setProgress(0);
+    setIsPaused(false);
+    setCycleToken((c) => c + 1);
+  };
+
+  const handleSelectClick = (phase: PhaseKey) => {
+    setActiveKey(phase);
+    setProgress(0);
+    setCycleToken((c) => c + 1);
+  };
 
   const activePhase = PHASES.find((p) => p.id === activeKey);
+  const activeSegment = RAIL_SEGMENTS[activeKey];
+  const currentBarX = activeSegment.isTerminal
+    ? activeSegment.startX
+    : activeSegment.startX +
+      (activeSegment.endX - activeSegment.startX) * progress;
+
+  const activePhaseDays = DAYS.filter((d) => d.phase === activeKey);
 
   return (
-    <div className="space-y-10">
+    <div ref={containerRef} className="space-y-10">
       {/* Header Row */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-1.5">
@@ -93,7 +238,7 @@ export function ProgrammeFlightPlan() {
           <h2 className="type-h2 text-[#0B132B]">How the programme flows</h2>
         </div>
         <p className="type-caption text-[#0B132B]/70">
-          Select any day or phase below. The detailed daily agenda will be shared with selected participants before the exchange.
+          Hover or select any day or phase below. The detailed daily agenda will be shared with selected participants before the exchange.
         </p>
       </div>
 
@@ -102,9 +247,9 @@ export function ProgrammeFlightPlan() {
         {/* Animated SVG Trajectory Span (Desktop/Tablet) */}
         <div className="hidden md:block">
           <svg
-            viewBox="0 0 1090 44"
+            viewBox="0 0 1090 46"
             aria-hidden="true"
-            className="w-full h-11 block overflow-visible"
+            className="w-full h-12 block overflow-visible"
             fill="none"
           >
             {/* Base horizon rail */}
@@ -114,7 +259,7 @@ export function ProgrammeFlightPlan() {
               x2="1045"
               y2="34"
               stroke="rgba(11,19,43,0.14)"
-              strokeWidth="1.2"
+              strokeWidth="1.5"
             />
 
             {/* Faint guide arcs for all 3 phases */}
@@ -141,6 +286,37 @@ export function ProgrammeFlightPlan() {
               />
             )}
 
+            {/* 5-second section transition progress bar sweeping from current dot(s) to next section's dot */}
+            {!activeSegment.isTerminal && progress > 0 && (
+              <g>
+                <line
+                  x1={activeSegment.startX}
+                  y1="34"
+                  x2={currentBarX}
+                  y2="34"
+                  stroke="#E35619"
+                  strokeWidth="3.2"
+                  strokeLinecap="round"
+                />
+                <circle cx={currentBarX} cy="34" r="3" fill="#E35619" />
+              </g>
+            )}
+
+            {/* Terminal 5-second circular loop indicator on Departure dot (28) */}
+            {activeSegment.isTerminal && progress > 0 && (
+              <circle
+                cx="1045"
+                cy="34"
+                r={DEPARTURE_RING_R}
+                stroke="#E35619"
+                strokeWidth="2"
+                strokeDasharray={DEPARTURE_RING_CIRCUMFERENCE}
+                strokeDashoffset={DEPARTURE_RING_CIRCUMFERENCE * (1 - progress)}
+                transform="rotate(-90 1045 34)"
+                strokeLinecap="round"
+              />
+            )}
+
             {/* Day nodes on rail */}
             {DAYS.map((d) => {
               const isHighlighted = d.phase === activeKey;
@@ -159,9 +335,7 @@ export function ProgrammeFlightPlan() {
                           : '#0B132B'
                     }
                     stroke={
-                      isHighlighted
-                        ? '#E35619'
-                        : 'rgba(11,19,43,0.4)'
+                      isHighlighted ? '#E35619' : 'rgba(11,19,43,0.4)'
                     }
                     strokeWidth="1.2"
                   />
@@ -175,11 +349,26 @@ export function ProgrammeFlightPlan() {
         <div
           role="tablist"
           aria-label="Exchange days from 18 to 28 March 2027"
+          onMouseLeave={handleHoverEnd}
           className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-11 gap-1.5"
         >
           {DAYS.map((d) => {
             const isSelected = d.phase === activeKey;
             const isTravel = d.phase === 'arrival' || d.phase === 'departure';
+
+            // Compute proportional fill for this tile's bottom progress bar (great for mobile + Departure)
+            let tileProgress = 0;
+            if (isSelected && progress > 0) {
+              const dayPos = activePhaseDays.findIndex((item) => item.day === d.day);
+              const count = activePhaseDays.length || 1;
+              const segStart = dayPos / count;
+              const segEnd = (dayPos + 1) / count;
+              tileProgress = Math.max(
+                0,
+                Math.min(1, (progress - segStart) / (segEnd - segStart))
+              );
+            }
+
             return (
               <button
                 key={d.day}
@@ -187,11 +376,13 @@ export function ProgrammeFlightPlan() {
                 role="tab"
                 aria-selected={isSelected}
                 aria-label={`${d.day} March (${d.label})`}
-                onClick={() => setActiveKey(d.phase)}
-                onMouseEnter={() => setActiveKey(d.phase)}
-                className={`py-2.5 px-1.5 text-center border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E35619] ${
+                onClick={() => handleSelectClick(d.phase)}
+                onMouseEnter={() => handleHoverStart(d.phase)}
+                onFocus={() => handleHoverStart(d.phase)}
+                onBlur={handleHoverEnd}
+                className={`relative overflow-hidden py-2.5 px-1.5 text-center border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E35619] ${
                   isSelected
-                    ? 'border-[#0B132B] border-b-2 border-b-[#E35619] bg-[#0B132B] text-[#F8F9FA]'
+                    ? 'border-[#0B132B] bg-[#0B132B] text-[#F8F9FA]'
                     : isTravel
                       ? 'border-dashed border-[rgba(11,19,43,0.22)] bg-[#F8F9FA] text-[#0B132B]/70 hover:border-[#0B132B]'
                       : 'border-[rgba(11,19,43,0.12)] bg-[#F8F9FA] text-[#0B132B]/80 hover:border-[#0B132B]'
@@ -209,6 +400,23 @@ export function ProgrammeFlightPlan() {
                 >
                   {d.label}
                 </span>
+
+                {/* Bottom accent bar: static subtle Ember hairline when paused, live filling bar while advancing */}
+                {isSelected && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute left-0 right-0 bottom-0 h-[2.5px] bg-white/15"
+                  >
+                    <span
+                      className="block h-full bg-[#E35619]"
+                      style={{
+                        width: isPaused
+                          ? '100%'
+                          : `${Math.round(tileProgress * 1000) / 10}%`,
+                      }}
+                    />
+                  </span>
+                )}
               </button>
             );
           })}
@@ -266,15 +474,20 @@ export function ProgrammeFlightPlan() {
       </div>
 
       {/* Three Full-Visibility Phase Columns (Interactive Sync with Ruler) */}
-      <ol className="grid grid-cols-1 md:grid-cols-3 gap-8 list-none p-0 m-0">
+      <ol
+        className="grid grid-cols-1 md:grid-cols-3 gap-8 list-none p-0 m-0"
+        onMouseLeave={handleHoverEnd}
+      >
         {PHASES.map((phase) => {
           const isSelected = activeKey === phase.id;
           return (
             <li key={phase.id}>
               <button
                 type="button"
-                onClick={() => setActiveKey(phase.id)}
-                onMouseEnter={() => setActiveKey(phase.id)}
+                onClick={() => handleSelectClick(phase.id)}
+                onMouseEnter={() => handleHoverStart(phase.id)}
+                onFocus={() => handleHoverStart(phase.id)}
+                onBlur={handleHoverEnd}
                 aria-pressed={isSelected}
                 className={`w-full h-full text-left border-t-2 pt-5 transition-colors cursor-pointer space-y-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E35619] ${
                   isSelected

@@ -443,3 +443,40 @@ svg [role="button"]:focus-visible {
     transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out allow-discrete;
   }
 }
+
+/* ==========================================================================
+   Clean Save-as-PDF / Print Styles for Infopacks & Institutional Pages
+   ========================================================================== */
+@media print {
+  html,
+  body,
+  main {
+    background: #FFFFFF !important;
+    color: #0B132B !important;
+  }
+
+  header,
+  footer {
+    display: none !important;
+  }
+
+  #infopack-hero,
+  #infopack-closing {
+    background: #FFFFFF !important;
+    color: #0B132B !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+    border-bottom: 1px solid rgba(11, 19, 43, 0.2) !important;
+  }
+
+  #infopack-hero *,
+  #infopack-closing * {
+    color: #0B132B !important;
+    border-color: rgba(11, 19, 43, 0.18) !important;
+  }
+
+  section,
+  li {
+    break-inside: avoid;
+  }
+}

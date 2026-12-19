@@ -271,6 +271,9 @@ describe('Infopack components & page', () => {
         screen.getByText(/2026-1-HU01-KA152-YOU-000399636/)
       ).toBeInTheDocument();
       expect(screen.getByText('€50 refundable deposit')).toBeInTheDocument();
+      expect(screen.getByText(/Green travel:/i)).toBeInTheDocument();
+      expect(screen.getByText(/Citizenship is not required/i)).toBeInTheDocument();
+      expect(screen.getByTestId('reading-progress-bar')).toBeInTheDocument();
       expect(screen.getByText('€56')).toBeInTheDocument();
       expect(screen.getByText('€309')).toBeInTheDocument();
       expect(

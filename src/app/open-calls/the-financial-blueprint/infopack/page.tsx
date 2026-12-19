@@ -18,6 +18,7 @@ import { CopyInfopackLinkButton } from '@/components/infopack/CopyInfopackLinkBu
 import { ProgrammeFlightPlan } from '@/components/infopack/ProgrammeFlightPlan';
 import { VenuePhotoShowcase } from '@/components/infopack/VenuePhotoShowcase';
 import { FloatingApplyPill } from '@/components/infopack/FloatingApplyPill';
+import { ReadingProgressBar } from '@/components/infopack/ReadingProgressBar';
 import {
   TokajContourBackdrop,
   TokajPassportStamp,
@@ -74,11 +75,11 @@ const TOPIC_CARDS = [
 const FULL_SYLLABUS_TOPICS = [
   'Needs vs. wants and building a personal budget from real income',
   'Saving strategies such as the 50/30/20 rule and setting concrete financial goals',
+  'How taxes, loans, and interest rates work in everyday life',
   'What inflation does to your purchasing power and savings',
-  'How banks, loans, interest rates, and everyday financial services work',
+  'Online banking, digital payments, and staying safe from cyber risks',
   'How to spot common financial scams and protect yourself from fraud',
-  'How economies work and the differences between economic systems',
-  'Cryptocurrency realities, risks, and separating hype from facts',
+  'Cryptocurrency myths vs. facts and how economic systems work',
   'Entrepreneurship basics, pricing, and running a team business simulation',
   'Using AI tools to test budget scenarios and co-creating a youth money tips booklet',
 ];
@@ -96,6 +97,7 @@ const ELIGIBILITY_CRITERIA: EligibilityCriterion[] = [
   {
     id: 'residence',
     label: 'Living in Hungary, Romania, Spain or the Czech Republic',
+    detail: 'Citizenship is not required, only living in one of the four countries',
     shortLabel: 'Country of residence',
     missingHeadline: 'You need to live in one of the four partner countries',
     missingGuidance:
@@ -204,6 +206,8 @@ export default function FinancialBlueprintInfopackPage() {
 
   return (
     <>
+      <ReadingProgressBar />
+
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -444,7 +448,10 @@ export default function FinancialBlueprintInfopackPage() {
               </div>
 
               {/* Open Editorial Apply Checkpoint #2 (No Heavy Dark Rectangle) */}
-              <div className="border-y border-[rgba(11,19,43,0.18)] py-7 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-6 print:hidden">
+              <div
+                id="infopack-cta-mid"
+                className="border-y border-[rgba(11,19,43,0.18)] py-7 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-6 print:hidden"
+              >
                 <div className="flex items-start gap-4">
                   <SparkleStar
                     size={22}
@@ -530,9 +537,17 @@ export default function FinancialBlueprintInfopackPage() {
                     Costs, deposit &amp; your sending team
                   </h2>
                 </div>
-                <p className="lg:col-span-7 type-body text-[#0B132B]/78 leading-relaxed max-w-[58ch] m-0">
-                  Once selected, we help you pick the best route to Tokaj and track every step on the Coyote Network Portal. Travel is refunded after the exchange up to your country’s limit (keep your tickets, invoices, and boarding passes).
-                </p>
+                <div className="lg:col-span-7 space-y-3 max-w-[58ch]">
+                  <p className="type-body text-[#0B132B]/78 leading-relaxed m-0">
+                    Once selected, we help you pick the best route to Tokaj and track every step on the Coyote Network Portal. Travel is refunded after the exchange up to your country’s limit (keep your tickets, invoices, and boarding passes).
+                  </p>
+                  <p className="text-sm text-[#0B132B]/80 leading-relaxed border-l-2 border-[#E35619] pl-4 m-0">
+                    <strong className="font-semibold text-[#0B132B]">
+                      Green travel:
+                    </strong>{' '}
+                    Travel to the project is organised as green travel, meaning using low-emission transport such as trains, buses, or carpooling for most of your round trip whenever practical.
+                  </p>
+                </div>
               </div>
 
               {/* Open Full-Width 4-Row Ledger (Zero Country Card Grid) */}
@@ -634,7 +649,10 @@ export default function FinancialBlueprintInfopackPage() {
               </div>
 
               {/* Apply CTA #3 Right Below Open Ledger */}
-              <div className="flex flex-wrap items-center gap-5 print:hidden">
+              <div
+                id="infopack-cta-travel"
+                className="flex flex-wrap items-center gap-5 print:hidden"
+              >
                 <a
                   href={APPLY_URL}
                   target="_blank"

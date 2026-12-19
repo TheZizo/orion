@@ -528,7 +528,7 @@ export default function FinancialBlueprintInfopackPage() {
         <section className="py-12 md:py-16 border-t border-[rgba(11,19,43,0.12)]">
           <Container>
             <div className="space-y-10">
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-end">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-start">
                 <div className="lg:col-span-5 space-y-2">
                   <div className="text-xs font-display font-semibold text-[#E35619] tabular-nums">
                     04 / Travel &amp; partners
@@ -537,17 +537,9 @@ export default function FinancialBlueprintInfopackPage() {
                     Costs, deposit &amp; your sending team
                   </h2>
                 </div>
-                <div className="lg:col-span-7 space-y-3 max-w-[58ch]">
-                  <p className="type-body text-[#0B132B]/78 leading-relaxed m-0">
-                    Once selected, we help you pick the best route to Tokaj and track every step on the Coyote Network Portal. Travel is refunded after the exchange up to your country’s limit (keep your tickets, invoices, and boarding passes).
-                  </p>
-                  <p className="text-sm text-[#0B132B]/80 leading-relaxed border-l-2 border-[#E35619] pl-4 m-0">
-                    <strong className="font-semibold text-[#0B132B]">
-                      Green travel:
-                    </strong>{' '}
-                    Travel to the project is organised as green travel, meaning using low-emission transport such as trains, buses, or carpooling for most of your round trip whenever practical.
-                  </p>
-                </div>
+                <p className="lg:col-span-7 lg:pt-6 type-body text-[#0B132B]/78 leading-relaxed max-w-[58ch] m-0">
+                  Once selected, we help you pick the best route to Tokaj and track every step on the Coyote Network Portal. Travel is refunded after the exchange up to your country’s limit (keep your tickets, invoices, and boarding passes).
+                </p>
               </div>
 
               {/* Open Full-Width 4-Row Ledger (Zero Country Card Grid) */}
@@ -564,89 +556,82 @@ export default function FinancialBlueprintInfopackPage() {
                 </div>
 
                 <ul className="divide-y divide-[rgba(11,19,43,0.12)] border-b border-[rgba(11,19,43,0.16)] md:border-t-0 border-t border-[rgba(11,19,43,0.16)] list-none m-0 p-0">
-                  {COUNTRY_TRAVEL_DATA.map((item) => {
-                    const distancePercent = Math.max(
-                      22,
-                      Math.round((item.maxReimbursementEUR / 309) * 100)
-                    );
-                    return (
-                      <li
-                        key={item.id}
-                        className="group py-5 sm:py-6 grid grid-cols-12 gap-x-4 gap-y-3 md:gap-6 items-baseline md:items-center border-l-2 border-l-transparent hover:border-l-[#E35619] hover:bg-white/65 pl-3 -ml-3 pr-2 transition-colors"
-                      >
-                        {/* Country + Spots */}
-                        <div className="col-span-7 md:col-span-3">
-                          <h3 className="font-display text-lg font-bold text-[#0B132B] m-0">
-                            {item.country === 'Czechia'
-                              ? 'Czech Republic'
-                              : item.country}
-                          </h3>
-                          <span className="text-xs text-[#0B132B]/55 tabular-nums">
-                            10 participants
-                          </span>
-                        </div>
+                  {COUNTRY_TRAVEL_DATA.map((item) => (
+                    <li
+                      key={item.id}
+                      className="group py-5 sm:py-6 grid grid-cols-12 gap-x-4 gap-y-3 md:gap-6 items-baseline md:items-center border-l-2 border-l-transparent hover:border-l-[#E35619] hover:bg-white/65 pl-3 -ml-3 pr-2 transition-colors"
+                    >
+                      {/* Country + Spots */}
+                      <div className="col-span-7 md:col-span-3">
+                        <h3 className="font-display text-lg font-bold text-[#0B132B] m-0">
+                          {item.country === 'Czechia'
+                            ? 'Czech Republic'
+                            : item.country}
+                        </h3>
+                        <span className="text-xs text-[#0B132B]/55 tabular-nums">
+                          10 participants
+                        </span>
+                      </div>
 
-                        {/* Travel Limit + Proportional Route Trail */}
-                        <div className="col-span-5 md:col-span-2 text-right md:text-left">
-                          <span className="text-[11px] text-[#0B132B]/50 block">
-                            Up to
-                          </span>
-                          <span className="font-display text-2xl font-bold text-[#0B132B] tabular-nums leading-none">
-                            €{item.maxReimbursementEUR}
-                          </span>
-                          <div
-                            aria-hidden="true"
-                            className="mt-2 ml-auto md:ml-0 h-[3px] w-20 sm:w-24 bg-[rgba(11,19,43,0.11)] relative overflow-hidden"
+                      {/* Travel Limit */}
+                      <div className="col-span-5 md:col-span-2 text-right md:text-left">
+                        <span className="text-[11px] text-[#0B132B]/50 block">
+                          Up to
+                        </span>
+                        <span className="font-display text-2xl font-bold text-[#0B132B] tabular-nums leading-none">
+                          €{item.maxReimbursementEUR}
+                        </span>
+                      </div>
+
+                      {/* Deposit */}
+                      <div className="col-span-12 md:col-span-3 text-sm text-[#0B132B]/78 leading-snug">
+                        <span className="font-semibold text-[#0B132B] block">
+                          {item.depositHeadline}
+                        </span>
+                        <span className="text-xs text-[#0B132B]/65">
+                          {item.id === 'hu'
+                            ? 'Returned after you complete the exchange.'
+                            : 'Your booked travel tickets confirm your spot.'}
+                        </span>
+                      </div>
+
+                      {/* Sending Partner Live Link */}
+                      <div className="col-span-12 md:col-span-4 text-sm">
+                        <span className="md:hidden text-[11px] text-[#0B132B]/50 block mb-0.5">
+                          Sending partner
+                        </span>
+                        {item.isInternalLink ? (
+                          <Link
+                            href={item.partnerUrl}
+                            className="inline-flex items-center gap-1.5 font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 decoration-[rgba(11,19,43,0.28)] hover:decoration-[#E35619] transition-colors"
                           >
-                            <span
-                              className="block h-full bg-[#0B132B]/40 group-hover:bg-[#E35619] transition-colors duration-300"
-                              style={{ width: `${distancePercent}%` }}
-                            />
-                          </div>
-                        </div>
-
-                        {/* Deposit */}
-                        <div className="col-span-12 md:col-span-3 text-sm text-[#0B132B]/78 leading-snug">
-                          <span className="font-semibold text-[#0B132B] block">
-                            {item.depositHeadline}
-                          </span>
-                          <span className="text-xs text-[#0B132B]/65">
-                            {item.id === 'hu'
-                              ? 'Returned after you complete the exchange.'
-                              : 'Your booked travel tickets confirm your spot.'}
-                          </span>
-                        </div>
-
-                        {/* Sending Partner Live Link */}
-                        <div className="col-span-12 md:col-span-4 text-sm">
-                          <span className="md:hidden text-[11px] text-[#0B132B]/50 block mb-0.5">
-                            Sending partner
-                          </span>
-                          {item.isInternalLink ? (
-                            <Link
-                              href={item.partnerUrl}
-                              className="inline-flex items-center gap-1.5 font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 decoration-[rgba(11,19,43,0.28)] hover:decoration-[#E35619] transition-colors"
-                            >
-                              <span>{item.partnerName}</span>
-                              <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            </Link>
-                          ) : (
-                            <a
-                              href={item.partnerUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 decoration-[rgba(11,19,43,0.28)] hover:decoration-[#E35619] transition-colors"
-                            >
-                              <span>{item.partnerName}</span>
-                              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                            </a>
-                          )}
-                        </div>
-                      </li>
-                    );
-                  })}
+                            <span>{item.partnerName}</span>
+                            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          </Link>
+                        ) : (
+                          <a
+                            href={item.partnerUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 decoration-[rgba(11,19,43,0.28)] hover:decoration-[#E35619] transition-colors"
+                          >
+                            <span>{item.partnerName}</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    </li>
+                  ))}
                 </ul>
               </div>
+
+              {/* Green travel note positioned directly beneath the travel limits */}
+              <p className="text-sm text-[#0B132B]/80 leading-relaxed border-l-2 border-[#E35619] pl-4 max-w-3xl m-0">
+                <strong className="font-semibold text-[#0B132B]">
+                  Green travel:
+                </strong>{' '}
+                Travel to the project is organised as green travel, meaning using low-emission transport such as trains, buses, or carpooling for most of your round trip whenever practical.
+              </p>
 
               {/* Apply CTA #3 Right Below Open Ledger */}
               <div

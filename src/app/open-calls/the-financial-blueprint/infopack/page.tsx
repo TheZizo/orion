@@ -370,24 +370,33 @@ export default function FinancialBlueprintInfopackPage() {
                 </div>
               </dl>
 
-              <div className="flex flex-col sm:flex-row gap-3 print:hidden">
-                <a
-                  href={APPLY_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex-1 inline-flex items-center justify-center gap-2 bg-[#E35619] hover:bg-[#eb6124] active:bg-[#c9460e] text-[#0B132B] font-bold text-sm py-3.5 px-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B132B]"
-                >
-                  <span>Apply on Coyote Network</span>
-                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
+              <div className="space-y-3 print:hidden">
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={APPLY_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 inline-flex items-center justify-center gap-2 bg-[#E35619] hover:bg-[#eb6124] active:bg-[#c9460e] text-[#0B132B] font-bold text-sm py-3.5 px-5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B132B]"
+                  >
+                    <span>Apply on Coyote Network</span>
+                    <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
 
-                <CopyInfopackLinkButton
-                  tone="dark"
-                  size="md"
-                  label="Copy link"
-                  className="sm:w-auto"
-                />
+                  <CopyInfopackLinkButton
+                    tone="dark"
+                    size="md"
+                    label="Copy link"
+                    className="sm:w-auto"
+                  />
+                </div>
+                <p className="text-xs text-[rgba(248,249,250,0.68)] leading-relaxed m-0">
+                  Applications open on{' '}
+                  <span className="text-[rgba(248,249,250,0.9)] font-medium">
+                    Coyote Network
+                  </span>
+                  , our shared European partner portal where you submit your form and track every step of your exchange.
+                </p>
               </div>
             </aside>
           </div>
@@ -1003,23 +1012,32 @@ export default function FinancialBlueprintInfopackPage() {
             <p className="type-body-lg text-[rgba(248,249,250,0.82)] leading-relaxed">
               Let’s build your financial blueprint together! Apply through the Coyote Network Portal. We select participants based on motivation, interest in the topic, gender balance and equal opportunities.
             </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2 print:hidden">
-              <a
-                href={APPLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#E35619] hover:bg-[#eb6124] active:bg-[#c9460e] text-[#0B132B] font-bold text-sm px-6 py-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B132B]"
-              >
-                <span>Apply on Coyote Network Portal</span>
-                <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
+            <div className="space-y-3 pt-2 print:hidden">
+              <div className="flex flex-wrap items-center gap-4">
+                <a
+                  href={APPLY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#E35619] hover:bg-[#eb6124] active:bg-[#c9460e] text-[#0B132B] font-bold text-sm px-6 py-3.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B132B]"
+                >
+                  <span>Apply on Coyote Network Portal</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
 
-              <CopyInfopackLinkButton
-                tone="dark"
-                size="md"
-                label="Copy infopack link"
-              />
+                <CopyInfopackLinkButton
+                  tone="dark"
+                  size="md"
+                  label="Copy infopack link"
+                />
+              </div>
+              <p className="text-xs text-[rgba(248,249,250,0.68)] leading-relaxed m-0 max-w-xl">
+                Opens{' '}
+                <span className="text-[rgba(248,249,250,0.9)] font-medium">
+                  coyotenetwork.eu
+                </span>
+                , the shared European partner portal Orion uses with all four sending organisations to manage applications, prep tasks, and travel updates.
+              </p>
             </div>
 
             <div className="pt-8 border-t border-white/10 space-y-2 text-xs text-[rgba(248,249,250,0.58)] leading-relaxed">

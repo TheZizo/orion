@@ -120,7 +120,7 @@ export function EligibilitySelfCheck({
                 You’re eligible to apply.
               </p>
               <p className="text-xs text-[rgba(248,249,250,0.82)] leading-relaxed">
-                Your English level does not need to be perfect. Everyone is welcome, and the exchange is a chance to practise.
+                Your English level does not need to be perfect. Clicking Apply now opens Coyote Network (coyotenetwork.eu), our shared European application portal.
               </p>
             </div>
             <a

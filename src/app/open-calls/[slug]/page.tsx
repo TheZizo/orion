@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import { Download, MapPin, ArrowRight } from 'lucide-react';
 import {
-  SEED_OPEN_CALLS,
   ORION_ORG,
   getOpenCallBySlug,
   formatDateRange,
@@ -21,13 +20,7 @@ interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  return SEED_OPEN_CALLS.filter(
-    (call) => call.slug !== 'the-financial-blueprint'
-  ).map((call) => ({
-    slug: call.slug,
-  }));
-}
+export const instant = false;
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
@@ -78,6 +71,10 @@ export default async function OpenCallDetailPage({ params }: PageProps) {
 
   if (slug === 'the-financial-blueprint') {
     redirect('/open-calls/the-financial-blueprint/infopack');
+  }
+
+  if (slug === 'reforest-romania') {
+    redirect('/projects/reforest');
   }
 
   const call = getOpenCallBySlug(slug);

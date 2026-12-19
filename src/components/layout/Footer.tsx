@@ -71,18 +71,18 @@ export function Footer() {
               <ul className="space-y-1.5 list-none p-0 m-0">
                 <li>
                   <Link
-                    href="/open-calls"
+                    href="/projects"
                     className="text-sm text-[rgba(248,249,250,0.82)] hover:text-[#F8F9FA] transition-colors"
                   >
-                    Open Calls
+                    Projects &amp; Open Calls
                   </Link>
                 </li>
                 <li>
                   <Link
-                    href="/projects"
+                    href="/open-calls/the-financial-blueprint/infopack"
                     className="text-sm text-[rgba(248,249,250,0.82)] hover:text-[#F8F9FA] transition-colors"
                   >
-                    Projects Archive
+                    The Financial Blueprint
                   </Link>
                 </li>
               </ul>

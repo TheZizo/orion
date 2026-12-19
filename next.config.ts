@@ -57,6 +57,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/open-calls',
+        destination: '/projects',
+        permanent: false,
+      },
+      {
+        source: '/open-calls/reforest-romania',
+        destination: '/projects/reforest',
+        permanent: false,
+      },
+      {
         source: '/projects/the-financial-blueprint',
         destination: '/open-calls/the-financial-blueprint/infopack',
         permanent: false,

@@ -159,8 +159,10 @@ describe('Projects Partition Components', () => {
       expect(portalLink).toHaveAttribute('href', 'https://www.agoje.eu/our-projects/reforest');
 
       // Navigation CTA
-      expect(screen.getByRole('link', { name: /all projects archive/i })).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: /explore open calls/i })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: /all projects/i })).toBeInTheDocument();
+      expect(
+        screen.getByRole('link', { name: /the financial blueprint infopack/i })
+      ).toHaveAttribute('href', '/open-calls/the-financial-blueprint/infopack');
     });
 
     it('renders field documentation section with frame counter and all gallery items', () => {

@@ -61,10 +61,10 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
       ).toBeInTheDocument();
 
       // High-contrast CTAs
-      const ctaOpenCalls = screen.getByRole('link', {
-        name: /Explore open calls/i,
+      const ctaProjects = screen.getByRole('link', {
+        name: /Explore projects/i,
       });
-      expect(ctaOpenCalls).toHaveAttribute('href', '/open-calls');
+      expect(ctaProjects).toHaveAttribute('href', '/projects');
 
       const ctaPartners = screen.getAllByRole('link', {
         name: /Partner dossier/i,

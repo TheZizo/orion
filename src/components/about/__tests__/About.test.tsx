@@ -204,13 +204,13 @@ describe('About Partition Components', () => {
         screen.getByRole('heading', { name: 'Mehmet Ismail' })
       ).toBeInTheDocument();
 
-      // 5. Closing links to /partners and /open-calls
+      // 5. Closing links to /partners and /projects
       expect(
         screen.getByRole('link', { name: /partner dossier & inquiry/i })
       ).toHaveAttribute('href', '/partners');
       expect(
-        screen.getByRole('link', { name: /explore open calls/i })
-      ).toHaveAttribute('href', '/open-calls');
+        screen.getByRole('link', { name: /explore projects/i })
+      ).toHaveAttribute('href', '/projects');
 
       // 6. Strict PII hygiene verification
       const domText = container.textContent ?? '';

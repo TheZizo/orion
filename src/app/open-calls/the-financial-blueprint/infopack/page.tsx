@@ -298,10 +298,10 @@ export default function FinancialBlueprintInfopackPage() {
                 <ol className="flex flex-wrap items-center gap-2 text-sm text-[rgba(248,249,250,0.68)] list-none p-0 m-0">
                   <li>
                     <Link
-                      href="/open-calls"
+                      href="/projects"
                       className="hover:text-[#F8F9FA] underline-offset-4 hover:underline transition-colors"
                     >
-                      Open calls
+                      Projects
                     </Link>
                   </li>
                   <li aria-hidden="true" className="text-[rgba(248,249,250,0.32)]">

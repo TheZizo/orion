@@ -267,11 +267,14 @@ export function ProjectDetailView({ project }: ProjectDetailViewProps) {
               href="/projects"
               className="text-sm font-semibold text-[#0B132B] hover:text-[#e35619] transition-colors underline underline-offset-4"
             >
-              All projects archive
+              All projects
             </Link>
 
-            <Button variant="primary" href="/open-calls">
-              Explore open calls
+            <Button
+              variant="primary"
+              href="/open-calls/the-financial-blueprint/infopack"
+            >
+              The Financial Blueprint infopack
             </Button>
           </section>
         </div>

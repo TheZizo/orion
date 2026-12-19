@@ -41,10 +41,10 @@ export function HeroSection() {
       {/* Dual CTAs: Off-White Primary + Outline Secondary */}
       <div className="mt-5 lg:mt-8 grid grid-cols-2 gap-3 lg:flex lg:flex-wrap lg:items-center lg:gap-4">
         <Link
-          href="/open-calls"
+          href="/projects"
           className="inline-flex items-center justify-center bg-[#F8F9FA] text-[#0B132B] font-bold text-[14px] lg:text-base h-11 lg:h-auto px-3 lg:px-6 lg:py-3 rounded-none whitespace-nowrap hover:bg-white active:bg-zinc-200 transition-colors select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
         >
-          Explore open calls
+          Explore projects
         </Link>
         <Link
           href="/partners"

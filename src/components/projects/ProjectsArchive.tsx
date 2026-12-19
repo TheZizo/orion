@@ -234,20 +234,50 @@ export function ProjectsArchive({
           {filteredProjects.map((project, idx) => {
             const thumbnail = project.gallery[0];
             const isReversed = idx % 2 === 1;
-            const projectHref =
-              project.slug === 'the-financial-blueprint'
-                ? '/open-calls/the-financial-blueprint/infopack'
-                : `/projects/${project.slug}`;
-            const ctaLabel =
-              project.slug === 'the-financial-blueprint'
-                ? 'Read the infopack'
-                : 'Read project details';
+            const isBlueprint = project.slug === 'the-financial-blueprint';
+            const projectHref = isBlueprint
+              ? '/open-calls/the-financial-blueprint/infopack'
+              : `/projects/${project.slug}`;
+            const ctaLabel = isBlueprint
+              ? 'Read infopack & apply'
+              : 'Read project details';
+            const prevProject = idx > 0 ? filteredProjects[idx - 1] : null;
+            const showOpenHeading = !showFilters && idx === 0 && project.status !== 'Completed';
+            const showPastHeading =
+              !showFilters &&
+              project.status === 'Completed' &&
+              (!prevProject || prevProject.status !== 'Completed');
 
             return (
-              <article
-                key={project.slug}
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center"
-              >
+              <React.Fragment key={project.slug}>
+                {showOpenHeading && (
+                  <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[rgba(11,19,43,0.12)] pb-4 -mb-8 md:-mb-16">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        aria-hidden="true"
+                        className="w-2 h-2 rounded-full bg-[#E35619]"
+                      />
+                      <span className="font-display font-bold text-sm text-[#0B132B]">
+                        Open for applications
+                      </span>
+                    </div>
+                    <span className="text-xs text-[rgba(11,19,43,0.65)] tabular-nums">
+                      Apply by 4 March 2027
+                    </span>
+                  </div>
+                )}
+
+                {showPastHeading && (
+                  <div className="border-t border-[rgba(11,19,43,0.12)] pt-12 md:pt-16 -mb-8 md:-mb-16">
+                    <span className="font-display font-bold text-sm text-[rgba(11,19,43,0.68)]">
+                      Past exchanges
+                    </span>
+                  </div>
+                )}
+
+                <article
+                  className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center"
+                >
                 {/* Image Column: 7 columns (alternating left/right) */}
                 <div
                   className={`lg:col-span-7 ${
@@ -478,7 +508,10 @@ export function ProjectsArchive({
                 >
                   {/* Meta strip */}
                   <div className="flex flex-wrap items-center gap-3">
-                    <StatusBadge status={project.status} tone="light" />
+                    <StatusBadge
+                      status={isBlueprint ? 'Open' : project.status}
+                      tone="light"
+                    />
                     <span className="text-sm text-[rgba(11,19,43,0.7)] tabular-nums">
                       {project.dateLabel}
                     </span>
@@ -507,16 +540,31 @@ export function ProjectsArchive({
                   </p>
 
                   {/* Action Link */}
-                  <div className="pt-2">
-                    <Link
-                      href={projectHref}
-                      className="inline-flex items-center text-sm font-semibold text-[#0B132B] hover:text-[#e35619] transition-colors underline underline-offset-4"
-                    >
-                      {ctaLabel}
-                    </Link>
+                  <div className="pt-2 flex flex-wrap items-center gap-4">
+                    {isBlueprint ? (
+                      <>
+                        <Link
+                          href={projectHref}
+                          className="inline-flex items-center justify-center bg-[#E35619] hover:bg-[#eb6124] active:bg-[#c9460e] text-[#0B132B] font-bold text-sm px-5 py-3 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B132B] focus-visible:ring-offset-2"
+                        >
+                          {ctaLabel}
+                        </Link>
+                        <span className="text-xs font-medium text-[rgba(11,19,43,0.68)] tabular-nums">
+                          Apply by 4 March 2027
+                        </span>
+                      </>
+                    ) : (
+                      <Link
+                        href={projectHref}
+                        className="inline-flex items-center text-sm font-semibold text-[#0B132B] hover:text-[#e35619] transition-colors underline underline-offset-4"
+                      >
+                        {ctaLabel}
+                      </Link>
+                    )}
                   </div>
                 </div>
               </article>
+              </React.Fragment>
             );
           })}
         </div>

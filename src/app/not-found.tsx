@@ -67,11 +67,15 @@ export default function NotFound() {
             <Button variant="primary" href="/">
               Return to Debrecen HQ
             </Button>
-            <Button variant="secondary" tone="dark" href="/open-calls">
-              Explore open calls
-            </Button>
             <Button variant="secondary" tone="dark" href="/projects">
-              Projects archive
+              Explore projects
+            </Button>
+            <Button
+              variant="secondary"
+              tone="dark"
+              href="/open-calls/the-financial-blueprint/infopack"
+            >
+              The Financial Blueprint
             </Button>
           </div>
         </div>

@@ -20,7 +20,7 @@ describe('Navbar component', () => {
     expect(homeLink).toBeInTheDocument();
     expect(homeLink.getAttribute('href')).toBe('/');
 
-    // Check all 5 primary desktop links
+    // Check all 4 primary desktop links
     NAV_LINKS.forEach((item) => {
       const linkEls = screen.getAllByRole('link', { name: item.label });
       expect(linkEls.length).toBeGreaterThanOrEqual(1);
@@ -28,9 +28,9 @@ describe('Navbar component', () => {
     });
 
     // Right CTA button with high-contrast off-white style
-    const ctaLinks = screen.getAllByRole('link', { name: /Explore open calls/i });
+    const ctaLinks = screen.getAllByRole('link', { name: /Explore projects/i });
     expect(ctaLinks.length).toBeGreaterThanOrEqual(1);
-    expect(ctaLinks[0].getAttribute('href')).toBe('/open-calls');
+    expect(ctaLinks[0].getAttribute('href')).toBe('/projects');
   });
 
   it('toggles mobile menu disclosure and updates aria-expanded state', () => {

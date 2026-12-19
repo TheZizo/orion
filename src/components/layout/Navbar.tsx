@@ -12,7 +12,6 @@ export interface NavLinkItem {
 }
 
 export const NAV_LINKS: NavLinkItem[] = [
-  { href: '/open-calls', label: 'Open Calls' },
   { href: '/projects', label: 'Projects' },
   { href: '/partners', label: 'Partner With Us' },
   { href: '/about', label: 'About' },
@@ -110,6 +109,9 @@ export function Navbar() {
   const isLinkActive = useCallback(
     (href: string) => {
       if (href === '/') return pathname === '/';
+      if (href === '/projects') {
+        return pathname.startsWith('/projects') || pathname.startsWith('/open-calls');
+      }
       return pathname.startsWith(href);
     },
     [pathname]
@@ -176,12 +178,12 @@ export function Navbar() {
         {/* Right CTA Button (Orange Budget: Off-White fill with Navy text on Hero viewport) */}
         <div className="hidden md:flex items-center">
           <Link
-            href="/open-calls"
+            href="/projects"
             className={`inline-flex items-center justify-center bg-[#F8F9FA] text-[#0B132B] font-semibold text-sm rounded-none hover:bg-white active:bg-zinc-200 transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA] ${
               isScrolled ? 'px-3.5 py-1.5 text-xs' : 'px-4 py-2 text-sm'
             }`}
           >
-            Explore open calls
+            Explore projects
           </Link>
         </div>
 
@@ -230,11 +232,11 @@ export function Navbar() {
 
           <div className="pt-4 border-t border-[rgba(248,249,250,0.14)]">
             <Link
-              href="/open-calls"
+              href="/projects"
               onClick={() => setIsOpen(false)}
               className="w-full inline-flex items-center justify-center bg-[#F8F9FA] text-[#0B132B] font-semibold text-sm px-4 py-2.5 rounded-none hover:bg-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
             >
-              Explore open calls
+              Explore projects
             </Link>
           </div>
         </div>

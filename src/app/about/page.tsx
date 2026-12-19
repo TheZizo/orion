@@ -276,8 +276,8 @@ export default function AboutPage() {
               <Button variant="primary" href="/partners">
                 Partner dossier &amp; inquiry
               </Button>
-              <Button variant="secondary" tone="dark" href="/open-calls">
-                Explore open calls
+              <Button variant="secondary" tone="dark" href="/projects">
+                Explore projects
               </Button>
             </div>
           </section>

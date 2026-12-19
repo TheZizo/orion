@@ -6,24 +6,24 @@ import { MotionTrailDivider } from '@/components/motifs/MotionTrailDivider';
 import { ProjectsArchive } from '@/components/projects/ProjectsArchive';
 
 export const metadata: Metadata = {
-  title: 'Projects Archive — Erasmus+ Youth Exchanges',
+  title: 'Projects & Open Calls — Erasmus+ Youth Exchanges',
   description:
-    'A record of Erasmus+ youth exchanges organised and hosted by Orion Fiatalok Informális Csoportja from Debrecen.',
+    'Active open calls and completed Erasmus+ youth exchanges organised and partnered by Orion Fiatalok Informális Csoportja from Debrecen.',
   alternates: {
     canonical: '/projects',
   },
   openGraph: {
-    title: 'Projects Archive — Erasmus+ Youth Exchanges — Orion',
+    title: 'Projects & Open Calls — Erasmus+ Youth Exchanges — Orion',
     description:
-      'A record of Erasmus+ youth exchanges organised and hosted by Orion Fiatalok Informális Csoportja from Debrecen.',
+      'Active open calls and completed Erasmus+ youth exchanges organised and partnered by Orion Fiatalok Informális Csoportja from Debrecen.',
     url: '/projects',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Projects Archive — Erasmus+ Youth Exchanges — Orion',
+    title: 'Projects & Open Calls — Erasmus+ Youth Exchanges — Orion',
     description:
-      'A record of Erasmus+ youth exchanges organised and hosted by Orion Fiatalok Informális Csoportja from Debrecen.',
+      'Active open calls and completed Erasmus+ youth exchanges organised and partnered by Orion Fiatalok Informális Csoportja from Debrecen.',
   },
 };
 
@@ -34,9 +34,9 @@ export default function ProjectsPage() {
     <div>
       <PageHeader
         className="!border-b-0"
-        eyebrow="Mobility archive"
-        title="Past and upcoming initiatives"
-        lead="A record of Erasmus+ youth exchanges organised and hosted by Orion Fiatalok Informális Csoportja from Debrecen."
+        eyebrow="Projects and open calls"
+        title="Active and past exchanges"
+        lead="Fully funded Erasmus+ youth exchanges organised and partnered by Orion Fiatalok Informális Csoportja from Debrecen."
       />
       <MotionTrailDivider from="navy" to="offwhite" height={56} />
 

@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ExternalLink, Mail, ArrowRight, ChevronDown } from 'lucide-react';
+import { ExternalLink, Mail, ArrowRight, Plus } from 'lucide-react';
 import { ORION_ORG } from '@/lib/orionData';
 import {
   COUNTRY_TRAVEL_DATA,
@@ -12,6 +12,7 @@ import {
 } from '@/lib/financialBlueprintInfopack';
 import { Container } from '@/components/ui/Container';
 import { MotionTrailDivider } from '@/components/motifs/MotionTrailDivider';
+import { SparkleStar } from '@/components/motifs/SparkleStar';
 import { StatusBadge } from '@/components/ui/StatusBadge';
 import { CopyInfopackLinkButton } from '@/components/infopack/CopyInfopackLinkButton';
 import { ProgrammeFlightPlan } from '@/components/infopack/ProgrammeFlightPlan';
@@ -281,7 +282,8 @@ export default function FinancialBlueprintInfopackPage() {
                       40 people, ages 18–26
                     </div>
                     <div className="text-xs text-[rgba(248,249,250,0.7)] mt-0.5">
-                      10 participants from each country (HU, RO, ES, CZ)
+                      10 participants from each country{' '}
+                      <span className="whitespace-nowrap">(HU, RO, ES, CZ)</span>
                     </div>
                   </dd>
                 </div>
@@ -328,217 +330,284 @@ export default function FinancialBlueprintInfopackPage() {
 
       <MotionTrailDivider from="navy" to="offwhite" height={48} />
 
-      {/* 2. What It's Really About (Clean Typography-Only Editorial Intro) */}
-      <section className="w-full bg-[#F8F9FA] text-[#0B132B] py-12 md:py-16">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-start">
-            <div className="lg:col-span-5">
-              <h2 className="type-h1 text-[#0B132B]">
-                Money skills school never taught us, with 39 new friends.
-              </h2>
-            </div>
-
-            <div className="lg:col-span-7 space-y-4 max-w-[60ch]">
-              <p className="type-body-lg text-[#0B132B]/90 leading-relaxed">
-                Most of us finish school without ever learning how to build a real budget, read a bank offer, or spot a scam. The moment we move out or start university, we are left to figure it out alone.
-              </p>
-              <p className="type-body text-[#0B132B]/80 leading-relaxed">
-                For ten days in the Tokaj hills, 10 participants from each of Hungary, Romania, Spain, and the Czech Republic will live, cook, play, and learn together. You do not need to be outgoing, fluent in English, or good with numbers. Come curious, and the group will do the rest.
-              </p>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 3. What You'll Do & How the 10 Days Flow + Mid-Page Apply CTA #2 */}
-      <section className="w-full bg-white text-[#0B132B] py-12 md:py-16 border-t border-[rgba(11,19,43,0.10)]">
-        <Container>
-          <div className="space-y-12">
-            {/* 3 Warm, Open Topic Cards (No Tabs, No Corporate Console) */}
-            <div className="space-y-6">
-              <div className="max-w-2xl space-y-2">
-                <h2 className="type-h2 text-[#0B132B]">
-                  What we will actually do
+      {/* UNIFIED OPEN EDITORIAL CANVAS (#F8F9FA) — ZERO CARD GRIDS */}
+      <div className="w-full bg-[#F8F9FA] text-[#0B132B]">
+        {/* 2. The Story — Pure Asymmetric Editorial Typography */}
+        <section className="py-12 md:py-16">
+          <Container>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
+              <div className="lg:col-span-5 space-y-3">
+                <div className="text-xs font-display font-semibold text-[#E35619] tabular-nums">
+                  01 / Why this exchange
+                </div>
+                <h2 className="type-h1 text-[#0B132B] text-balance">
+                  Money skills school never taught us, with 39 new friends.
                 </h2>
-                <p className="type-body text-[#0B132B]/75">
-                  Zero lectures. Everything happens through workshops, team simulations, debates, a city challenge in Tokaj, and intercultural nights.
-                </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {TOPIC_CARDS.map((card, idx) => (
-                  <div
-                    key={card.title}
-                    className="bg-[#F8F9FA] border border-[rgba(11,19,43,0.10)] border-t-2 border-t-[#E35619] p-6 space-y-2.5"
-                  >
-                    <div className="text-xs font-display font-bold text-[#E35619] tabular-nums">
-                      0{idx + 1}
+              <div className="lg:col-span-7 space-y-5 max-w-[58ch] lg:pt-6">
+                <p className="type-body-lg text-[#0B132B]/90 leading-relaxed">
+                  Most of us finish school without ever learning how to build a real budget, read a bank offer, or spot a scam. The moment we move out or start university, we are left to figure it out alone.
+                </p>
+                <p className="type-body text-[#0B132B]/78 leading-relaxed">
+                  For ten days in the Tokaj hills, 10 participants from each of Hungary, Romania, Spain, and the Czech Republic will live, cook, play, and learn together. You do not need to be outgoing, fluent in English, or good with numbers. Come curious, and the group will do the rest.
+                </p>
+              </div>
+            </div>
+          </Container>
+        </section>
+
+        {/* 3. What We Will Do + 10-Day Rhythm + Open Apply Checkpoint #2 */}
+        <section className="py-12 md:py-16 border-t border-[rgba(11,19,43,0.12)]">
+          <Container>
+            <div className="space-y-14">
+              {/* Open 3-Row Numbered Editorial Index (Zero Topic Cards) */}
+              <div className="space-y-8">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-end">
+                  <div className="lg:col-span-5 space-y-2">
+                    <div className="text-xs font-display font-semibold text-[#E35619] tabular-nums">
+                      02 / What we will do
                     </div>
-                    <h3 className="type-h3 text-[#0B132B]">{card.title}</h3>
-                    <p className="text-sm text-[#0B132B]/80 leading-relaxed m-0">
-                      {card.summary}
+                    <h2 className="type-h2 text-[#0B132B]">
+                      Zero lectures. All hands-on.
+                    </h2>
+                  </div>
+                  <p className="lg:col-span-7 type-body text-[#0B132B]/75 max-w-[56ch] m-0">
+                    Everything runs through interactive workshops, team simulations, debates, a city challenge in Tokaj, and intercultural nights.
+                  </p>
+                </div>
+
+                <ol className="divide-y divide-[rgba(11,19,43,0.12)] border-y border-[rgba(11,19,43,0.14)] list-none m-0 p-0">
+                  {TOPIC_CARDS.map((card, idx) => (
+                    <li
+                      key={card.title}
+                      className="group py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline transition-colors hover:bg-white/60 px-2 -mx-2"
+                    >
+                      <span
+                        className="md:col-span-1 font-display text-2xl sm:text-3xl font-bold text-[#0B132B]/22 group-hover:text-[#E35619] transition-colors tabular-nums leading-none"
+                        aria-hidden="true"
+                      >
+                        0{idx + 1}
+                      </span>
+                      <h3 className="md:col-span-4 font-display text-xl sm:text-2xl font-bold text-[#0B132B] transition-transform duration-300 group-hover:translate-x-1 m-0">
+                        {card.title}
+                      </h3>
+                      <p className="md:col-span-7 text-sm sm:text-base text-[#0B132B]/78 leading-relaxed m-0 max-w-[56ch]">
+                        {card.summary}
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+
+                {/* Borderless Inline Full-Syllabus Toggle */}
+                <details className="group">
+                  <summary className="list-none cursor-pointer inline-flex items-center gap-2.5 text-sm font-display font-semibold text-[#0B132B] hover:text-[#E35619] transition-colors py-1">
+                    <Plus
+                      className="w-4 h-4 text-[#E35619] shrink-0 transition-transform duration-200 group-open:rotate-45"
+                      aria-hidden="true"
+                    />
+                    <span className="underline underline-offset-4 decoration-[rgba(11,19,43,0.25)] group-hover:decoration-[#E35619]">
+                      See all 9 topics covered during the exchange
+                    </span>
+                  </summary>
+                  <ol className="mt-5 pt-5 border-t border-[rgba(11,19,43,0.10)] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-3 list-none p-0 m-0">
+                    {FULL_SYLLABUS_TOPICS.map((topic, index) => (
+                      <li
+                        key={topic}
+                        className="flex items-baseline gap-3 text-sm text-[#0B132B]/80 leading-relaxed"
+                      >
+                        <span className="text-[11px] font-display font-bold text-[#E35619] tabular-nums shrink-0">
+                          0{index + 1}
+                        </span>
+                        <span>{topic}</span>
+                      </li>
+                    ))}
+                  </ol>
+                </details>
+              </div>
+
+              {/* Floating 18 to 28 March Calendar (No Outer Box) */}
+              <div className="pt-12 border-t border-[rgba(11,19,43,0.12)]">
+                <ProgrammeFlightPlan />
+              </div>
+
+              {/* Open Editorial Apply Checkpoint #2 (No Heavy Dark Rectangle) */}
+              <div className="border-y border-[rgba(11,19,43,0.18)] py-7 sm:py-8 flex flex-col md:flex-row md:items-center justify-between gap-6 print:hidden">
+                <div className="flex items-start gap-4">
+                  <SparkleStar
+                    size={22}
+                    color="#E35619"
+                    className="shrink-0 mt-1"
+                  />
+                  <div className="space-y-1">
+                    <p className="font-display text-xl sm:text-2xl font-bold text-[#0B132B] m-0">
+                      Sound like your kind of ten days?
+                    </p>
+                    <p className="text-sm text-[#0B132B]/70 m-0 tabular-nums">
+                      Takes about 10 minutes on Coyote Network. Apply by {DEADLINE_LABEL}.
                     </p>
                   </div>
-                ))}
+                </div>
+                <a
+                  href={APPLY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#E35619] hover:bg-[#eb6124] active:bg-[#c9460e] text-[#0B132B] font-bold text-sm px-6 py-3.5 shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B132B]"
+                >
+                  <span>Apply on Coyote Network</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
               </div>
-
-              {/* Optional 1-click Full Syllabus Drawer */}
-              <details className="group border border-[rgba(11,19,43,0.12)] bg-[#F8F9FA]">
-                <summary className="list-none cursor-pointer px-5 py-3.5 flex items-center justify-between gap-4 text-sm font-display font-semibold text-[#0B132B] hover:text-[#E35619] transition-colors">
-                  <span>See all 9 topics covered during the exchange</span>
-                  <ChevronDown
-                    className="w-4 h-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
-                    aria-hidden="true"
-                  />
-                </summary>
-                <ul className="px-5 pb-5 pt-2 border-t border-[rgba(11,19,43,0.08)] grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-2 text-sm text-[#0B132B]/80 list-disc pl-9 m-0">
-                  {FULL_SYLLABUS_TOPICS.map((topic) => (
-                    <li key={topic}>{topic}</li>
-                  ))}
-                </ul>
-              </details>
             </div>
+          </Container>
+        </section>
 
-            {/* Interactive 18 to 28 March Calendar (Fixed Labels + 5s Gliding Bar) */}
-            <div className="pt-10 border-t border-[rgba(11,19,43,0.10)]">
-              <ProgrammeFlightPlan />
-            </div>
-
-            {/* Mid-Page Apply Checkpoint (CTA #2) */}
-            <div className="bg-[#0B132B] text-[#F8F9FA] p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5 print:hidden">
-              <div className="space-y-1">
-                <p className="font-display text-lg sm:text-xl font-bold text-[#F8F9FA] m-0">
-                  Sound like your kind of 10 days?
-                </p>
-                <p className="text-sm text-[rgba(248,249,250,0.78)] m-0 tabular-nums">
-                  Applications take about 10 minutes on Coyote Network. Deadline: {DEADLINE_LABEL}.
-                </p>
-              </div>
-              <a
-                href={APPLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#E35619] hover:bg-[#eb6124] active:bg-[#c9460e] text-[#0B132B] font-bold text-sm px-6 py-3.5 shrink-0 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
-              >
-                <span>Apply on Coyote Network</span>
-                <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            </div>
-          </div>
-        </Container>
-      </section>
-
-      {/* 4. Who Can Apply + All 4 Countries Travel, Deposit & Partner Links (No Tabs!) */}
-      <section className="w-full bg-[#F8F9FA] text-[#0B132B] py-12 md:py-16 border-t border-[rgba(11,19,43,0.10)]">
-        <Container>
-          <div className="space-y-14">
-            {/* Top: Eligibility Self-Check + Compact 50% Fewer Opportunities Note */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
-              <div className="lg:col-span-8 space-y-5">
-                <h2 className="type-h2 text-[#0B132B]">Who can apply</h2>
+        {/* 4. Who Can Apply + Sculptural 50% Editorial Margin */}
+        <section className="py-12 md:py-16 border-t border-[rgba(11,19,43,0.12)]">
+          <Container>
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+              <div className="lg:col-span-7 space-y-6">
+                <div className="space-y-2">
+                  <div className="text-xs font-display font-semibold text-[#E35619] tabular-nums">
+                    03 / Eligibility
+                  </div>
+                  <h2 className="type-h2 text-[#0B132B]">Who can apply</h2>
+                </div>
                 <EligibilitySelfCheck
                   criteria={ELIGIBILITY_CRITERIA}
                   applyUrl={APPLY_URL}
                 />
               </div>
 
-              <div className="lg:col-span-4 bg-[#0B132B] text-[#F8F9FA] p-6 sm:p-7 space-y-4 border-t-2 border-t-[#E35619]">
-                <div className="flex items-baseline gap-3">
-                  <span className="font-display text-4xl font-bold text-[#E35619] tabular-nums leading-none">
+              {/* Open Sculptural Pull-Stat Margin (Zero Dark Box) */}
+              <aside
+                aria-label="Fewer opportunities priority"
+                className="lg:col-span-5 lg:border-l lg:border-[rgba(11,19,43,0.12)] lg:pl-10 lg:pt-8 space-y-5"
+              >
+                <div className="space-y-3">
+                  <div className="font-display text-6xl sm:text-7xl font-bold text-[#E35619] tracking-tighter leading-none tabular-nums">
                     50%
-                  </span>
-                  <span className="text-xs font-display font-semibold text-[rgba(248,249,250,0.78)]">
+                  </div>
+                  <div className="w-12 h-[2px] bg-[#E35619]" aria-hidden="true" />
+                  <h3 className="font-display text-lg font-bold text-[#0B132B] m-0">
                     Priority for fewer opportunities
-                  </span>
+                  </h3>
                 </div>
-                <p className="text-sm text-[rgba(248,249,250,0.84)] leading-relaxed m-0">
+                <p className="type-body text-[#0B132B]/80 leading-relaxed m-0">
                   Half of each national group is reserved for young people facing social, economic, geographical, or educational barriers. If this describes you, you will be given priority.
                 </p>
-                <p className="text-xs text-[rgba(248,249,250,0.68)] pt-3 border-t border-white/12 m-0">
+                <p className="text-xs text-[#0B132B]/62 leading-relaxed pt-4 border-t border-[rgba(11,19,43,0.10)] m-0">
                   Selection is based on motivation, curiosity, gender balance, and equal opportunities.
                 </p>
-              </div>
+              </aside>
             </div>
+          </Container>
+        </section>
 
-            {/* Bottom: Travel Limits, Deposit & Sending Partners — All 4 Visible at Once */}
-            <div className="pt-12 border-t border-[rgba(11,19,43,0.12)] space-y-6">
-              <div className="max-w-3xl space-y-2">
-                <h2 className="type-h2 text-[#0B132B]">
-                  Travel, deposit &amp; your sending organisation
-                </h2>
-                <p className="type-body text-[#0B132B]/80 leading-relaxed">
-                  You arrange your own travel to Tokaj, and once selected we help you choose the best route and track everything on the Coyote Network Portal. Travel costs are refunded after the exchange up to your country’s limit (keep your tickets, invoices, and boarding passes).
+        {/* 5. Travel, Deposit & Sending Partners — Open 4-Row Architectural Ledger */}
+        <section className="py-12 md:py-16 border-t border-[rgba(11,19,43,0.12)]">
+          <Container>
+            <div className="space-y-10">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-12 items-end">
+                <div className="lg:col-span-5 space-y-2">
+                  <div className="text-xs font-display font-semibold text-[#E35619] tabular-nums">
+                    04 / Travel &amp; partners
+                  </div>
+                  <h2 className="type-h2 text-[#0B132B] text-balance">
+                    Costs, deposit &amp; your sending team
+                  </h2>
+                </div>
+                <p className="lg:col-span-7 type-body text-[#0B132B]/78 leading-relaxed max-w-[58ch] m-0">
+                  Once selected, we help you pick the best route to Tokaj and track every step on the Coyote Network Portal. Travel is refunded after the exchange up to your country’s limit (keep your tickets, invoices, and boarding passes).
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {COUNTRY_TRAVEL_DATA.map((item) => (
-                  <div
-                    key={item.id}
-                    className="bg-white border border-[rgba(11,19,43,0.12)] p-5 flex flex-col justify-between gap-4"
-                  >
-                    <div className="space-y-3">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <h3 className="font-display text-base font-bold text-[#0B132B] m-0">
+              {/* Open Full-Width 4-Row Ledger (Zero Country Card Grid) */}
+              <div>
+                {/* Desktop Column Headings */}
+                <div
+                  aria-hidden="true"
+                  className="hidden md:grid md:grid-cols-12 gap-6 pb-3 border-b border-[rgba(11,19,43,0.22)] text-xs font-medium text-[#0B132B]/55"
+                >
+                  <div className="md:col-span-3">Country</div>
+                  <div className="md:col-span-2">Travel limit</div>
+                  <div className="md:col-span-3">Deposit</div>
+                  <div className="md:col-span-4">Sending partner</div>
+                </div>
+
+                <ul className="divide-y divide-[rgba(11,19,43,0.12)] border-b border-[rgba(11,19,43,0.16)] md:border-t-0 border-t border-[rgba(11,19,43,0.16)] list-none m-0 p-0">
+                  {COUNTRY_TRAVEL_DATA.map((item) => (
+                    <li
+                      key={item.id}
+                      className="group py-5 sm:py-6 grid grid-cols-12 gap-x-4 gap-y-3 md:gap-6 items-baseline md:items-center border-l-2 border-l-transparent hover:border-l-[#E35619] hover:bg-white/65 pl-3 -ml-3 pr-2 transition-colors"
+                    >
+                      {/* Country + Spots */}
+                      <div className="col-span-7 md:col-span-3">
+                        <h3 className="font-display text-lg font-bold text-[#0B132B] m-0">
                           {item.country === 'Czechia'
                             ? 'Czech Republic'
                             : item.country}
                         </h3>
-                        <span className="text-[11px] text-[#0B132B]/55 tabular-nums">
+                        <span className="text-xs text-[#0B132B]/55 tabular-nums">
                           10 participants
                         </span>
                       </div>
 
-                      <div className="pt-2 border-t border-[rgba(11,19,43,0.08)]">
-                        <div className="text-[11px] text-[#0B132B]/58">
-                          Travel reimbursed up to
-                        </div>
-                        <div className="font-display text-2xl font-bold text-[#0B132B] tabular-nums">
+                      {/* Travel Limit (single canonical node, right-aligned on mobile, column 2 on desktop) */}
+                      <div className="col-span-5 md:col-span-2 text-right md:text-left">
+                        <span className="text-[11px] text-[#0B132B]/50 block">
+                          Up to
+                        </span>
+                        <span className="font-display text-2xl font-bold text-[#0B132B] tabular-nums leading-none">
                           €{item.maxReimbursementEUR}
-                        </div>
+                        </span>
                       </div>
 
-                      <div className="text-xs text-[#0B132B]/80 leading-relaxed">
+                      {/* Deposit */}
+                      <div className="col-span-12 md:col-span-3 text-sm text-[#0B132B]/78 leading-snug">
                         <span className="font-semibold text-[#0B132B] block">
                           {item.depositHeadline}
                         </span>
-                        {item.id === 'hu'
-                          ? 'Returned after you complete the exchange.'
-                          : 'Your booked tickets confirm your spot.'}
+                        <span className="text-xs text-[#0B132B]/65">
+                          {item.id === 'hu'
+                            ? 'Returned after you complete the exchange.'
+                            : 'Your booked travel tickets confirm your spot.'}
+                        </span>
                       </div>
-                    </div>
 
-                    <div className="pt-3 border-t border-[rgba(11,19,43,0.08)] text-xs">
-                      <div className="text-[11px] text-[#0B132B]/55 mb-1">
-                        Sending partner
+                      {/* Sending Partner Live Link */}
+                      <div className="col-span-12 md:col-span-4 text-sm">
+                        <span className="md:hidden text-[11px] text-[#0B132B]/50 block mb-0.5">
+                          Sending partner
+                        </span>
+                        {item.isInternalLink ? (
+                          <Link
+                            href={item.partnerUrl}
+                            className="inline-flex items-center gap-1.5 font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 decoration-[rgba(11,19,43,0.28)] hover:decoration-[#E35619] transition-colors"
+                          >
+                            <span>{item.partnerName}</span>
+                            <ArrowRight className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          </Link>
+                        ) : (
+                          <a
+                            href={item.partnerUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 decoration-[rgba(11,19,43,0.28)] hover:decoration-[#E35619] transition-colors"
+                          >
+                            <span>{item.partnerName}</span>
+                            <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                          </a>
+                        )}
                       </div>
-                      {item.isInternalLink ? (
-                        <Link
-                          href={item.partnerUrl}
-                          className="inline-flex items-center gap-1 font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 transition-colors"
-                        >
-                          <span>{item.partnerName}</span>
-                          <ArrowRight className="w-3 h-3 shrink-0" aria-hidden="true" />
-                        </Link>
-                      ) : (
-                        <a
-                          href={item.partnerUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-semibold text-[#0B132B] hover:text-[#E35619] underline underline-offset-4 transition-colors"
-                        >
-                          <span>{item.partnerName}</span>
-                          <ExternalLink className="w-3 h-3 shrink-0" aria-hidden="true" />
-                        </a>
-                      )}
-                    </div>
-                  </div>
-                ))}
+                    </li>
+                  ))}
+                </ul>
               </div>
 
-              {/* Apply CTA #3 (Always Visible Right Below Eligibility & Travel) */}
-              <div className="pt-2 flex flex-wrap items-center gap-4 print:hidden">
+              {/* Apply CTA #3 Right Below Open Ledger */}
+              <div className="flex flex-wrap items-center gap-5 print:hidden">
                 <a
                   href={APPLY_URL}
                   target="_blank"
@@ -554,169 +623,169 @@ export default function FinancialBlueprintInfopackPage() {
                 </span>
               </div>
             </div>
-          </div>
-        </Container>
-      </section>
+          </Container>
+        </section>
 
-      {/* 5. Where You'll Stay, Practicals Drawer & Contact */}
-      <section className="w-full bg-white text-[#0B132B] py-12 md:py-16 border-t border-[rgba(11,19,43,0.10)]">
-        <Container>
-          <div className="space-y-10">
-            {/* Compact Venue & Stay Summary */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-              <div className="lg:col-span-6 space-y-3">
-                <h2 className="type-h2 text-[#0B132B]">
-                  Where you will stay
-                </h2>
-                <p className="type-body text-[#0B132B]/85 leading-relaxed">
-                  We are staying at <strong>Betlehem Evangélikus Pihenőház</strong> in Bodrogkeresztúr, a quiet village in the Tokaj wine region (5 km from Tokaj, with a village shop 500 m away and Wi-Fi on site).
-                </p>
-                <p className="type-body text-[#0B132B]/80 leading-relaxed">
-                  You will stay in separate apartments for women and men (shared rooms of up to 5 with bunk beds and private apartment bathrooms). Breakfast, lunch, dinner, and bed linen are all provided on site. Tell us about any dietary needs when you apply.
-                </p>
-              </div>
+        {/* 6. Where You Will Stay, Packing & Contact (Zero Stats Box, Zero Empty Dashed Boxes) */}
+        <section className="py-12 md:py-16 border-t border-[rgba(11,19,43,0.12)]">
+          <Container>
+            <div className="space-y-12">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+                <div className="lg:col-span-6 space-y-4">
+                  <div className="space-y-2">
+                    <div className="text-xs font-display font-semibold text-[#E35619] tabular-nums">
+                      05 / Venue &amp; stay
+                    </div>
+                    <h2 className="type-h2 text-[#0B132B]">
+                      Where you will stay
+                    </h2>
+                  </div>
+                  <p className="type-body text-[#0B132B]/85 leading-relaxed">
+                    We are staying at <strong>Betlehem Evangélikus Pihenőház</strong> in Bodrogkeresztúr, a peaceful village in the Tokaj wine region.
+                  </p>
+                  <p className="type-body text-[#0B132B]/78 leading-relaxed">
+                    Participants stay in separate apartments for women and men, with breakfast, lunch, dinner, and bed linen provided on site. Tell us about any dietary needs in your form. Because the venue is a Lutheran church guesthouse with a chapel, we respect the house rules together from day one.
+                  </p>
+                </div>
 
-              <div className="lg:col-span-6 bg-[#F8F9FA] border border-[rgba(11,19,43,0.10)] p-6 space-y-4">
-                <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  <div>
-                    <dt className="text-xs text-[#0B132B]/58">Rooms</dt>
-                    <dd className="font-display text-base font-bold text-[#0B132B] mt-0.5 tabular-nums">
-                      Up to 5
+                {/* Open Hairline Key-Value Ledger (Zero Grey Box) */}
+                <dl className="lg:col-span-6 lg:pt-7 divide-y divide-[rgba(11,19,43,0.12)] border-y border-[rgba(11,19,43,0.14)] text-sm m-0">
+                  <div className="py-3.5 flex items-baseline justify-between gap-6">
+                    <dt className="text-[#0B132B]/58 shrink-0">Rooms</dt>
+                    <dd className="font-medium text-[#0B132B] text-right m-0 tabular-nums">
+                      Shared rooms of up to 5 (bunk beds, private apartment bathrooms)
                     </dd>
                   </div>
-                  <div>
-                    <dt className="text-xs text-[#0B132B]/58">Meals</dt>
-                    <dd className="font-display text-base font-bold text-[#0B132B] mt-0.5">
-                      3 per day
+                  <div className="py-3.5 flex items-baseline justify-between gap-6">
+                    <dt className="text-[#0B132B]/58 shrink-0">Meals</dt>
+                    <dd className="font-medium text-[#0B132B] text-right m-0">
+                      Breakfast, lunch &amp; dinner included
                     </dd>
                   </div>
-                  <div>
-                    <dt className="text-xs text-[#0B132B]/58">Bed linen</dt>
-                    <dd className="font-display text-base font-bold text-[#0B132B] mt-0.5">
-                      Provided
+                  <div className="py-3.5 flex items-baseline justify-between gap-6">
+                    <dt className="text-[#0B132B]/58 shrink-0">Provided</dt>
+                    <dd className="font-medium text-[#0B132B] text-right m-0">
+                      Bed linen &amp; Wi-Fi on site
                     </dd>
                   </div>
-                  <div>
-                    <dt className="text-xs text-[#0B132B]/58">Wi-Fi</dt>
-                    <dd className="font-display text-base font-bold text-[#0B132B] mt-0.5">
-                      Available
+                  <div className="py-3.5 flex items-baseline justify-between gap-6">
+                    <dt className="text-[#0B132B]/58 shrink-0">Surroundings</dt>
+                    <dd className="font-medium text-[#0B132B] text-right m-0 tabular-nums">
+                      5 km from Tokaj, 500 m to village shop
                     </dd>
                   </div>
                 </dl>
-                <p className="text-xs text-[#0B132B]/70 pt-3 border-t border-[rgba(11,19,43,0.10)] m-0">
-                  The venue is a Lutheran church guesthouse with a chapel on site, so we ask everyone to respect the house rules (we go through them together on day one).
-                </p>
-              </div>
-            </div>
-
-            {/* Compact Venue & Region Photos (Ready for Uploads) */}
-            <VenuePhotoShowcase photos={venuePhotos} />
-
-            {/* Single Collapsible Drawer for Packing & Post-Selection Prep */}
-            <details className="group border border-[rgba(11,19,43,0.14)] bg-[#F8F9FA]">
-              <summary className="list-none cursor-pointer px-5 sm:px-6 py-4 flex items-center justify-between gap-4 font-display font-bold text-sm sm:text-base text-[#0B132B] hover:text-[#E35619] transition-colors">
-                <span>Packing list &amp; what happens after you are selected</span>
-                <ChevronDown
-                  className="w-4 h-4 shrink-0 transition-transform duration-200 group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-
-              <div className="px-5 sm:px-6 pb-6 pt-4 border-t border-[rgba(11,19,43,0.10)] space-y-6">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                  {PACKING_GROUPS.map((group) => (
-                    <div key={group.group} className="space-y-2">
-                      <h3 className="text-xs font-bold text-[#E35619]">
-                        {group.group}
-                      </h3>
-                      <ul className="space-y-1.5 text-sm text-[#0B132B]/82 list-disc pl-4 m-0">
-                        {group.items.map((item) => (
-                          <li key={item}>{item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-[rgba(11,19,43,0.10)] text-sm text-[#0B132B]/80">
-                  <div>
-                    <strong className="text-[#0B132B] block mb-1">
-                      Before the exchange
-                    </strong>
-                    You join the WhatsApp group and track your tasks on the Coyote Network Portal, with a short online call to plan travel and the intercultural night.
-                  </div>
-                  <div>
-                    <strong className="text-[#0B132B] block mb-1">
-                      After the exchange
-                    </strong>
-                    You receive your Youthpass certificate, help share our youth money tips booklet in your community, and stay connected with the group.
-                  </div>
-                </div>
-              </div>
-            </details>
-
-            {/* Friendly 1-Row Contact & About Strip */}
-            <div className="pt-8 border-t border-[rgba(11,19,43,0.12)] flex flex-col md:flex-row md:items-center justify-between gap-6">
-              <div className="space-y-1">
-                <h2 className="type-h3 text-[#0B132B]">
-                  Questions before applying?
-                </h2>
-                <p className="text-sm text-[#0B132B]/75 m-0">
-                  Hosted by{' '}
-                  <Link
-                    href="/about"
-                    className="font-semibold text-[#0B132B] underline underline-offset-4 hover:text-[#E35619]"
-                  >
-                    Orion (Debrecen, Hungary)
-                  </Link>
-                  . Reach out to Zeid Isaac directly, or read our{' '}
-                  <Link
-                    href="/terms"
-                    className="font-semibold text-[#0B132B] underline underline-offset-4 hover:text-[#E35619]"
-                  >
-                    exchange terms
-                  </Link>
-                  .
-                </p>
               </div>
 
-              <div className="flex flex-wrap items-center gap-5 text-sm shrink-0">
-                <a
-                  href="mailto:zeid@orionyouth.eu"
-                  className="inline-flex items-center gap-2 font-semibold text-[#0B132B] hover:text-[#E35619] transition-colors"
-                >
-                  <Mail className="w-4 h-4 text-[#E35619]" aria-hidden="true" />
-                  <span>zeid@orionyouth.eu</span>
-                </a>
-                <a
-                  href="https://www.instagram.com/orion.hungary/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 font-semibold text-[#0B132B] hover:text-[#E35619] transition-colors"
-                >
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    className="w-4 h-4 text-[#E35619] shrink-0"
+              {/* Venue & Region Photos (Quiet hairline when empty; borderless gallery once photos added) */}
+              <VenuePhotoShowcase photos={venuePhotos} />
+
+              {/* Borderless Inline Packing & Post-Selection Drawer */}
+              <details className="group border-y border-[rgba(11,19,43,0.14)]">
+                <summary className="list-none cursor-pointer py-5 flex items-center justify-between gap-4 font-display font-bold text-base text-[#0B132B] hover:text-[#E35619] transition-colors">
+                  <span>Packing list &amp; what happens after you are selected</span>
+                  <Plus
+                    className="w-4 h-4 text-[#E35619] shrink-0 transition-transform duration-200 group-open:rotate-45"
                     aria-hidden="true"
+                  />
+                </summary>
+
+                <div className="pb-6 pt-2 space-y-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {PACKING_GROUPS.map((group) => (
+                      <div key={group.group} className="space-y-2.5">
+                        <h3 className="text-xs font-display font-bold text-[#E35619] m-0">
+                          {group.group}
+                        </h3>
+                        <ul className="space-y-1.5 text-sm text-[#0B132B]/82 list-disc pl-4 m-0">
+                          {group.items.map((item) => (
+                            <li key={item}>{item}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-5 border-t border-[rgba(11,19,43,0.10)] text-sm text-[#0B132B]/80">
+                    <div>
+                      <strong className="text-[#0B132B] block mb-1">
+                        Before the exchange
+                      </strong>
+                      You join the WhatsApp group and track your tasks on the Coyote Network Portal, with a short online call to plan travel and the intercultural night.
+                    </div>
+                    <div>
+                      <strong className="text-[#0B132B] block mb-1">
+                        After the exchange
+                      </strong>
+                      You receive your Youthpass certificate, help share our youth money tips booklet in your community, and stay connected with the group.
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              {/* Friendly Open Contact Strip */}
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pt-2">
+                <div className="space-y-1">
+                  <h2 className="type-h3 text-[#0B132B]">
+                    Questions before applying?
+                  </h2>
+                  <p className="text-sm text-[#0B132B]/72 m-0">
+                    Hosted by{' '}
+                    <Link
+                      href="/about"
+                      className="font-semibold text-[#0B132B] underline underline-offset-4 hover:text-[#E35619]"
+                    >
+                      Orion (Debrecen, Hungary)
+                    </Link>
+                    . Reach out to Zeid Isaac directly, or read our{' '}
+                    <Link
+                      href="/terms"
+                      className="font-semibold text-[#0B132B] underline underline-offset-4 hover:text-[#E35619]"
+                    >
+                      exchange terms
+                    </Link>
+                    .
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap items-center gap-6 text-sm shrink-0">
+                  <a
+                    href="mailto:zeid@orionyouth.eu"
+                    className="inline-flex items-center gap-2 font-semibold text-[#0B132B] hover:text-[#E35619] transition-colors"
                   >
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                  </svg>
-                  <span>@orion.hungary</span>
-                </a>
+                    <Mail className="w-4 h-4 text-[#E35619]" aria-hidden="true" />
+                    <span>zeid@orionyouth.eu</span>
+                  </a>
+                  <a
+                    href="https://www.instagram.com/orion.hungary/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 font-semibold text-[#0B132B] hover:text-[#E35619] transition-colors"
+                  >
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="w-4 h-4 text-[#E35619] shrink-0"
+                      aria-hidden="true"
+                    >
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                    </svg>
+                    <span>@orion.hungary</span>
+                  </a>
+                </div>
               </div>
             </div>
-          </div>
-        </Container>
-      </section>
+          </Container>
+        </section>
+      </div>
 
-      <MotionTrailDivider from="white" to="navy" height={48} />
+      <MotionTrailDivider from="offwhite" to="navy" height={48} />
 
       {/* 6. Warm Closing Invitation Band + Apply CTA #4 */}
       <section className="w-full bg-[#0B132B] text-[#F8F9FA] py-14 md:py-16">

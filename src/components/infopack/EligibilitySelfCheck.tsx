@@ -101,16 +101,16 @@ export function EligibilitySelfCheck({
         })}
       </ul>
 
-      {/* Dynamic Contextual Bottom Feedback Bar */}
+      {/* Dynamic Contextual Bottom Feedback Note */}
       <div
         aria-live="polite"
         data-testid="eligibility-feedback"
-        className={`border-l-2 p-5 transition-colors ${
+        className={`border-l-2 transition-colors ${
           allConfirmed
-            ? 'border-[#E35619] bg-[#0B132B] text-[#F8F9FA]'
+            ? 'border-[#E35619] bg-[#0B132B] text-[#F8F9FA] p-5'
             : onlySolvableLeft
-              ? 'border-[#E35619] bg-[#F8F9FA] text-[#0B132B]'
-              : 'border-[#0B132B]/35 bg-[#F8F9FA] text-[#0B132B]'
+              ? 'border-[#E35619] pl-5 py-1.5 text-[#0B132B]'
+              : 'border-[#0B132B]/35 pl-5 py-1.5 text-[#0B132B]'
         }`}
       >
         {allConfirmed ? (

@@ -227,22 +227,22 @@ export function ProgrammeFlightPlan() {
   const activePhaseDays = DAYS.filter((d) => d.phase === activeKey);
 
   return (
-    <div ref={containerRef} className="space-y-10">
+    <div ref={containerRef} className="space-y-8">
       {/* Header Row */}
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1.5">
-          <div className="text-xs font-display font-semibold text-[#0B132B]/60">
+          <div className="text-xs font-display font-semibold text-[#E35619]">
             10-day exchange rhythm
           </div>
-          <h2 className="type-h2 text-[#0B132B]">How the programme flows</h2>
+          <h3 className="type-h2 text-[#0B132B]">How the ten days unfold</h3>
         </div>
-        <p className="type-caption text-[#0B132B]/70">
-          Hover or select any day or phase below. The detailed daily agenda will be shared with selected participants before the exchange.
+        <p className="text-sm text-[#0B132B]/65 max-w-md m-0">
+          Hover or tap any day along the timeline. The full daily timetable is shared with selected participants before departure.
         </p>
       </div>
 
-      {/* Interactive 18 to 28 March Flight-Plan Ruler */}
-      <div className="bg-white border border-[rgba(11,19,43,0.12)] p-5 sm:p-8 space-y-6">
+      {/* Borderless Floating 18 to 28 March Timeline */}
+      <div className="space-y-6 pt-2">
         {/* Animated SVG Trajectory Span (Desktop/Tablet) */}
         <div className="hidden md:block">
           <svg
@@ -257,7 +257,7 @@ export function ProgrammeFlightPlan() {
               y1="34"
               x2="1045"
               y2="34"
-              stroke="rgba(11,19,43,0.14)"
+              stroke="rgba(11,19,43,0.16)"
               strokeWidth="1.5"
             />
 
@@ -330,11 +330,11 @@ export function ProgrammeFlightPlan() {
                       isHighlighted
                         ? '#E35619'
                         : isTravel
-                          ? '#FFFFFF'
+                          ? '#F8F9FA'
                           : '#0B132B'
                     }
                     stroke={
-                      isHighlighted ? '#E35619' : 'rgba(11,19,43,0.4)'
+                      isHighlighted ? '#E35619' : 'rgba(11,19,43,0.45)'
                     }
                     strokeWidth="1.2"
                   />
@@ -344,12 +344,12 @@ export function ProgrammeFlightPlan() {
           </svg>
         </div>
 
-        {/* Interactive Day Buttons (18 to 28 March) */}
+        {/* Open Typographic Day Strip (No heavy rectangular fences) */}
         <div
           role="tablist"
           aria-label="Exchange days from 18 to 28 March 2027"
           onMouseLeave={handleHoverEnd}
-          className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-11 gap-1.5"
+          className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-11 gap-1 border-b border-[rgba(11,19,43,0.12)] pb-1"
         >
           {DAYS.map((d) => {
             const isSelected = d.phase === activeKey;
@@ -379,22 +379,22 @@ export function ProgrammeFlightPlan() {
                 onMouseEnter={() => handleHoverStart(d.phase)}
                 onFocus={() => handleHoverStart(d.phase)}
                 onBlur={handleHoverEnd}
-                className={`relative overflow-hidden py-2.5 px-1.5 text-center border transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E35619] ${
+                className={`relative overflow-hidden py-3 px-1 text-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E35619] ${
                   isSelected
-                    ? 'border-[#0B132B] bg-[#0B132B] text-[#F8F9FA]'
+                    ? 'bg-[#0B132B] text-[#F8F9FA]'
                     : isTravel
-                      ? 'border-dashed border-[rgba(11,19,43,0.22)] bg-[#F8F9FA] text-[#0B132B]/70 hover:border-[#0B132B]'
-                      : 'border-[rgba(11,19,43,0.12)] bg-[#F8F9FA] text-[#0B132B]/80 hover:border-[#0B132B]'
+                      ? 'bg-transparent text-[#0B132B]/55 hover:bg-white/80 hover:text-[#0B132B]'
+                      : 'bg-transparent text-[#0B132B]/80 hover:bg-white/80 hover:text-[#0B132B]'
                 }`}
               >
-                <span className="block font-display text-sm font-bold tabular-nums leading-none">
+                <span className="block font-display text-base font-bold tabular-nums leading-none">
                   {d.day}
                 </span>
                 <span
-                  className={`block text-[10px] mt-1 font-medium leading-none ${
+                  className={`block text-[10px] mt-1.5 font-medium leading-none ${
                     isSelected
-                      ? 'text-[rgba(248,249,250,0.82)]'
-                      : 'text-[#0B132B]/55'
+                      ? 'text-[rgba(248,249,250,0.8)]'
+                      : 'text-[#0B132B]/50'
                   }`}
                 >
                   {d.label}
@@ -404,7 +404,7 @@ export function ProgrammeFlightPlan() {
                 {isSelected && (
                   <span
                     aria-hidden="true"
-                    className="absolute left-0 right-0 bottom-0 h-[2.5px] bg-white/15"
+                    className="absolute left-0 right-0 bottom-0 h-[3px] bg-white/15"
                   >
                     <span
                       className="block h-full bg-[#E35619]"
@@ -421,52 +421,56 @@ export function ProgrammeFlightPlan() {
           })}
         </div>
 
-        {/* Active Day / Travel-Day Live Spotlight */}
+        {/* Active Day / Travel-Day Editorial Spotlight (Borderless) */}
         <div
           aria-live="polite"
-          className="border-t border-[rgba(11,19,43,0.10)] pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          className="pt-1 flex flex-col md:flex-row md:items-start justify-between gap-6"
         >
           {activeKey === 'arrival' ? (
-            <div className="space-y-1">
+            <div className="space-y-1.5 max-w-2xl">
               <div className="text-xs font-display font-bold text-[#E35619] tabular-nums">
                 18 March 2027 (Arrival day)
               </div>
-              <p className="type-body text-[#0B132B]">
+              <p className="type-body text-[#0B132B] m-0">
                 Arrive in Bodrogkeresztúr (Tokaj), settle into Betlehem Evangélikus Pihenőház, and meet the other delegations over dinner.
               </p>
             </div>
           ) : activeKey === 'departure' ? (
-            <div className="space-y-1">
+            <div className="space-y-1.5 max-w-2xl">
               <div className="text-xs font-display font-bold text-[#E35619] tabular-nums">
                 28 March 2027 (Departure day)
               </div>
-              <p className="type-body text-[#0B132B]">
+              <p className="type-body text-[#0B132B] m-0">
                 Breakfast, final goodbyes, and travel home. Keep all your return tickets and boarding passes for travel reimbursement.
               </p>
             </div>
           ) : activePhase ? (
             <>
-              <div className="space-y-1 max-w-2xl">
+              <div className="space-y-1.5 max-w-2xl">
                 <div className="text-xs font-display font-bold text-[#E35619] tabular-nums">
                   Phase {activePhase.step}: {activePhase.dates}
                 </div>
-                <p className="text-base font-display font-bold text-[#0B132B]">
+                <p className="text-lg font-display font-bold text-[#0B132B] m-0">
                   {activePhase.title}
                 </p>
-                <p className="type-caption text-[#0B132B]/78 leading-relaxed">
+                <p className="text-sm text-[#0B132B]/78 leading-relaxed m-0">
                   {activePhase.description}
                 </p>
               </div>
-              <div className="flex flex-wrap gap-2 shrink-0 sm:max-w-xs sm:justify-end">
+              <ul className="space-y-1.5 list-none m-0 p-0 md:pt-5 shrink-0 md:min-w-[230px]">
                 {activePhase.highlights.map((tag) => (
-                  <span
+                  <li
                     key={tag}
-                    className="px-2.5 py-1 bg-[#F8F9FA] border border-[rgba(11,19,43,0.12)] text-xs font-medium text-[#0B132B]"
+                    className="flex items-center gap-2.5 text-xs font-medium text-[#0B132B]/80"
                   >
-                    {tag}
-                  </span>
+                    <span
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 bg-[#E35619] shrink-0"
+                    />
+                    <span>{tag}</span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </>
           ) : null}
         </div>

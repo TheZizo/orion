@@ -45,73 +45,67 @@ export function VenuePhotoShowcase({ photos }: VenuePhotoShowcaseProps) {
   const activeLightboxPhoto =
     lightboxIndex !== null ? realPhotos[lightboxIndex] ?? null : null;
 
+  if (!hasAnyRealPhotos) {
+    return (
+      <div className="border-t border-[rgba(11,19,43,0.10)] pt-5 flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#0B132B]/60">
+        <span className="font-display font-semibold text-[#0B132B]/80">
+          Tokaj &amp; guesthouse photos
+        </span>
+        <span>
+          Photos of Bodrogkeresztúr and Betlehem Evangélikus Pihenőház will appear here as soon as they are added.
+        </span>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <h3 className="type-h3 text-[#0B132B]">
           Tokaj &amp; the guesthouse
         </h3>
-        {!hasAnyRealPhotos && (
-          <span className="text-xs text-[#0B132B]/55">
-            Venue &amp; region photos coming soon
-          </span>
-        )}
+        <span className="text-xs text-[#0B132B]/55 tabular-nums">
+          {realPhotos.length} {realPhotos.length === 1 ? 'photo' : 'photos'}
+        </span>
       </div>
 
-      {/* Compact 4-column strip when awaiting uploads; expands to full clickable photo frames once added */}
+      {/* Borderless editorial photo gallery for uploaded photos */}
       <div
-        className={`grid gap-4 ${
-          hasAnyRealPhotos
-            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
-            : 'grid-cols-2 lg:grid-cols-4'
+        className={`grid gap-5 ${
+          realPhotos.length === 1
+            ? 'grid-cols-1 max-w-2xl'
+            : realPhotos.length === 2
+              ? 'grid-cols-1 sm:grid-cols-2'
+              : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
         }`}
       >
-        {photos.map((photo) => {
-          if (photo.hasFile) {
-            const realIdx = realPhotos.findIndex((r) => r.id === photo.id);
-            return (
-              <figure key={photo.id} className="flex flex-col gap-2 m-0">
-                <button
-                  type="button"
-                  onClick={() => setLightboxIndex(realIdx >= 0 ? realIdx : 0)}
-                  aria-label={`Open full view: ${photo.title}`}
-                  className="group relative block w-full aspect-[4/3] overflow-hidden bg-[#0B132B] border border-[rgba(11,19,43,0.12)] cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E35619] focus-visible:ring-offset-2"
-                >
-                  <Image
-                    src={photo.src}
-                    alt={photo.alt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                    className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-2.5 right-2.5 inline-flex items-center justify-center w-7 h-7 bg-[#0B132B]/75 text-[#F8F9FA] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity"
-                  >
-                    <Expand className="w-3.5 h-3.5" />
-                  </span>
-                </button>
-                <figcaption className="text-xs font-medium text-[#0B132B]/80">
-                  {photo.title}
-                </figcaption>
-              </figure>
-            );
-          }
-
-          return (
-            <div
-              key={photo.id}
-              className="bg-[#F8F9FA] border border-dashed border-[rgba(11,19,43,0.18)] p-4 flex flex-col justify-between gap-2 min-h-[112px]"
+        {realPhotos.map((photo, realIdx) => (
+          <figure key={photo.id} className="flex flex-col gap-2 m-0">
+            <button
+              type="button"
+              onClick={() => setLightboxIndex(realIdx)}
+              aria-label={`Open full view: ${photo.title}`}
+              className="group relative block w-full aspect-[4/3] overflow-hidden bg-[#0B132B] cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E35619] focus-visible:ring-offset-2"
             >
-              <div className="text-xs font-display font-semibold text-[#0B132B]">
-                {photo.title}
-              </div>
-              <div className="text-[11px] text-[#0B132B]/60 leading-snug">
-                {photo.location}
-              </div>
-            </div>
-          );
-        })}
+              <Image
+                src={photo.src}
+                alt={photo.alt}
+                fill
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                className="object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute top-2.5 right-2.5 inline-flex items-center justify-center w-7 h-7 bg-[#0B132B]/75 text-[#F8F9FA] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity"
+              >
+                <Expand className="w-3.5 h-3.5" />
+              </span>
+            </button>
+            <figcaption className="text-xs font-medium text-[#0B132B]/80">
+              {photo.title}
+            </figcaption>
+          </figure>
+        ))}
       </div>
 
       {/* Accessible Lightbox Modal for Real Uploaded Photos */}

@@ -82,7 +82,7 @@ export function OrionLogo({
       viewBox="0 0 144 44"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      className={`inline-block shrink-0 select-none ${className}`.trim()}
+      className={`inline-block shrink-0 select-none -translate-y-[18%] ${className}`.trim()}
       role="img"
       aria-label={title}
     >

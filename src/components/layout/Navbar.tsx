@@ -128,9 +128,7 @@ export function Navbar() {
             variant="full-dark"
             height={28}
             className={`origin-left transition-transform duration-200 ease-out ${
-              isScrolled
-                ? '-translate-y-[18%] scale-[0.88]'
-                : '-translate-y-[18%] scale-100'
+              isScrolled ? 'scale-[0.88]' : 'scale-100'
             }`}
           />
         </Link>

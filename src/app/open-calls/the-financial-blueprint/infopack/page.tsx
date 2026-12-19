@@ -307,22 +307,11 @@ export default function FinancialBlueprintInfopackPage() {
                   <li aria-hidden="true" className="text-[rgba(248,249,250,0.32)]">
                     /
                   </li>
-                  <li>
-                    <Link
-                      href="/open-calls/the-financial-blueprint"
-                      className="hover:text-[#F8F9FA] underline-offset-4 hover:underline transition-colors"
-                    >
-                      The Financial Blueprint
-                    </Link>
-                  </li>
-                  <li aria-hidden="true" className="text-[rgba(248,249,250,0.32)]">
-                    /
-                  </li>
                   <li
                     aria-current="page"
                     className="text-[#F8F9FA] font-medium"
                   >
-                    Infopack
+                    The Financial Blueprint
                   </li>
                 </ol>
               </nav>

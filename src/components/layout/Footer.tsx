@@ -24,12 +24,12 @@ export function Footer() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
               <Link
                 href="/"
-                className="inline-block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
+                className="inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA]"
                 aria-label="Orion Homepage"
               >
                 <OrionLogo variant="full-dark" height={24} />
               </Link>
-              <span className="font-display font-semibold text-sm text-[rgba(248,249,250,0.88)] border-l border-[rgba(248,249,250,0.2)] pl-4">
+              <span className="font-display font-semibold text-sm leading-none text-[rgba(248,249,250,0.88)] border-l border-[rgba(248,249,250,0.2)] pl-4 py-0.5">
                 Spark something bigger.
               </span>
             </div>

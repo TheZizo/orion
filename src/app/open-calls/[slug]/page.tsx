@@ -1,7 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { Download, MapPin, ArrowRight } from 'lucide-react';
 import {
   SEED_OPEN_CALLS,
@@ -22,7 +22,9 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return SEED_OPEN_CALLS.map((call) => ({
+  return SEED_OPEN_CALLS.filter(
+    (call) => call.slug !== 'the-financial-blueprint'
+  ).map((call) => ({
     slug: call.slug,
   }));
 }
@@ -73,6 +75,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function OpenCallDetailPage({ params }: PageProps) {
   const { slug } = await params;
+
+  if (slug === 'the-financial-blueprint') {
+    redirect('/open-calls/the-financial-blueprint/infopack');
+  }
+
   const call = getOpenCallBySlug(slug);
 
   if (!call) {

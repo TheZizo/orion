@@ -34,7 +34,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }));
 
-  const callEntries: MetadataRoute.Sitemap = getOpenCalls().map((call) => ({
+  const callEntries: MetadataRoute.Sitemap = getOpenCalls()
+    .filter((call) => call.slug !== 'the-financial-blueprint')
+    .map((call) => ({
     url: `${BASE_URL}/open-calls/${call.slug}`,
     lastModified:
       call.slug === 'reforest-romania' || call.status === 'Closed'

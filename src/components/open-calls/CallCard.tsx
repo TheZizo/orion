@@ -59,6 +59,10 @@ export function CallCard({ call, className = '' }: CallCardProps) {
   const isClosed = call.status === 'Closed';
   const isFeatured = call.status === 'Opening soon' || call.slug === 'the-financial-blueprint';
   const isReforest = call.slug.includes('reforest');
+  const callHref =
+    call.slug === 'the-financial-blueprint'
+      ? '/open-calls/the-financial-blueprint/infopack'
+      : `/open-calls/${call.slug}`;
   const dates = formatDateRange(call.startDate, call.endDate);
 
   const applicationHint =
@@ -85,7 +89,7 @@ export function CallCard({ call, className = '' }: CallCardProps) {
 
             <h2 className="type-h2 text-[#F8F9FA] font-bold tracking-tight">
               <Link
-                href={`/open-calls/${call.slug}`}
+                href={callHref}
                 className="hover:text-[#E35619] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F8F9FA] focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B132B]"
               >
                 {call.title}
@@ -142,10 +146,10 @@ export function CallCard({ call, className = '' }: CallCardProps) {
                 variant="primary"
                 tone="dark"
                 size="sm"
-                href={`/open-calls/${call.slug}`}
+                href={callHref}
                 className="w-full sm:w-auto"
               >
-                View call
+                {call.slug === 'the-financial-blueprint' ? 'Read infopack' : 'View call'}
               </Button>
             </div>
           </div>

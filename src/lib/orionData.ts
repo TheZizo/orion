@@ -163,6 +163,69 @@ export const SEED_OPEN_CALLS: OpenCall[] = [
 
 export const SEED_PROJECTS: Project[] = [
   {
+    slug: 'the-financial-blueprint',
+    title: 'The Financial Blueprint — Erasmus+ Youth Exchange',
+    actionType: 'Youth Exchange',
+    status: 'Upcoming',
+    locationLabel: 'Betlehem Evangélikus Pihenőház, Bodrogkeresztúr, Hungary (Tokaj wine region)',
+    country: 'Hungary',
+    coordinates: { lat: 48.16, lng: 21.36 },
+    startDate: '2027-03-18',
+    endDate: '2027-03-28',
+    dateLabel: '18–28 March 2027',
+    partners: [
+      'Orion Fiatalok Informális Csoportja (HU)',
+      'Asociația Elemdiar (RO)',
+      'Txokosarea (ES)',
+      'Youth Group Novae (CZ)',
+    ],
+    grantReference: '2026-1-HU01-KA152-YOU-000399636',
+    focus:
+      'Youth financial literacy, everyday economics, anti-fraud awareness, business simulations, and AI budgeting tools',
+    summary:
+      'Orion’s hosted Erasmus+ Youth Exchange in Bodrogkeresztúr, Hungary (Tokaj wine region) from 18 to 28 March 2027. Bringing together 40 young people and leaders (aged 18–26) from Hungary, Romania, Spain, and the Czech Republic for hands-on workshops, budgeting and business simulations, and co-creating a youth money tips booklet.',
+    emotionalSummary:
+      'Come for the money skills, leave with friends from all over the world.',
+    impactMetrics: [
+      {
+        label: 'Participants',
+        value: '32 + 8',
+        detail: '8 youth + 2 group leaders per country',
+      },
+      {
+        label: 'Partner nations',
+        value: '4',
+        detail: 'Hungary, Romania, Spain, Czech Republic',
+      },
+      {
+        label: 'Mobility duration',
+        value: '10 days',
+        detail: '18–28 March 2027 in Bodrogkeresztúr (Tokaj)',
+      },
+      {
+        label: 'Target age range',
+        value: '18–26',
+        detail: '50% priority for youth with fewer opportunities',
+      },
+    ],
+    gallery: [],
+    quotes: [
+      {
+        quote:
+          'We created The Financial Blueprint because every young person deserves practical tools to manage money and plan their future with confidence.',
+        name: 'Zeid Isaac',
+        country: 'Hungary',
+        role: 'Orion Fiatalok Informális Csoportja',
+      },
+    ],
+    partnerLogos: [
+      { name: 'Orion Fiatalok Informális Csoportja', country: 'Hungary' },
+      { name: 'Asociația Elemdiar', country: 'Romania' },
+      { name: 'Txokosarea', country: 'Spain' },
+      { name: 'Youth Group Novae', country: 'Czech Republic' },
+    ],
+  },
+  {
     slug: 'reforest',
     title: 'ReForest — Erasmus+ Youth Exchange',
     actionType: 'Youth Exchange',
@@ -257,69 +320,6 @@ export const SEED_PROJECTS: Project[] = [
       { name: 'AzorEarth', country: 'Portugal' },
       { name: 'Youth Group Novae', country: 'Czechia' },
       { name: 'Orion Fiatalok Informális Csoportja', country: 'Hungary' },
-    ],
-  },
-  {
-    slug: 'the-financial-blueprint',
-    title: 'The Financial Blueprint — Erasmus+ Youth Exchange',
-    actionType: 'Youth Exchange',
-    status: 'Upcoming',
-    locationLabel: 'Betlehem Evangélikus Pihenőház, Bodrogkeresztúr, Hungary (Tokaj wine region)',
-    country: 'Hungary',
-    coordinates: { lat: 48.16, lng: 21.36 },
-    startDate: '2027-03-18',
-    endDate: '2027-03-28',
-    dateLabel: '18–28 March 2027',
-    partners: [
-      'Orion Fiatalok Informális Csoportja (HU)',
-      'Asociația Elemdiar (RO)',
-      'Txokosarea (ES)',
-      'Youth Group Novae (CZ)',
-    ],
-    grantReference: '2026-1-HU01-KA152-YOU-000399636',
-    focus:
-      'Youth financial literacy, everyday economics, anti-fraud awareness, business simulations, and AI budgeting tools',
-    summary:
-      'Orion’s hosted Erasmus+ Youth Exchange in Bodrogkeresztúr, Hungary (Tokaj wine region) from 18 to 28 March 2027. Bringing together 40 young people and leaders (aged 18–26) from Hungary, Romania, Spain, and the Czech Republic for hands-on workshops, budgeting and business simulations, and co-creating a youth money tips booklet.',
-    emotionalSummary:
-      'Come for the money skills, leave with friends from all over the world.',
-    impactMetrics: [
-      {
-        label: 'Participants',
-        value: '32 + 8',
-        detail: '8 youth + 2 group leaders per country',
-      },
-      {
-        label: 'Partner nations',
-        value: '4',
-        detail: 'Hungary, Romania, Spain, Czech Republic',
-      },
-      {
-        label: 'Mobility duration',
-        value: '10 days',
-        detail: '18–28 March 2027 in Bodrogkeresztúr (Tokaj)',
-      },
-      {
-        label: 'Target age range',
-        value: '18–26',
-        detail: '50% priority for youth with fewer opportunities',
-      },
-    ],
-    gallery: [],
-    quotes: [
-      {
-        quote:
-          'We created The Financial Blueprint because every young person deserves practical tools to manage money and plan their future with confidence.',
-        name: 'Zeid Isaac',
-        country: 'Hungary',
-        role: 'Orion Fiatalok Informális Csoportja',
-      },
-    ],
-    partnerLogos: [
-      { name: 'Orion Fiatalok Informális Csoportja', country: 'Hungary' },
-      { name: 'Asociația Elemdiar', country: 'Romania' },
-      { name: 'Txokosarea', country: 'Spain' },
-      { name: 'Youth Group Novae', country: 'Czech Republic' },
     ],
   },
 ];
@@ -533,8 +533,8 @@ export function getAtlasNodes(): AtlasNode[] {
     statusLabel: 'Open',
     summary:
       'Orion’s hosted Erasmus+ Youth Exchange in Bodrogkeresztúr, Hungary (Tokaj wine region) from 18 to 28 March 2027. Applications are open on the Coyote Network Portal until 4 March 2027.',
-    href: '/open-calls/the-financial-blueprint',
-    ctaLabel: 'View open call & apply',
+    href: '/open-calls/the-financial-blueprint/infopack',
+    ctaLabel: 'Read infopack & apply',
   };
 
   const partnerNode: AtlasNode = {

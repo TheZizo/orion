@@ -217,7 +217,7 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
       });
       expect(applyBtn).toHaveAttribute(
         'href',
-        '/open-calls/the-financial-blueprint'
+        '/open-calls/the-financial-blueprint/infopack'
       );
 
       // Old prose boxes removed

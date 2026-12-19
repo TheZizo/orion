@@ -61,6 +61,11 @@ const nextConfig: NextConfig = {
         destination: '/open-calls/the-financial-blueprint/infopack',
         permanent: false,
       },
+      {
+        source: '/open-calls/the-financial-blueprint',
+        destination: '/open-calls/the-financial-blueprint/infopack',
+        permanent: false,
+      },
     ];
   },
   async headers() {

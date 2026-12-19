@@ -270,7 +270,11 @@ export function ProjectsArchive({
                         />
                       </Link>
                     ) : (
-                      <div className="relative w-full h-full bg-[#0B132B] text-[#F8F9FA] border-t-2 border-t-[#E35619] p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
+                      <Link
+                        href={projectHref}
+                        aria-label={`${project.title} — ${ctaLabel}`}
+                        className="relative w-full h-full bg-[#0B132B] text-[#F8F9FA] border-t-2 border-t-[#E35619] p-6 sm:p-8 flex flex-col justify-between overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#E35619]"
+                      >
                         {/* Living Observatory Blueprint SVG */}
                         <svg
                           viewBox="0 0 480 300"
@@ -461,7 +465,7 @@ export function ProjectsArchive({
                             Grant {project.grantReference}
                           </div>
                         )}
-                      </div>
+                      </Link>
                     )}
                   </div>
                 </div>

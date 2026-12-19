@@ -90,9 +90,11 @@ describe('orionData', () => {
   });
 
   describe('getProjects', () => {
-    it('contains strictly the 2 real projects: ReForest and The Financial Blueprint', () => {
+    it('contains strictly the 2 real projects with The Financial Blueprint listed above ReForest', () => {
       const projects = getProjects();
       expect(projects.length).toBe(2);
+      expect(projects[0].slug).toBe('the-financial-blueprint');
+      expect(projects[1].slug).toBe('reforest');
 
       const reforest = getProjectBySlug('reforest');
       expect(reforest).toBeDefined();
@@ -159,7 +161,7 @@ describe('orionData', () => {
       expect(blueprint.id).toBe('call-the-financial-blueprint');
       expect(blueprint.kind).toBe('open-call');
       expect(blueprint.statusLabel).toBe('Open');
-      expect(blueprint.href).toBe('/open-calls/the-financial-blueprint');
+      expect(blueprint.href).toBe('/open-calls/the-financial-blueprint/infopack');
 
       expect(partner.id).toBe('partner-horizon');
       expect(partner.kind).toBe('open-call');

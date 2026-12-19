@@ -29,7 +29,7 @@ export function NextDeparture() {
             {/* Primary Action Row */}
             <div className="pt-1 flex flex-wrap items-center gap-4 min-w-0">
               <Link
-                href="/open-calls/the-financial-blueprint"
+                href="/open-calls/the-financial-blueprint/infopack"
                 className="inline-flex items-center justify-center bg-[#e35619] hover:bg-[#ff6929] text-[#0B132B] font-bold px-6 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B132B]"
               >
                 Apply by 4 March 2027

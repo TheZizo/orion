@@ -116,11 +116,13 @@ const ELIGIBILITY_CRITERIA: EligibilityCriterion[] = [
   {
     id: 'insurance',
     label:
-      'Holding valid travel or health insurance (for EU citizens, the European Health Insurance Card)',
-    shortLabel: 'Travel or health insurance (EHIC)',
-    missingHeadline: 'You do not need insurance in hand today to apply',
+      'Arranging mandatory travel insurance for 18–28 March 2027',
+    detail:
+      'Covering medical emergencies, accidents and repatriation (bring your EHIC too if you have one, but it does not replace travel insurance)',
+    shortLabel: 'Travel insurance (mandatory)',
+    missingHeadline: 'Travel insurance (mandatory)',
     missingGuidance:
-      'If you are an EU citizen, you can request a free European Health Insurance Card (EHIC) before travelling in March 2027, or arrange short-term travel insurance once you are selected.',
+      'Arrange your own travel insurance for 18–28 March 2027, covering medical emergencies, accidents and repatriation. Bring your EHIC too if you have one, but it does not replace travel insurance.',
     canSolveBeforeTravel: true,
   },
 ];
@@ -130,7 +132,7 @@ const PACKING_GROUPS = [
     group: 'Documents & money',
     items: [
       'ID card or passport',
-      'European Health Insurance Card or travel insurance',
+      'Travel insurance policy (mandatory) and your European Health Insurance Card (EHIC) if you have one',
       'Some Hungarian forints (HUF) or a bank card for small personal purchases',
     ],
   },

@@ -391,10 +391,10 @@ export function ProgrammeFlightPlan() {
                   {d.day}
                 </span>
                 <span
-                  className={`block text-[10px] mt-1.5 font-medium leading-none ${
+                  className={`block text-[11px] lg:text-xs mt-1.5 font-medium leading-none truncate ${
                     isSelected
-                      ? 'text-[rgba(248,249,250,0.8)]'
-                      : 'text-[#0B132B]/50'
+                      ? 'text-[rgba(248,249,250,0.82)]'
+                      : 'text-[#0B132B]/55'
                   }`}
                 >
                   {d.label}
@@ -450,7 +450,7 @@ export function ProgrammeFlightPlan() {
                 <div className="text-xs font-display font-bold text-[#E35619] tabular-nums">
                   Phase {activePhase.step}: {activePhase.dates}
                 </div>
-                <p className="text-lg font-display font-bold text-[#0B132B] m-0">
+                <p className="type-h3 text-[#0B132B] m-0">
                   {activePhase.title}
                 </p>
                 <p className="text-sm text-[#0B132B]/78 leading-relaxed m-0">

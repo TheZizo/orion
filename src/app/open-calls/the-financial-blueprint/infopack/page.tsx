@@ -400,15 +400,15 @@ export default function FinancialBlueprintInfopackPage() {
                       className="group py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline transition-colors hover:bg-white/60 px-2 -mx-2"
                     >
                       <span
-                        className="md:col-span-1 font-display text-2xl sm:text-3xl font-bold text-[#0B132B]/22 group-hover:text-[#E35619] transition-colors tabular-nums leading-none"
+                        className="md:col-span-1 font-display text-2xl sm:text-[32px] font-bold text-[#0B132B]/22 group-hover:text-[#E35619] transition-colors tabular-nums leading-none"
                         aria-hidden="true"
                       >
                         0{idx + 1}
                       </span>
-                      <h3 className="md:col-span-4 font-display text-xl sm:text-2xl font-bold text-[#0B132B] transition-transform duration-300 group-hover:translate-x-1 m-0">
+                      <h3 className="md:col-span-4 type-h3 text-[#0B132B] transition-transform duration-300 group-hover:translate-x-1 m-0">
                         {card.title}
                       </h3>
-                      <p className="md:col-span-7 text-sm sm:text-base text-[#0B132B]/78 leading-relaxed m-0 max-w-[56ch]">
+                      <p className="md:col-span-7 type-body text-[#0B132B]/78 leading-relaxed m-0 max-w-[56ch]">
                         {card.summary}
                       </p>
                     </li>
@@ -432,7 +432,7 @@ export default function FinancialBlueprintInfopackPage() {
                         key={topic}
                         className="flex items-baseline gap-3 text-sm text-[#0B132B]/80 leading-relaxed"
                       >
-                        <span className="text-[11px] font-display font-bold text-[#E35619] tabular-nums shrink-0">
+                        <span className="text-xs font-display font-bold text-[#E35619] tabular-nums shrink-0">
                           0{index + 1}
                         </span>
                         <span>{topic}</span>
@@ -459,7 +459,7 @@ export default function FinancialBlueprintInfopackPage() {
                     className="shrink-0 mt-1"
                   />
                   <div className="space-y-1">
-                    <p className="font-display text-xl sm:text-2xl font-bold text-[#0B132B]">
+                    <p className="type-h3 text-[#0B132B]">
                       Sound like your kind of ten days?
                     </p>
                     <p className="text-sm text-[#0B132B]/70 tabular-nums">
@@ -505,11 +505,11 @@ export default function FinancialBlueprintInfopackPage() {
                 className="lg:col-span-5 lg:border-l lg:border-[rgba(11,19,43,0.12)] lg:pl-10 lg:pt-8 space-y-5"
               >
                 <div className="space-y-3">
-                  <div className="font-display text-6xl sm:text-7xl font-bold text-[#E35619] tracking-tighter leading-none tabular-nums">
+                  <div className="font-display text-[56px] sm:text-[64px] font-bold text-[#E35619] tracking-tighter leading-none tabular-nums">
                     50%
                   </div>
                   <div className="w-12 h-[2px] bg-[#E35619]" aria-hidden="true" />
-                  <h3 className="font-display text-lg font-bold text-[#0B132B] m-0">
+                  <h3 className="type-h3 text-[#0B132B] m-0">
                     Priority for fewer opportunities
                   </h3>
                 </div>
@@ -563,7 +563,7 @@ export default function FinancialBlueprintInfopackPage() {
                     >
                       {/* Country + Spots */}
                       <div className="col-span-7 md:col-span-3">
-                        <h3 className="font-display text-lg font-bold text-[#0B132B] m-0">
+                        <h3 className="font-display text-xl font-bold text-[#0B132B] m-0">
                           {item.country === 'Czechia'
                             ? 'Czech Republic'
                             : item.country}
@@ -575,7 +575,7 @@ export default function FinancialBlueprintInfopackPage() {
 
                       {/* Travel Limit */}
                       <div className="col-span-5 md:col-span-2 text-right md:text-left">
-                        <span className="text-[11px] text-[#0B132B]/50 block">
+                        <span className="text-xs text-[#0B132B]/55 block">
                           Up to
                         </span>
                         <span className="font-display text-2xl font-bold text-[#0B132B] tabular-nums leading-none">
@@ -597,7 +597,7 @@ export default function FinancialBlueprintInfopackPage() {
 
                       {/* Sending Partner Live Link */}
                       <div className="col-span-12 md:col-span-4 text-sm">
-                        <span className="md:hidden text-[11px] text-[#0B132B]/50 block mb-0.5">
+                        <span className="md:hidden text-xs text-[#0B132B]/55 block mb-0.5">
                           Sending partner
                         </span>
                         {item.isInternalLink ? (
@@ -717,7 +717,7 @@ export default function FinancialBlueprintInfopackPage() {
 
               {/* Borderless Inline Packing & Post-Selection Drawer */}
               <details className="group border-y border-[rgba(11,19,43,0.14)]">
-                <summary className="list-none cursor-pointer py-5 flex items-center justify-between gap-4 font-display font-bold text-base text-[#0B132B] hover:text-[#E35619] transition-colors">
+                <summary className="list-none cursor-pointer py-5 flex items-center justify-between gap-4 font-display font-semibold text-xl text-[#0B132B] hover:text-[#E35619] transition-colors">
                   <span>Packing list &amp; what happens after you are selected</span>
                   <Plus
                     className="w-4 h-4 text-[#E35619] shrink-0 transition-transform duration-200 group-open:rotate-45"
@@ -833,7 +833,7 @@ export default function FinancialBlueprintInfopackPage() {
               <div className="text-xs font-semibold text-[rgba(248,249,250,0.72)] tabular-nums">
                 Application deadline: {DEADLINE_LABEL}
               </div>
-              <h2 className="type-h1 sm:text-5xl font-display font-bold text-[#F8F9FA] leading-tight text-balance">
+              <h2 className="type-h1 text-[#F8F9FA] leading-tight text-balance">
                 Come for the money skills, leave with friends from all over the world.
               </h2>
               <div className="space-y-3 pt-1 print:hidden">

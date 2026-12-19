@@ -90,7 +90,7 @@ export function FloatingApplyPill({
       {/* Mobile slim bottom dock + Desktop compact corner pill */}
       <div className="bg-[#0B132B] text-[#F8F9FA] border-t md:border border-white/15 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom,0px))] md:py-2 md:pl-3.5 md:pr-2 flex items-center justify-between gap-3.5 shadow-[0_12px_32px_rgba(11,19,43,0.28)]">
         <div className="min-w-0">
-          <div className="text-[10px] text-[rgba(248,249,250,0.65)] leading-tight">
+          <div className="text-xs text-[rgba(248,249,250,0.68)] leading-tight">
             Apply by
           </div>
           <div className="font-display text-xs font-bold text-[#F8F9FA] tabular-nums leading-tight mt-0.5">

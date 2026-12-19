@@ -15,7 +15,7 @@ import { OrionLogo } from '@/components/motifs/OrionLogo';
  */
 export function Footer() {
   return (
-    <footer className="w-full bg-[#0B132B] text-[#F8F9FA] border-t border-[rgba(248,249,250,0.08)] pt-10 pb-8">
+    <footer className="w-full bg-[#0B132B] text-[#F8F9FA] border-t border-[rgba(248,249,250,0.08)] pt-10 pb-[calc(2rem+env(safe-area-inset-bottom))]">
       <div className="container-orion">
         {/* Top 12-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">

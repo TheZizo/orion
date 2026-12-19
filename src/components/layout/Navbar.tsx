@@ -107,7 +107,7 @@ export function Navbar() {
   return (
     <header
       data-scrolled={isScrolled ? 'true' : 'false'}
-      className={`sticky top-0 z-50 w-full backdrop-blur-md border-b border-[rgba(248,249,250,0.14)] transition-colors duration-200 ${
+      className={`sticky top-0 z-50 w-full pt-[env(safe-area-inset-top)] backdrop-blur-md border-b border-[rgba(248,249,250,0.14)] transition-colors duration-200 ${
         isScrolled
           ? 'bg-[#0B132B]/95 supports-[backdrop-filter]:bg-[#0B132B]/92'
           : 'bg-[#0B132B]/90 supports-[backdrop-filter]:bg-[#0B132B]/85'

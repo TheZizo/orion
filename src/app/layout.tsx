@@ -3,10 +3,20 @@ import { Space_Grotesk, Inter } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
+import { AppleViewportGuard } from '@/components/layout/AppleViewportGuard';
 import { ORION_ORG } from '@/lib/orionData';
 
 export const viewport: Viewport = {
-  themeColor: '#0B132B',
+  width: 'device-width',
+  initialScale: 1,
+  minimumScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#0B132B' },
+    { media: '(prefers-color-scheme: dark)', color: '#0B132B' },
+  ],
 };
 
 const spaceGrotesk = Space_Grotesk({
@@ -37,6 +47,11 @@ export const metadata: Metadata = {
     default: 'Orion — Funded Erasmus+ Youth Exchanges from Debrecen, Hungary',
   },
   description: ORION_ORG.shortBoilerplate,
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'Orion',
+  },
   openGraph: {
     title: 'Orion — Funded Erasmus+ Youth Exchanges from Debrecen, Hungary',
     description: ORION_ORG.shortBoilerplate,
@@ -85,8 +100,9 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
-      <body className="min-h-screen flex flex-col bg-[#F8F9FA] text-[#0B132B] font-body antialiased">
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable} bg-[#0B132B]`}>
+      <body className="min-h-[100dvh] flex flex-col bg-[#0B132B] text-[#0B132B] font-body antialiased">
+        <AppleViewportGuard />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -100,7 +116,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <Navbar />
-        <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
+        <main id="main-content" tabIndex={-1} className="flex-1 w-full bg-[#F8F9FA] text-[#0B132B] focus:outline-none">
           {children}
         </main>
         <Footer />

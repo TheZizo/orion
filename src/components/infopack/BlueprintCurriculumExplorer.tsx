@@ -220,7 +220,6 @@ function renderTrackInstrument(id: TrackId) {
 
           {/* Direct pointer + label for 50% Needs (anchored to 50% arc midpoint at 242, 100) */}
           <g className="belief-bloom" style={{ animationDelay: '0.2s' }}>
-            <circle cx="242" cy="100" r="3.5" fill="#E35619" />
             <line
               x1="248"
               y1="100"
@@ -253,7 +252,6 @@ function renderTrackInstrument(id: TrackId) {
 
           {/* Direct pointer + label for 30% Wants (anchored to 30% arc midpoint at 130, 136) */}
           <g className="belief-bloom" style={{ animationDelay: '0.34s' }}>
-            <circle cx="129.8" cy="136.4" r="3.5" fill="#F8F9FA" />
             <line
               x1="124"
               y1="141"
@@ -288,7 +286,6 @@ function renderTrackInstrument(id: TrackId) {
 
           {/* Direct pointer + label for 20% Savings (anchored directly to 20% arc midpoint at 143.6, 49.8) */}
           <g className="belief-bloom" style={{ animationDelay: '0.46s' }}>
-            <circle cx="143.6" cy="49.8" r="3.5" fill="#F8F9FA" />
             <line
               x1="138"
               y1="44"

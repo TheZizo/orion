@@ -282,7 +282,7 @@ export default function FinancialBlueprintInfopackPage() {
                       40 people, ages 18–26
                     </div>
                     <div className="text-xs text-[rgba(248,249,250,0.7)] mt-0.5">
-                      8 participants + 2 leaders from each country (HU, RO, ES, CZ)
+                      10 participants from each country (HU, RO, ES, CZ)
                     </div>
                   </dd>
                 </div>
@@ -341,7 +341,7 @@ export default function FinancialBlueprintInfopackPage() {
                 Most of us finish school without ever learning how to build a real budget, read a bank offer, or spot a scam. The moment we move out or start university, we are left to figure it out alone.
               </p>
               <p className="type-body text-[#0B132B]/80 leading-relaxed">
-                For ten days in the Tokaj hills, 8 young people and 2 leaders from Hungary, Romania, Spain, and the Czech Republic will live, cook, play, and learn together. You do not need to be outgoing, fluent in English, or good with numbers. Come curious, and the group will do the rest.
+                For ten days in the Tokaj hills, 10 participants from each of Hungary, Romania, Spain, and the Czech Republic will live, cook, play, and learn together. You do not need to be outgoing, fluent in English, or good with numbers. Come curious, and the group will do the rest.
               </p>
             </div>
 
@@ -467,7 +467,7 @@ export default function FinancialBlueprintInfopackPage() {
                   </span>
                 </div>
                 <p className="text-sm text-[rgba(248,249,250,0.84)] leading-relaxed m-0">
-                  Half of each national group (4 of the 8 participants per country) is reserved for young people facing social, economic, geographical, or educational barriers. If this describes you, you will be given priority.
+                  Half of each national group is reserved for young people facing social, economic, geographical, or educational barriers. If this describes you, you will be given priority.
                 </p>
                 <p className="text-xs text-[rgba(248,249,250,0.68)] pt-3 border-t border-white/12 m-0">
                   Selection is based on motivation, curiosity, gender balance, and equal opportunities.
@@ -500,7 +500,7 @@ export default function FinancialBlueprintInfopackPage() {
                             : item.country}
                         </h3>
                         <span className="text-[11px] text-[#0B132B]/55 tabular-nums">
-                          8 + 2
+                          10 participants
                         </span>
                       </div>
 

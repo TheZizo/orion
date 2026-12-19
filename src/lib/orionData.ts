@@ -60,11 +60,11 @@ export const SEED_OPEN_CALLS: OpenCall[] = [
     deadline: '2027-03-04',
     status: 'Open',
     ageRange: '18–26',
-    participantsPerCountry: '8 participants + 2 group leaders',
+    participantsPerCountry: '10 participants',
     emotionalPayoff:
       'Come for the money skills, leave with friends from all over the world. Ten days of practical budgeting, simulations, and European teamwork in Hungary’s Tokaj wine region.',
     summary:
-      'Hosted by Orion Fiatalok Informális Csoportja in Bodrogkeresztúr, Hungary (Tokaj wine region) from 18 to 28 March 2027. Bringing together 40 young people and leaders (8 participants + 2 group leaders per country) from Hungary, Romania, Spain, and the Czech Republic—with 50% priority for participants with fewer opportunities—for hands-on workshops, business simulations, AI budget scenarios, and co-creating a youth booklet of money tips.',
+      'Hosted by Orion Fiatalok Informális Csoportja in Bodrogkeresztúr, Hungary (Tokaj wine region) from 18 to 28 March 2027. Bringing together 40 participants (10 per country) from Hungary, Romania, Spain, and the Czech Republic—with 50% priority for participants with fewer opportunities—for hands-on workshops, business simulations, AI budget scenarios, and co-creating a youth booklet of money tips.',
     dailyExperience: [
       {
         label: '19–20 March: Getting started',
@@ -183,14 +183,14 @@ export const SEED_PROJECTS: Project[] = [
     focus:
       'Youth financial literacy, everyday economics, anti-fraud awareness, business simulations, and AI budgeting tools',
     summary:
-      'Orion’s hosted Erasmus+ Youth Exchange in Bodrogkeresztúr, Hungary (Tokaj wine region) from 18 to 28 March 2027. Bringing together 40 young people and leaders (aged 18–26) from Hungary, Romania, Spain, and the Czech Republic for hands-on workshops, budgeting and business simulations, and co-creating a youth money tips booklet.',
+      'Orion’s hosted Erasmus+ Youth Exchange in Bodrogkeresztúr, Hungary (Tokaj wine region) from 18 to 28 March 2027. Bringing together 40 participants (10 per country, aged 18–26) from Hungary, Romania, Spain, and the Czech Republic for hands-on workshops, budgeting and business simulations, and co-creating a youth money tips booklet.',
     emotionalSummary:
       'Come for the money skills, leave with friends from all over the world.',
     impactMetrics: [
       {
         label: 'Participants',
-        value: '32 + 8',
-        detail: '8 youth + 2 group leaders per country',
+        value: '40',
+        detail: '10 participants per country',
       },
       {
         label: 'Partner nations',

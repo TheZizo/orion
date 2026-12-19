@@ -21,7 +21,7 @@ export const COUNTRY_TRAVEL_DATA: CountryTravelInfo[] = [
     depositHeadline: '€50 refundable deposit',
     depositDetail:
       'Participants from Hungary pay a €50 refundable deposit to confirm their place. Payment details are shared after selection, and deposits are returned once the project is completed.',
-    spotsLabel: '8 participants + 2 group leaders',
+    spotsLabel: '10 participants',
   },
   {
     id: 'ro',
@@ -32,7 +32,7 @@ export const COUNTRY_TRAVEL_DATA: CountryTravelInfo[] = [
     depositHeadline: 'Travel tickets count as deposit',
     depositDetail:
       'No separate cash deposit is required. Your booked travel tickets to Tokaj confirm your place.',
-    spotsLabel: '8 participants + 2 group leaders',
+    spotsLabel: '10 participants',
   },
   {
     id: 'es',
@@ -43,7 +43,7 @@ export const COUNTRY_TRAVEL_DATA: CountryTravelInfo[] = [
     depositHeadline: 'Travel tickets count as deposit',
     depositDetail:
       'No separate cash deposit is required. Your booked travel tickets to Tokaj confirm your place.',
-    spotsLabel: '8 participants + 2 group leaders',
+    spotsLabel: '10 participants',
   },
   {
     id: 'cz',
@@ -54,7 +54,7 @@ export const COUNTRY_TRAVEL_DATA: CountryTravelInfo[] = [
     depositHeadline: 'Travel tickets count as deposit',
     depositDetail:
       'No separate cash deposit is required. Your booked travel tickets to Tokaj confirm your place.',
-    spotsLabel: '8 participants + 2 group leaders',
+    spotsLabel: '10 participants',
   },
 ];
 

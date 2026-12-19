@@ -186,7 +186,7 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
       expect(screen.getByText('Where')).toBeInTheDocument();
       expect(screen.getAllByText(/Bodrogkeresztúr \(Tokaj\), HU/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.getByText('Who')).toBeInTheDocument();
-      expect(screen.getByText(/Ages 18–26 \(32 \+ 8\)/i)).toBeInTheDocument();
+      expect(screen.getByText(/40 participants \(ages 18–26\)/i)).toBeInTheDocument();
       expect(screen.getByText('Cost')).toBeInTheDocument();
       expect(screen.getByText(/100% Erasmus\+ funded/i)).toBeInTheDocument();
 

@@ -55,7 +55,7 @@ export function NextDeparture() {
               <div className="p-5 border-r border-[rgba(11,19,43,0.10)]">
                 <dt className="text-xs text-[rgba(11,19,43,0.68)]">Who</dt>
                 <dd className="text-sm font-semibold text-[#0B132B] mt-1 tabular-nums">
-                  Ages 18–26 (32 + 8)
+                  40 participants (ages 18–26)
                 </dd>
               </div>
               <div className="p-5">

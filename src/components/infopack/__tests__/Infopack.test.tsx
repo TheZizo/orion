@@ -257,14 +257,14 @@ describe('Infopack components & page', () => {
   });
 
   describe('FinancialBlueprintInfopackPage', () => {
-    it('renders compressed single-scroll infopack with 8+2 split, €50 HU deposit, 4 Apply CTAs, and zero em dashes', () => {
+    it('renders compressed single-scroll infopack with 10 per country, €50 HU deposit, 4 Apply CTAs, and zero em dashes', () => {
       const { container } = render(<FinancialBlueprintInfopackPage />);
 
       expect(
         screen.getByRole('heading', { level: 1, name: /The Financial Blueprint/i })
       ).toBeInTheDocument();
       expect(
-        screen.getByText(/8 participants \+ 2 leaders from each country/i)
+        screen.getByText(/10 participants from each country/i)
       ).toBeInTheDocument();
       expect(
         screen.getByText(/2026-1-HU01-KA152-YOU-000399636/)

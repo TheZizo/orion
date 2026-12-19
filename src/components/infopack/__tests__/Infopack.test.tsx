@@ -266,6 +266,8 @@ describe('Infopack components & page', () => {
       expect(
         screen.getByText(/10 participants from each country/i)
       ).toBeInTheDocument();
+      expect(screen.getByText(/First time\? No stress\./i)).toBeInTheDocument();
+      expect(screen.queryByText(/ReForest/i)).not.toBeInTheDocument();
       expect(
         screen.getByText(/2026-1-HU01-KA152-YOU-000399636/)
       ).toBeInTheDocument();

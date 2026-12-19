@@ -2,7 +2,6 @@ import React from 'react';
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { ExternalLink, Mail, ArrowRight, ChevronDown } from 'lucide-react';
 import { ORION_ORG } from '@/lib/orionData';
@@ -47,6 +46,24 @@ export const metadata: Metadata = {
       'Erasmus+ Youth Exchange in Bodrogkeresztúr, Hungary (18 to 28 March 2027). Apply by 4 March 2027.',
   },
 };
+
+const FIRST_TIME_REASSURANCES = [
+  {
+    worry: '“My English isn’t perfect”',
+    answer:
+      'Nobody grades your grammar. We speak everyday English, explain tricky words together, and your country team always has your back.',
+  },
+  {
+    worry: '“I’ve never done an exchange”',
+    answer:
+      'Most people applying are joining for the first time. You travel to Tokaj with your national group and we guide you through every step.',
+  },
+  {
+    worry: '“I’m bad with math or money”',
+    answer:
+      'Zero exams, zero lectures, and zero scary spreadsheets. Everything runs through team games, real-life scenarios, and open discussions.',
+  },
+];
 
 const TOPIC_CARDS = [
   {
@@ -329,7 +346,7 @@ export default function FinancialBlueprintInfopackPage() {
 
       <MotionTrailDivider from="navy" to="offwhite" height={48} />
 
-      {/* 2. What It's Really About + 1 Real Human Photo (Warm, Non-Corporate Intro) */}
+      {/* 2. What It's Really About + First Time? No Stress. */}
       <section className="w-full bg-[#F8F9FA] text-[#0B132B] py-12 md:py-16">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -341,25 +358,50 @@ export default function FinancialBlueprintInfopackPage() {
                 Most of us finish school without ever learning how to build a real budget, read a bank offer, or spot a scam. The moment we move out or start university, we are left to figure it out alone.
               </p>
               <p className="type-body text-[#0B132B]/80 leading-relaxed">
-                For ten days in the Tokaj hills, 10 participants from each of Hungary, Romania, Spain, and the Czech Republic will live, cook, play, and learn together. You do not need to be outgoing, fluent in English, or good with numbers. Come curious, and the group will do the rest.
+                For ten days in the Tokaj hills, 10 participants from each of Hungary, Romania, Spain, and the Czech Republic will live, cook, play, and learn together. You will leave with real money habits, a Youthpass certificate, and friends across Europe.
               </p>
             </div>
 
-            {/* Single Real Human Group Photo (Clearly Labeled as Previous Orion Exchange) */}
-            <figure className="lg:col-span-6 m-0 space-y-2.5">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B132B] border border-[rgba(11,19,43,0.12)]">
-                <Image
-                  src="/images/projects/reforest-2.jpg"
-                  alt="Forty international youth exchange participants and group leaders smiling together outdoors"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 48vw"
-                  className="object-cover object-[50%_45%]"
-                />
+            {/* First time? No stress — 3-row human reassurance sheet */}
+            <aside
+              aria-label="First time? No stress"
+              className="lg:col-span-6 bg-white border border-[rgba(11,19,43,0.12)] border-t-2 border-t-[#E35619]"
+            >
+              <div className="px-6 py-4 border-b border-[rgba(11,19,43,0.09)] flex items-baseline justify-between gap-4">
+                <h3 className="font-display text-lg font-bold text-[#0B132B] m-0">
+                  First time? No stress.
+                </h3>
+                <span className="text-xs text-[#0B132B]/55">
+                  3 quick truths
+                </span>
               </div>
-              <figcaption className="text-xs text-[#0B132B]/65">
-                From our last exchange in Romania (ReForest ’26): what ten days with four national groups actually feels like.
-              </figcaption>
-            </figure>
+
+              <ol className="divide-y divide-[rgba(11,19,43,0.09)] list-none m-0 p-0">
+                {FIRST_TIME_REASSURANCES.map((item, idx) => (
+                  <li
+                    key={item.worry}
+                    className="group px-6 py-4 hover:bg-[#F8F9FA]/80 transition-colors"
+                  >
+                    <div className="flex items-start gap-3.5">
+                      <span
+                        className="font-display text-xs font-bold text-[#E35619] tabular-nums pt-0.5 shrink-0"
+                        aria-hidden="true"
+                      >
+                        0{idx + 1}
+                      </span>
+                      <div className="space-y-1 min-w-0">
+                        <p className="font-display text-sm font-bold text-[#0B132B] m-0">
+                          {item.worry}
+                        </p>
+                        <p className="text-sm text-[#0B132B]/78 leading-relaxed m-0">
+                          {item.answer}
+                        </p>
+                      </div>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </aside>
           </div>
         </Container>
       </section>

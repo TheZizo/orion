@@ -56,13 +56,13 @@ export const SEED_OPEN_CALLS: OpenCall[] = [
     coordinates: { lat: 48.16, lng: 21.36 },
     startDate: '2027-03-18',
     endDate: '2027-03-28',
-    applicationDeadline: '2027-03-04',
-    deadline: '2027-03-04',
+    applicationDeadline: '2027-01-31',
+    deadline: '2027-01-31',
     status: 'Open',
     ageRange: '18–26',
     participantsPerCountry: '10 participants',
     emotionalPayoff:
-      'Come for the money skills, leave with friends from all over the world. Ten days of practical budgeting, simulations, and European teamwork in Hungary’s Tokaj wine region.',
+      'Come for the money skills, leave with friends from all over the world. Nine days of practical budgeting, simulations, and European teamwork in Hungary’s Tokaj wine region.',
     summary:
       'Hosted by Orion Fiatalok Informális Csoportja in Bodrogkeresztúr, Hungary (Tokaj wine region) from 18 to 28 March 2027. Bringing together 40 participants (10 per country) from Hungary, Romania, Spain, and the Czech Republic—with 50% priority for participants with fewer opportunities—for hands-on workshops, business simulations, AI budget scenarios, and co-creating a youth booklet of money tips.',
     dailyExperience: [
@@ -94,8 +94,8 @@ export const SEED_OPEN_CALLS: OpenCall[] = [
     eligibility: [
       'Aged 18–26 and living in Hungary, Romania, Spain, or the Czech Republic',
       'Interested in money, economics, or entrepreneurship (perfect English is not required)',
-      'Able to be present for the whole programme, including travel days (18–28 March 2027)',
-      'Ready to join online preparation meetings and share the results in your community afterwards',
+      'Able to attend all 9 activity days plus both travel days (18–28 March 2027)',
+      'Available to join online preparation meetings and engage in dissemination activities in your community after the project',
       'Mandatory travel insurance for 18–28 March 2027 covering medical emergencies, accidents and repatriation (bring your EHIC too if you have one)',
       'Half of each national group is prioritized for young people facing social, economic, geographical, or educational barriers',
     ],
@@ -199,8 +199,8 @@ export const SEED_PROJECTS: Project[] = [
       },
       {
         label: 'Mobility duration',
-        value: '10 days',
-        detail: '18–28 March 2027 in Bodrogkeresztúr (Tokaj)',
+        value: '9 activity days',
+        detail: '18–28 March 2027 (+ 2 travel days) in Bodrogkeresztúr (Tokaj)',
       },
       {
         label: 'Target age range',
@@ -532,7 +532,7 @@ export function getAtlasNodes(): AtlasNode[] {
     dateLabel: '18–28 March 2027, Bodrogkeresztúr (Tokaj)',
     statusLabel: 'Open',
     summary:
-      'Orion’s hosted Erasmus+ Youth Exchange in Bodrogkeresztúr, Hungary (Tokaj wine region) from 18 to 28 March 2027. Applications are open on the Coyote Network Portal until 4 March 2027.',
+      'Orion’s hosted Erasmus+ Youth Exchange in Bodrogkeresztúr, Hungary (Tokaj wine region) from 18 to 28 March 2027. Applications are open on the Coyote Network Portal until 31 January 2027.',
     href: '/open-calls/the-financial-blueprint/infopack',
     ctaLabel: 'Read infopack & apply',
   };

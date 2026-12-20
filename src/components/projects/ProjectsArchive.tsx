@@ -262,7 +262,7 @@ export function ProjectsArchive({
                       </span>
                     </div>
                     <span className="text-xs text-[rgba(11,19,43,0.65)] tabular-nums">
-                      Apply by 4 March 2027
+                      Apply by 31 January 2027
                     </span>
                   </div>
                 )}
@@ -548,7 +548,7 @@ export function ProjectsArchive({
                           {ctaLabel}
                         </Link>
                         <span className="text-xs font-medium text-[rgba(11,19,43,0.68)] tabular-nums">
-                          Apply by 4 March 2027
+                          Apply by 31 January 2027
                         </span>
                       </>
                     ) : (

@@ -23,7 +23,7 @@ export function NextDeparture() {
             </h2>
 
             <p className="type-body-lg text-[rgba(11,19,43,0.85)] max-w-[65ch] leading-relaxed">
-              Ten days of practical budgeting, business simulations, AI money tools, and European teamwork in Bodrogkeresztúr, Hungary (Tokaj wine region).
+              Nine days of practical budgeting, business simulations, AI money tools, and European teamwork in Bodrogkeresztúr, Hungary (Tokaj wine region).
             </p>
 
             {/* Primary Action Row */}
@@ -32,7 +32,7 @@ export function NextDeparture() {
                 href="/open-calls/the-financial-blueprint/infopack"
                 className="inline-flex items-center justify-center bg-[#e35619] hover:bg-[#ff6929] text-[#0B132B] font-bold px-6 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B132B]"
               >
-                Apply by 4 March 2027
+                Apply by 31 January 2027
               </Link>
             </div>
           </div>
@@ -43,7 +43,7 @@ export function NextDeparture() {
               <div className="p-5 border-b border-r border-[rgba(11,19,43,0.10)]">
                 <dt className="text-xs text-[rgba(11,19,43,0.68)]">When</dt>
                 <dd className="text-sm font-semibold text-[#0B132B] mt-1 tabular-nums">
-                  18–28 Mar 2027 (10 days)
+                  18–28 Mar 2027 (9 activity days)
                 </dd>
               </div>
               <div className="p-5 border-b border-[rgba(11,19,43,0.10)]">

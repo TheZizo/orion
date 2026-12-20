@@ -232,9 +232,9 @@ export function ProgrammeFlightPlan() {
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1.5">
           <div className="text-xs font-display font-semibold text-[#E35619]">
-            10-day exchange rhythm
+            9-day activity rhythm (+ 2 travel days)
           </div>
-          <h3 className="type-h2 text-[#0B132B]">How the ten days unfold</h3>
+          <h3 className="type-h2 text-[#0B132B]">How the programme unfolds</h3>
         </div>
         <p className="text-sm text-[#0B132B]/65 max-w-md m-0">
           Hover or tap any day along the timeline. The full daily timetable is shared with selected participants before departure.

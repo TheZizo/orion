@@ -30,7 +30,7 @@ import {
 
 const APPLY_URL = 'https://coyotenetwork.eu/projects/financial-blueprint/apply';
 const GRANT_NUMBER = '2026-1-HU01-KA152-YOU-000399636';
-const DEADLINE_LABEL = '4 March 2027';
+const DEADLINE_LABEL = '31 January 2027';
 
 export const metadata: Metadata = {
   title: 'The Financial Blueprint Infopack',
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'The Financial Blueprint Infopack | Orion',
     description:
-      'Erasmus+ Youth Exchange in Bodrogkeresztúr, Hungary (18 to 28 March 2027). Apply by 4 March 2027.',
+      'Erasmus+ Youth Exchange in Bodrogkeresztúr, Hungary (18 to 28 March 2027). Apply by 31 January 2027.',
   },
 };
 
@@ -115,22 +115,26 @@ const ELIGIBILITY_CRITERIA: EligibilityCriterion[] = [
   },
   {
     id: 'attendance',
-    label: 'Available for all 10 days, including travel days',
+    label: 'Available for all 9 activity days plus both travel days',
     shortLabel: 'Full attendance (18 to 28 March 2027)',
-    detail: '18 March 2027 (arrival) to 28 March 2027 (departure)',
+    detail:
+      '18 March 2027 (arrival), 19 to 27 March (9 days of activities), and 28 March 2027 (departure)',
     missingHeadline: 'Full attendance is required by Erasmus+ rules',
     missingGuidance:
-      'Participants need to attend the entire exchange from 18 March (arrival) to 28 March 2027 (departure), as partial attendance is not allowed under Erasmus+ funding rules.',
+      'Participants need to attend all 9 activity days plus both travel days (18 March arrival to 28 March 2027 departure), as partial attendance is not allowed under Erasmus+ funding rules.',
     canSolveBeforeTravel: false,
   },
   {
     id: 'prep-share',
     label:
-      'Ready to join the online prep calls and share the booklet at home afterwards',
-    shortLabel: 'Online prep and local sharing',
-    missingHeadline: 'Preparation and sharing are lightweight and supported',
+      'Available to join online prep meetings and engage in dissemination after the project',
+    detail:
+      'Sharing what you learned and our money tips booklet in your local community, university, or youth group after returning home',
+    shortLabel: 'Online prep & post-project dissemination',
+    missingHeadline:
+      'Online preparation and post-project dissemination are part of the exchange',
     missingGuidance:
-      'The online prep meetings are short calls with your national group and host team so you feel ready before travelling. Sharing afterwards can be as simple as passing our money tips booklet to friends, classmates, or a local group.',
+      'Before departure, you join short online prep calls with your national group and host team. After returning home, every participant engages in dissemination by sharing what they learned and our money tips booklet with friends, classmates, or a local group.',
     canSolveBeforeTravel: true,
   },
   {
@@ -255,7 +259,7 @@ export default function FinancialBlueprintInfopackPage() {
               </h1>
 
               <p className="type-body-lg text-[rgba(248,249,250,0.86)] max-w-[56ch] leading-relaxed">
-                Ten days of real-life money skills, interactive games, and new friends from four countries in the Tokaj hills, Hungary.
+                Nine days of real-life money skills, interactive games, and new friends from four countries in the Tokaj hills, Hungary.
               </p>
 
               <p className="pt-3 border-t border-white/12 text-xs text-[rgba(248,249,250,0.76)]">
@@ -366,7 +370,7 @@ export default function FinancialBlueprintInfopackPage() {
                   Most of us finish school without ever learning how to build a real budget, read a bank offer, or spot a scam. The moment we move out or start university, we are left to figure it out alone.
                 </p>
                 <p className="type-body text-[#0B132B]/78 leading-relaxed">
-                  For ten days in the Tokaj hills, 10 participants from each of Hungary, Romania, Spain, and the Czech Republic will live, cook, play, and learn together. You do not need to be outgoing, fluent in English, or good with numbers. Come curious, and the group will do the rest.
+                  For nine activity days in the Tokaj hills (plus arrival and departure days), 10 participants from each of Hungary, Romania, Spain, and the Czech Republic will live, cook, play, and learn together. You do not need to be outgoing, fluent in English, or good with numbers. Come curious, and the group will do the rest.
                 </p>
               </div>
             </div>
@@ -460,7 +464,7 @@ export default function FinancialBlueprintInfopackPage() {
                   />
                   <div className="space-y-1">
                     <p className="type-h3 text-[#0B132B]">
-                      Sound like your kind of ten days?
+                      Sound like your kind of exchange?
                     </p>
                     <p className="text-sm text-[#0B132B]/70 tabular-nums">
                       Takes about 10 minutes on Coyote Network. Apply by {DEADLINE_LABEL}.

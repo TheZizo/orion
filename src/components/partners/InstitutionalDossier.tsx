@@ -889,8 +889,8 @@ export function InstitutionalDossier() {
             <p className="type-body text-[#0B132B] leading-relaxed">
               Our upcoming hosted initiative <strong>The Financial Blueprint</strong>{' '}
               (18–28 March 2027 in Bodrogkeresztúr, Tokaj wine region) brings together 40
-              young people and leaders aged 18–26 across Hungary, Romania, Spain, and
-              Czechia for ten days of practical financial literacy and simulations.
+              participants aged 18–26 across Hungary, Romania, Spain, and
+              Czechia for nine activity days of practical financial literacy and simulations.
             </p>
             <div>
               <Link

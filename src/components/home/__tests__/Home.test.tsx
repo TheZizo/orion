@@ -182,7 +182,7 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
 
       // 2x2 specs grid
       expect(screen.getByText('When')).toBeInTheDocument();
-      expect(screen.getAllByText(/18–28 Mar 2027 \(10 days\)/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/18–28 Mar 2027 \(9 activity days\)/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.getByText('Where')).toBeInTheDocument();
       expect(screen.getAllByText(/Bodrogkeresztúr \(Tokaj\), HU/i).length).toBeGreaterThanOrEqual(1);
       expect(screen.getByText('Who')).toBeInTheDocument();
@@ -213,7 +213,7 @@ describe('Home Page Components — Exceptional Editorial Architecture', () => {
 
       // Actions
       const applyBtn = screen.getByRole('link', {
-        name: /Apply by 4 March 2027/i,
+        name: /Apply by 31 January 2027/i,
       });
       expect(applyBtn).toHaveAttribute(
         'href',

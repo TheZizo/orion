@@ -23,7 +23,7 @@ const DEFAULT_WATCH_IDS = [
  */
 export function FloatingApplyPill({
   applyUrl,
-  deadlineLabel = '4 March 2027',
+  deadlineLabel = '31 January 2027',
   watchIds = DEFAULT_WATCH_IDS,
 }: FloatingApplyPillProps) {
   const [visibleInlineIds, setVisibleInlineIds] = useState<string[]>([

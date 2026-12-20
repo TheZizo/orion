@@ -279,7 +279,13 @@ describe('Infopack components & page', () => {
       expect(
         screen.getAllByText(/Betlehem Evangélikus Pihenőház/i).length
       ).toBeGreaterThanOrEqual(1);
-      expect(screen.getAllByText(/4 March 2027/i).length).toBeGreaterThanOrEqual(1);
+      expect(screen.getAllByText(/31 January 2027/i).length).toBeGreaterThanOrEqual(1);
+      expect(
+        screen.getByText(/Available for all 9 activity days plus both travel days/i)
+      ).toBeInTheDocument();
+      expect(
+        screen.getByText(/engage in dissemination after the project/i)
+      ).toBeInTheDocument();
 
       // Multiple Apply CTAs distributed across the single scroll + floating pill
       const applyLinks = screen.getAllByRole('link', {

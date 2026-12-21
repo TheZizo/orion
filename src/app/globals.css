@@ -444,6 +444,14 @@ svg [role="button"]:focus-visible {
   }
 }
 
+/* Terms Table of Contents active state */
+.terms-toc-link[aria-current="location"],
+.terms-toc-link.target-current {
+  color: #0B132B;
+  font-weight: 600;
+  border-left-color: #E35619;
+}
+
 /* ==========================================================================
    Clean Save-as-PDF / Print Styles for Infopacks & Institutional Pages
    ========================================================================== */
@@ -461,7 +469,8 @@ svg [role="button"]:focus-visible {
   }
 
   #infopack-hero,
-  #infopack-closing {
+  #infopack-closing,
+  #terms-hero {
     background: #FFFFFF !important;
     color: #0B132B !important;
     padding-top: 1.5rem !important;
@@ -470,7 +479,8 @@ svg [role="button"]:focus-visible {
   }
 
   #infopack-hero *,
-  #infopack-closing * {
+  #infopack-closing *,
+  #terms-hero * {
     color: #0B132B !important;
     border-color: rgba(11, 19, 43, 0.18) !important;
   }
@@ -478,5 +488,9 @@ svg [role="button"]:focus-visible {
   section,
   li {
     break-inside: avoid;
+  }
+
+  #terms-article section {
+    break-inside: auto;
   }
 }

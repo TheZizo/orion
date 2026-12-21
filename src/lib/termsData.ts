@@ -1,816 +1,494 @@
-export interface TermsSummaryCard {
-  sectionRef: string;
-  sectionId: string;
-  title: string;
-  summary: string;
+export interface TermsTocItem {
+  id: string;
+  number: string;
+  label: string;
 }
 
-export interface TermsInlineSegment {
+export interface TermsSummaryItem {
+  number: string;
   text: string;
-  bold?: boolean;
-  sectionLink?: string;
-  externalHref?: string;
+  targetId: string;
+  targetLabel: string;
 }
 
-export interface TermsPoint {
-  code: string;
-  segments: TermsInlineSegment[];
-  bullets?: Array<TermsInlineSegment[]>;
-  closingNote?: string;
+export type TermsTextRun =
+  | string
+  | { text: string; strong: true }
+  | { text: string; href: string; external?: boolean }
+  | { text: string; email: string };
+
+export interface TermsComparisonItem {
+  title: string;
+  subtitle: string;
+  description: string;
+  facts: Array<{ label: string; value: string }>;
 }
+
+export interface TermsTravelModeRule {
+  mode: string;
+  summary: string;
+  covered: string;
+  notCovered: string;
+}
+
+export type TermsBlock =
+  | { kind: 'paragraph'; runs: TermsTextRun[] }
+  | { kind: 'list'; items: TermsTextRun[][] }
+  | { kind: 'comparison'; items: TermsComparisonItem[] }
+  | { kind: 'travelModes'; items: TermsTravelModeRule[] }
+  | { kind: 'note'; label: string; runs: TermsTextRun[] };
 
 export interface TermsSection {
   id: string;
   number: string;
   title: string;
-  points: TermsPoint[];
+  tocLabel: string;
+  blocks: TermsBlock[];
 }
 
-export const TERMS_SUMMARY_CARDS: TermsSummaryCard[] = [
+export const TERMS_LAST_UPDATED_LABEL =
+  'Effective for upcoming and active Orion mobilities';
+
+export const TERMS_AT_A_GLANCE: TermsSummaryItem[] = [
   {
-    sectionRef: '§ 5',
-    sectionId: 'section-5',
-    title: 'Free to join',
-    summary:
-      'There is no participation fee. Erasmus+ covers accommodation, meals and the most economical travel. You only pay for your own travel insurance.',
+    number: '01',
+    text: 'Youth exchanges welcome ages 13 to 30; training courses are open to youth workers aged 16 and older.',
+    targetId: 'eligibility-and-selection',
+    targetLabel: 'Read section 02',
   },
   {
-    sectionRef: '§ 9',
-    sectionId: 'section-9',
-    title: 'Travel is paid back afterwards',
-    summary:
-      'Buy the planned ticket, stay for the whole exchange and send us PDF proof within 5 days. We refund the most economical fare.',
+    number: '02',
+    text: 'You pay no participation fee. Erasmus+ funding covers the programme, accommodation, meals, and travel within its distance limits.',
+    targetId: 'costs',
+    targetLabel: 'Read section 05',
   },
   {
-    sectionRef: '§ 10',
-    sectionId: 'section-10',
-    title: 'Two insurance documents',
-    summary:
-      'Bring a European Health Insurance Card and travel insurance that covers the whole exchange, travel days included.',
+    number: '03',
+    text: 'You arrange and pay for your own travel and health insurance covering the entire trip, travel days included.',
+    targetId: 'safety',
+    targetLabel: 'Read section 09',
   },
   {
-    sectionRef: '§ 7',
-    sectionId: 'section-7',
-    title: 'Simple, shared rooms',
-    summary:
-      '3 to 6 people per room, shared bathrooms and slow or no internet. Bring your own towel and toiletries.',
+    number: '04',
+    text: 'Alcohol and drugs are not allowed. You stay for the full programme, from the opening day through departure.',
+    targetId: 'conduct',
+    targetLabel: 'Read section 10',
   },
   {
-    sectionRef: '§ 11',
-    sectionId: 'section-11',
-    title: 'No alcohol or drugs',
-    summary:
-      'Break the code of conduct twice and you go home early, paying your own travel costs.',
+    number: '05',
+    text: 'Hand in every travel ticket and invoice no later than the final day of the activity.',
+    targetId: 'reimbursement',
+    targetLabel: 'Read section 07',
+  },
+];
+
+export const TERMS_ACTIVITIES: TermsComparisonItem[] = [
+  {
+    title: 'Youth exchanges',
+    subtitle: 'Ages 13 to 30',
+    description:
+      'Groups of young people from two or more countries spend several days learning through practice: workshops, debates, role plays, outdoor tasks, and group challenges shaped around a shared theme connected to the European Youth Goals. Every exchange spans three stages: preparation before you leave, the days together on site, and follow-up reflection after you return home.',
+    facts: [
+      { label: 'Format', value: 'Learning by doing across countries' },
+      { label: 'Stages', value: 'Preparation, mobility, evaluation and follow-up' },
+    ],
   },
   {
-    sectionRef: '§ 12',
-    sectionId: 'section-12',
-    title: 'Photos and feedback',
+    title: 'Training courses',
+    subtitle: 'Ages 16 and older',
+    description:
+      'Designed for youth workers, educators, trainers, and active volunteers who want to strengthen their craft. Sessions blend practical frameworks, lived experience, and peer exchange so the quality of youth work keeps growing across Europe.',
+    facts: [
+      { label: 'Format', value: 'Theory, practice, and peer learning' },
+      { label: 'Upper age limit', value: 'None' },
+    ],
+  },
+];
+
+export const TERMS_TRAVEL_MODES: TermsTravelModeRule[] = [
+  {
+    mode: 'Air travel',
     summary:
-      'You agree to be photographed and filmed, and to fill in the EU participant report afterwards.',
+      'We reimburse your flight ticket and, if needed, one additional cabin bag booked together with that ticket in the same transaction.',
+    covered:
+      'Base economy ticket plus at most one second cabin bag in the same booking.',
+    notCovered:
+      'Checked-in luggage (counted as your personal contribution), oversized baggage fees, and meals bought on board.',
+  },
+  {
+    mode: 'Long-distance bus (FlixBus)',
+    summary:
+      'Standard FlixBus tickets already include one backpack and one larger travel bag.',
+    covered: 'Standard ticket fare.',
+    notCovered: 'Extra luggage add-ons beyond the standard allowance.',
+  },
+  {
+    mode: 'Carpooling (car)',
+    summary:
+      'Shared car journeys qualify only when at least 3 participants ride together in the same vehicle.',
+    covered:
+      'Fuel calculated at an average rate of 7 L / 100 km across the route distance shown on Google Maps, plus road tax (vignette) bought via the official website or at a petrol station.',
+    notCovered:
+      'Any receipt that includes unrelated items alongside fuel or road tax (mixed receipts may be refused outright), and vignettes bought through unofficial third-party resellers.',
   },
 ];
 
 export const TERMS_SECTIONS: TermsSection[] = [
   {
-    id: 'section-1',
+    id: 'activities',
     number: '01',
-    title: 'About youth exchanges',
-    points: [
+    title: 'What we run',
+    tocLabel: 'What we run',
+    blocks: [
       {
-        code: '1.1',
-        segments: [
-          {
-            text: 'A youth exchange is a meeting of groups of young people from at least two different countries. They come together for a short period to run a non-formal learning programme on a topic that interests them, inspired by the European Youth Goals. The programme mixes workshops, exercises, debates, role-plays, simulations, outdoor activities and more.',
-          },
-        ],
+        kind: 'comparison',
+        items: TERMS_ACTIVITIES,
       },
       {
-        code: '1.2',
-        segments: [
-          {
-            text: 'The learning period includes planning before the application, a preparation phase before the exchange, and evaluation and follow-up after it.',
-          },
+        kind: 'paragraph',
+        runs: [
+          'Both formats run inside the Erasmus+ programme and follow the same expectations for quality, safety, and inclusion.',
         ],
       },
     ],
   },
   {
-    id: 'section-2',
+    id: 'eligibility-and-selection',
     number: '02',
-    title: 'Who can take part and how we select',
-    points: [
+    title: 'Who can join and how we choose',
+    tocLabel: 'Who can join',
+    blocks: [
       {
-        code: '2.1',
-        segments: [
-          { text: 'Our target audience is young people aged ' },
-          { text: '18–26', bold: true },
-          {
-            text: ' (or the specific age range stated in the project infopack) who are interested in the project’s topic and willing to take part in all of its phases: planning, preparation, implementation and follow-up.',
-          },
+        kind: 'paragraph',
+        runs: [
+          'We keep applications straightforward and evaluate every candidate against the needs of the project rather than test scores or polished English.',
         ],
       },
       {
-        code: '2.2',
-        segments: [
-          {
-            text: 'Eligible participants are young people within the project’s age range who live in the country of their sending organisation.',
-          },
-        ],
-      },
-      {
-        code: '2.3',
-        segments: [
-          {
-            text: 'You do not need to speak fluent English. Improving your skills in more than one language is one of the learning aims of a youth exchange.',
-          },
-        ],
-      },
-      {
-        code: '2.4',
-        segments: [
-          {
-            text: 'To apply, fill in the application form with your contact details, general information, motivation and previous experience.',
-          },
-        ],
-      },
-      {
-        code: '2.5',
-        segments: [
-          {
-            text: 'Priority goes to young people with no or very little experience of youth exchanges. If you have taken part in more than two, we expect you to help run the project and take on responsibilities, for example as a group leader, by facilitating sessions, or by helping the project coordinator with logistics or the media team.',
-          },
-        ],
-      },
-      {
-        code: '2.6',
-        segments: [
-          {
-            text: 'Our selection process is fair and non-discriminatory, and we aim for gender equality.',
-          },
-        ],
-      },
-      {
-        code: '2.7',
-        segments: [
-          {
-            text: 'We promote and encourage the full participation of young people facing fewer opportunities. Any information about the obstacles you face stays confidential, and we give these participants extra mentoring and support.',
-          },
-        ],
-      },
-      {
-        code: '2.8',
-        segments: [
-          { text: 'We tell every applicant the selection results by email.' },
+        kind: 'list',
+        items: [
+          [
+            { text: 'Youth exchanges:', strong: true },
+            ' Open to young people aged 13 to 30 (individual projects can narrow this bracket in their infopack) who commit to every phase from preparation to follow-up.',
+          ],
+          [
+            { text: 'Training courses:', strong: true },
+            ' Open to people active in youth work, including teachers, volunteers, facilitators, project coordinators, educators, and trainers, aged 16 or older with no upper age limit.',
+          ],
+          [
+            { text: 'Language:', strong: true },
+            ' You do not need fluent English to apply. Building confidence in a shared language is part of the learning process.',
+          ],
+          [
+            { text: 'Application form:', strong: true },
+            ' Every candidate applies by completing the project application form.',
+          ],
+          [
+            { text: 'Priority on youth exchanges:', strong: true },
+            ' We normally give priority to applicants with little or no previous Erasmus+ experience. If you have already joined past exchanges, you are still welcome to step in as a group leader, facilitator, or media contributor.',
+          ],
+          [
+            { text: 'Criteria on training courses:', strong: true },
+            ' Selection weighs your motivation, how closely the theme fits your current work, and what positive change you can bring back to your local community.',
+          ],
+          [
+            { text: 'Fairness and inclusion:', strong: true },
+            ' Selection follows transparent, non-discriminatory criteria, works toward gender balance, and provides tailored support for young people facing fewer opportunities.',
+          ],
+          [
+            { text: 'Results:', strong: true },
+            ' Every applicant hears back from us by email with the outcome.',
+          ],
         ],
       },
     ],
   },
   {
-    id: 'section-3',
+    id: 'leaders-and-trainers',
     number: '03',
-    title: 'Organisers and group leaders',
-    points: [
+    title: 'Group leaders and trainers',
+    tocLabel: 'Leaders and trainers',
+    blocks: [
       {
-        code: '3.1',
-        segments: [
-          {
-            text: 'Every youth exchange involves group leaders. They support participants and look after the quality of their learning during the exchange. They also make sure the environment is safe, respectful and non-discriminatory, and that participants are protected.',
-          },
+        kind: 'paragraph',
+        runs: [
+          'Each national team joining a youth exchange travels with at least 1 group leader. Group leaders must be 18 or older (with no upper age limit), speak English at B2 level or higher, and hold practical experience supporting young people.',
         ],
       },
       {
-        code: '3.2',
-        segments: [
-          { text: 'Each national group is accompanied by at least one group leader.' },
-        ],
-      },
-      {
-        code: '3.3',
-        segments: [
-          { text: 'Group leaders must be over 18. There is no upper age limit.' },
-        ],
-      },
-      {
-        code: '3.4',
-        segments: [
-          {
-            text: 'Group leaders must speak English at least at a conversational (B2) level and have experience working with young people, for example as a youth worker, teacher, trainer, or volunteer in an organisation or camp.',
-          },
+        kind: 'paragraph',
+        runs: [
+          'On training courses, trainers and facilitators are chosen for their subject background, facilitation experience, and hands-on expertise.',
         ],
       },
     ],
   },
   {
-    id: 'section-4',
+    id: 'learning-and-youthpass',
     number: '04',
-    title: 'Learning and recognition',
-    points: [
+    title: 'What you take away',
+    tocLabel: 'What you take away',
+    blocks: [
       {
-        code: '4.1',
-        segments: [
-          {
-            text: 'Erasmus+ supports the non-formal learning mobility of young people through youth exchanges. The aim is to engage and empower young people to become active citizens, connect them to the European project, and help them develop competences for life and their professional future.',
-          },
+        kind: 'paragraph',
+        runs: [
+          'Our activities rely on non-formal education rather than classroom lectures. Expect to build personal, social, and professional skills alongside deeper intercultural understanding and a stronger sense of European citizenship.',
         ],
       },
       {
-        code: '4.2',
-        segments: [{ text: 'More specifically, youth exchanges aim to:' }],
-        bullets: [
-          [
-            {
-              text: 'foster intercultural dialogue and learning, and a feeling of being European',
-            },
-          ],
-          [{ text: 'develop young people’s skills and attitudes' }],
-          [
-            {
-              text: 'strengthen European values and break down prejudices and stereotypes',
-            },
-          ],
-          [
-            {
-              text: 'raise awareness of socially relevant topics and so encourage engagement in society and active participation',
-            },
-          ],
-        ],
-      },
-      {
-        code: '4.3',
-        segments: [
-          { text: 'By taking part in a youth exchange, you receive a ' },
-          { text: 'Youthpass certificate', bold: true },
-          {
-            text: '. Youthpass is the process for recognising competences developed in Erasmus+ Youth projects. With it, your participation can be recognised as an educational experience and a period of non-formal and informal learning.',
-          },
+        kind: 'paragraph',
+        runs: [
+          'Once you complete the programme, you receive a ',
+          { text: 'Youthpass certificate', strong: true },
+          ', the European recognition tool documenting the competences you developed during the project.',
         ],
       },
     ],
   },
   {
-    id: 'section-5',
+    id: 'costs',
     number: '05',
-    title: 'Funding and costs',
-    points: [
+    title: 'Funding and personal expenses',
+    tocLabel: 'Funding and costs',
+    blocks: [
       {
-        code: '5.1',
-        segments: [
-          {
-            text: 'EU grant funding makes possible youth exchanges that could not happen without it, and it works on the principle of co-financing. This means the EU grant may not cover the entire cost of the project, so part of it must be funded from sources other than the EU grant.',
-          },
+        kind: 'paragraph',
+        runs: [
+          'European Union funding through Erasmus+ makes our projects possible under a co-financing model. There is ',
+          { text: 'no participation fee', strong: true },
+          ' to join.',
         ],
       },
       {
-        code: '5.2',
-        segments: [{ text: 'From the EU grant we cover:' }],
-        bullets: [
-          [{ text: 'the cost of organising the exchange' }],
-          [{ text: 'accommodation at the venue' }],
-          [{ text: 'food at the venue' }],
+        kind: 'list',
+        items: [
           [
-            { text: 'the most economical travel, as described in ' },
-            { text: 'section 6', sectionLink: 'section-6' },
-            { text: ' and ' },
-            { text: 'section 9', sectionLink: 'section-9' },
+            { text: 'Covered by the grant:', strong: true },
+            ' The learning programme and workshop materials, your accommodation and daily meals during the activity, and eligible travel up to the Erasmus+ distance limit.',
           ],
-        ],
-      },
-      {
-        code: '5.3',
-        segments: [
-          { text: 'Participants pay ' },
-          { text: 'no participation fee', bold: true },
-          { text: ' to the organisers. You must, however, get ' },
-          { text: 'travel insurance', bold: true },
-          { text: '. It is not reimbursed and counts as your co-funding of the project.' },
-        ],
-      },
-      {
-        code: '5.4',
-        segments: [
-          {
-            text: 'We want the exchange to be accessible and free of financial barriers, especially for participants facing fewer opportunities. If you follow the recommendations in these terms, you can take part without any additional cost.',
-          },
-        ],
-      },
-      {
-        code: '5.5',
-        segments: [
-          {
-            text: 'Costs that are not directly related or essential to the exchange can be paid by participants themselves, if they want. For example:',
-          },
-        ],
-        bullets: [
-          [{ text: 'snacks, extra food and non-alcoholic drinks' }],
-          [{ text: 'entrance fees and entertainment during free time' }],
           [
-            {
-              text: 'non-essential travel costs, such as higher-class tickets, priority boarding, extra luggage or taxis',
-            },
+            { text: 'Your co-funding contribution:', strong: true },
+            ' You purchase your own travel and health insurance covering the trip. This policy is not reimbursed and represents your personal contribution to the project.',
           ],
-          [{ text: 'accommodation before or after the exchange' }],
-          [{ text: 'vaccinations, medical certificates and tests' }],
-        ],
-      },
-      {
-        code: '5.6',
-        segments: [
-          { text: 'No double funding. ', bold: true },
-          {
-            text: 'Each EU-funded project can receive only one grant from the EU budget per beneficiary, and the same costs can never be financed twice by the EU budget. To avoid this, applicants must state the sources and amounts of any other funding received or applied for in the same year. None of your other activities or expenses may be financed by the EU for the whole duration of the exchange, travel days included. You must declare that you are not taking part in any other EU-funded activity or programme (such as Erasmus+ or the European Solidarity Corps) at the same time.',
-          },
+          [
+            { text: 'Personal extras:', strong: true },
+            ' Discretionary spending such as extra snacks, checked-in luggage, optional extra days before or after the project, and similar personal items are paid by you.',
+          ],
+          [
+            { text: 'No double funding:', strong: true },
+            ' You confirm that you are not taking part in any other EU-funded mobility during the same dates, as EU funds cannot pay twice for the same period.',
+          ],
         ],
       },
     ],
   },
   {
-    id: 'section-6',
+    id: 'travel',
     number: '06',
-    title: 'Travel and practical matters',
-    points: [
+    title: 'Planning your trip',
+    tocLabel: 'Planning your trip',
+    blocks: [
       {
-        code: '6.1',
-        segments: [
-          { text: 'We encourage and prefer ' },
-          { text: 'green travel', bold: true },
-          {
-            text: ': low-emission transport, such as bus, train or car-pooling, for the main part of the journey (at least 50% of it).',
-          },
-        ],
-      },
-      {
-        code: '6.2',
-        segments: [
-          {
-            text: 'The coordinator and the group leaders plan the route and means of transport, considering sustainability, participants’ safety and price.',
-          },
-        ],
-      },
-      {
-        code: '6.3',
-        segments: [
-          {
-            text: 'Participants from the same country travel to the venue together as a group, with their group leader.',
-          },
-        ],
-      },
-      {
-        code: '6.4',
-        segments: [
-          {
-            text: 'When the plan uses public transport, for example a plane or train, you buy your own ticket for the planned route. We reimburse it after the exchange under the rules in ',
-          },
-          { text: 'section 9', sectionLink: 'section-9' },
-          { text: '.' },
-        ],
-      },
-      {
-        code: '6.5',
-        segments: [
-          {
-            text: 'If you cannot afford to buy the ticket, the organisers buy it for you and you pay a ',
-          },
-          { text: 'refundable 50 EUR deposit', bold: true },
-          {
-            text: ' (or the deposit amount stated in the project infopack). We return it after the exchange, or use it to change the name on the ticket if you cancel your participation.',
-          },
-        ],
-      },
-      {
-        code: '6.6',
-        segments: [
-          {
-            text: 'Sometimes the organisers buy public transport tickets for the whole group. In that case every participant pays the refundable deposit, which is returned after the exchange or used for a name change if they cancel.',
-          },
-        ],
-      },
-      {
-        code: '6.7',
-        segments: [{ text: 'What to pack:' }],
-        bullets: [
+        kind: 'list',
+        items: [
           [
-            {
-              text: 'clothes for the weather at the venue (check the forecast before you leave)',
-            },
+            { text: 'Choose lower-emission options:', strong: true },
+            ' Whenever the route allows it, travel green by train, long-distance bus, or carpooling.',
           ],
           [
-            {
-              text: 'comfortable clothes and shoes for indoor and outdoor activities that you don’t mind getting dirty',
-            },
+            { text: 'Plan together first:', strong: true },
+            ' Your group leader and our organising team map out the route with you. Whenever possible, national delegations travel together alongside their group leader.',
           ],
           [
-            {
-              text: 'slippers, towels, shampoo, toothpaste and other toiletries, as the accommodation does not provide them',
-            },
+            { text: 'Wait for route approval:', strong: true },
+            ' Purchase tickets only for the exact itinerary agreed with our team.',
           ],
           [
-            {
-              text: 'anything the project’s infopack asks for, such as a swimsuit or a waterproof jacket',
-            },
+            { text: 'Pack thoughtfully:', strong: true },
+            ' Dress for the venue climate and season, and leave unnecessary valuables at home.',
           ],
         ],
-        closingNote: 'Do not bring valuables you don’t need for the exchange.',
       },
     ],
   },
   {
-    id: 'section-7',
+    id: 'reimbursement',
     number: '07',
-    title: 'Venue and accommodation',
-    points: [
-      {
-        code: '7.1',
-        segments: [
-          {
-            text: 'Youth exchanges usually take place in tourist-type accommodation, so rooms and buildings are simply equipped and furnished.',
-          },
-        ],
-      },
-      {
-        code: '7.2',
-        segments: [
-          {
-            text: 'Hairdryers and washing machines are not provided. Pack enough clothes for the whole exchange, or be ready to wash them by hand.',
-          },
-        ],
-      },
-      {
-        code: '7.3',
-        segments: [
-          {
-            text: 'You will share a room with 3–6 people, grouped by gender. Bathrooms are usually shared.',
-          },
-        ],
-      },
-      {
-        code: '7.4',
-        segments: [
-          {
-            text: 'There is usually no internet at the venue, or it is very slow. Be prepared to be offline.',
-          },
-        ],
-      },
-      {
-        code: '7.5',
-        segments: [
-          {
-            text: 'If you damage or destroy any property of the accommodation, you pay for it after agreement with the owner or manager of the building.',
-          },
-        ],
-      },
-      {
-        code: '7.6',
-        segments: [
-          {
-            text: 'There is no cleaning service. Participants keep the common rooms and their own rooms tidy.',
-          },
-        ],
-      },
-      {
-        code: '7.7',
-        segments: [
-          {
-            text: 'Most accommodation has quiet hours from 11 p.m. to 6 a.m. Please respect them: don’t shout, run in the corridors, slam doors or otherwise disturb the night’s peace.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'section-8',
-    number: '08',
-    title: 'Food',
-    points: [
-      {
-        code: '8.1',
-        segments: [
-          {
-            text: 'Three meals a day are provided: breakfast, lunch and dinner. They are mostly classic dishes of the host country, using local food as much as possible.',
-          },
-        ],
-      },
-      {
-        code: '8.2',
-        segments: [
-          { text: 'Clean drinking water is available throughout the stay.' },
-        ],
-      },
-      {
-        code: '8.3',
-        segments: [
-          {
-            text: 'Report any dietary requirements in your application form, before the exchange.',
-          },
-        ],
-      },
-      {
-        code: '8.4',
-        segments: [
-          {
-            text: 'From experience, accommodation chefs cannot always cook for specific diets (keto, vegetarian, vegan, lactose-free, gluten-free, etc.), so we cannot guarantee that the menu will fully meet your needs. If you have a specific diet, we recommend checking with the organisers before applying. If you decide to apply anyway, we will do our best to meet your needs, but your diet might not be fully provided and you will need to adapt to the menu offered.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'section-9',
-    number: '09',
     title: 'Travel reimbursement',
-    points: [
+    tocLabel: 'Travel reimbursement',
+    blocks: [
       {
-        code: '9.1',
-        segments: [
-          {
-            text: 'Travel costs are reimbursed only from the city of your sending organisation to the venue.',
-          },
+        kind: 'paragraph',
+        runs: [
+          'We reimburse the cheapest eligible route between your home town (or the town of your sending organisation) and the project venue, up to the Erasmus+ cap stated in the project infopack. Only registered public transport tickets qualify. Taxis, parking charges, paid seat reservations, and business-class fares are not reimbursed.',
         ],
       },
       {
-        code: '9.2',
-        segments: [
-          {
-            text: 'Only the essential and most economical fare is reimbursed (value, economy or second-class tickets).',
-          },
-        ],
+        kind: 'travelModes',
+        items: TERMS_TRAVEL_MODES,
       },
       {
-        code: '9.3',
-        segments: [
-          { text: 'We do ' },
-          { text: 'not', bold: true },
-          { text: ' reimburse:' },
-        ],
-        bullets: [
-          [{ text: 'urban transport within the same city' }],
-          [{ text: 'taxi transfers' }],
-          [{ text: 'flight changes and seat reservations' }],
-          [{ text: 'business-class tickets' }],
-          [{ text: 'travel insurance of any kind' }],
-          [{ text: 'parking fees' }],
+        kind: 'list',
+        items: [
           [
-            {
-              text: 'journeys that start or end in a country other than your sending organisation’s country',
-            },
+            { text: 'Document deadline:', strong: true },
+            ' Hand in every travel ticket and invoice by the final day of the activity.',
+          ],
+          [
+            { text: 'Full attendance:', strong: true },
+            ' Only participants who complete the full activity qualify for travel reimbursement.',
+          ],
+          [
+            { text: 'How we transfer the funds:', strong: true },
+            ' Reimbursements are sent in euro by bank transfer as a single consolidated payment per country to your group leader or sending organisation, who then pays each participant directly. If you do not yet know who receives your country transfer, ask our team and we will connect you.',
+          ],
+          [
+            { text: 'After sharing results at home:', strong: true },
+            ' Transfers are released once your national group finishes its local dissemination task, which we walk through during the programme. As a guide, each national group shares project outcomes with roughly 20 to 30 people back home.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'accommodation-and-meals',
+    number: '08',
+    title: 'Accommodation and meals',
+    tocLabel: 'Accommodation and meals',
+    blocks: [
+      {
+        kind: 'list',
+        items: [
+          [
+            { text: 'Accommodation:', strong: true },
+            ' You stay in a guesthouse or educational centre in shared rooms for 3 to 6 people, typically arranged by gender. Expect simple facilities and potentially limited internet access.',
+          ],
+          [
+            { text: 'Room care and damage:', strong: true },
+            ' Keep shared and sleeping spaces tidy during your stay. If carelessness leads to damaged furniture or equipment, you cover the cost of repair or replacement.',
+          ],
+          [
+            { text: 'Quiet hours:', strong: true },
+            ' Please keep noise down between 23:00 and 06:00 so everyone can rest.',
+          ],
+          [
+            { text: 'Meals and water:', strong: true },
+            ' Three meals a day and drinking water are provided throughout the activity.',
+          ],
+          [
+            { text: 'Allergies and dietary needs:', strong: true },
+            ' Let us know about allergies or special diets well before arrival. We make a genuine effort to pass every need to the kitchen, though we cannot guarantee that every specialised diet will be available.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'safety',
+    number: '09',
+    title: 'Safety, belongings, and insurance',
+    tocLabel: 'Safety and insurance',
+    blocks: [
+      {
+        kind: 'list',
+        items: [
+          [
+            { text: 'Personal belongings:', strong: true },
+            ' Look after your own things throughout the trip and activity. Orion cannot take responsibility if items are damaged, lost, or stolen, including phones, headphones, laptops, tablets, glasses, sunglasses, photo and video cameras, and other personal devices.',
+          ],
+          [
+            { text: 'Venue access:', strong: true },
+            ' Entry to the venue is strictly limited to registered participants and staff.',
+          ],
+          [
+            { text: 'Prohibited items:', strong: true },
+            ' Weapons, alcohol, and anything flammable or hazardous are strictly banned on site.',
+          ],
+          [
+            { text: 'Health and travel insurance:', strong: true },
+            ' You must hold valid health and travel insurance covering every day of the trip, including outbound and return travel days.',
+          ],
+          [
+            { text: 'Participants under 18:', strong: true },
+            ' If you are younger than 18, bring a signed consent form completed by your parent or legal guardian.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'conduct',
+    number: '10',
+    title: 'How we treat each other',
+    tocLabel: 'Conduct',
+    blocks: [
+      {
+        kind: 'list',
+        items: [
+          [
+            { text: 'Zero substances:', strong: true },
+            ' Alcohol, drugs, and any other mood-altering substances are prohibited for the full duration of the activity.',
+          ],
+          [
+            { text: 'Smoking areas:', strong: true },
+            ' Smoking is permitted only in clearly designated outdoor spaces.',
+          ],
+          [
+            { text: 'Everyday respect:', strong: true },
+            ' Treat every participant and staff member with care, look after the venue, show up on time, and take part actively in every session.',
+          ],
+          [
+            { text: 'If rules are broken:', strong: true },
+            ' A first breach leads to a formal warning (and if you are under 18, we also inform your parents or sending organisation). A second breach can result in being sent home early, and you pay for your own return journey.',
+          ],
+        ],
+      },
+    ],
+  },
+  {
+    id: 'after-the-activity',
+    number: '11',
+    title: 'After the activity and media consent',
+    tocLabel: 'After the activity',
+    blocks: [
+      {
+        kind: 'list',
+        items: [
+          [
+            { text: 'Reports and surveys:', strong: true },
+            ' Complete the individual participant report sent by the European Commission along with our own evaluation questionnaires.',
+          ],
+          [
+            { text: 'Community sharing:', strong: true },
+            ' Put what you learned into action by sharing the project results back in your local community.',
+          ],
+          [
+            { text: 'Privacy and personal data:', strong: true },
+            ' Photos, videos, and personal information are handled in line with our ',
+            { text: 'Privacy & Data Protection notice', href: '/privacy' },
+            ' and the GDPR (Regulation (EU) 2016/679). We ask for your permission before publishing images of you, and you are free to withdraw that consent later.',
+          ],
+          [
+            { text: 'Twice-signed media consent:', strong: true },
+            ' Every participant signs photo and video consent twice: once when confirming their place, and once inside the participation declaration. If you would rather not appear in published photos or videos, tell our team and we will blur your face.',
           ],
         ],
       },
       {
-        code: '9.4',
-        segments: [
-          {
-            text: 'Only tickets from registered and authorised public transport companies are reimbursed.',
-          },
-        ],
-      },
-      {
-        code: '9.5',
-        segments: [
-          {
-            text: 'Car travel is reimbursed only when at least 3 participants share the car. The amount is calculated on the shortest and most economical standard route in the ',
-          },
-          {
-            text: 'ViaMichelin',
-            bold: true,
-            externalHref: 'https://www.viamichelin.com/',
-          },
-          { text: ' route planner, at a fixed rate of 0.13 EUR per km per car.' },
-        ],
-      },
-      {
-        code: '9.6',
-        segments: [
-          {
-            text: 'To be reimbursed, you are responsible for sending supporting documents that show the route, date and fare (an e-ticket, receipt or invoice) ',
-          },
-          { text: 'within 5 days', bold: true },
-          { text: ' after the exchange ends.' },
-        ],
-      },
-      {
-        code: '9.7',
-        segments: [
-          {
-            text: 'Documents must be PDFs. If a ticket is on a website, save or print it as a PDF. Screenshots and forwarded emails are not accepted. If there is no electronic version, give the original ticket, receipt or invoice to the coordinator. We recommend buying e-tickets whenever possible, as they are easier to handle.',
-          },
-        ],
-      },
-      {
-        code: '9.8',
-        segments: [
-          {
-            text: 'You must stay for the whole exchange and attend all sessions to be entitled to reimbursement.',
-          },
-        ],
-      },
-      {
-        code: '9.9',
-        segments: [
-          {
-            text: 'Reimbursements are paid in EUR by bank transfer to the bank account of the sending organisation or the group leader, who then pays each participant their share. For other currencies we use the official EU exchange rate (',
-          },
-          {
-            text: 'InforEuro',
-            bold: true,
-            externalHref:
-              'https://commission.europa.eu/funding-tenders/procedures-guidelines-tenders/information-contractors-and-beneficiaries/exchange-rate-inforeuro_en',
-          },
-          {
-            text: ') for the month in which the funding contract with the National Agency was signed.',
-          },
-        ],
-      },
-      {
-        code: '9.10',
-        segments: [
-          {
-            text: 'Reimbursement is usually processed within one month after the exchange. In some cases, for example when we are waiting for further funding from the National Agency, it can take longer.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'section-10',
-    number: '10',
-    title: 'Safety and protection',
-    points: [
-      {
-        code: '10.1',
-        segments: [
-          {
-            text: 'You are fully responsible for your belongings. The organisers accept no claims for theft, loss, damage, malfunction, etc. Do not bring valuables you don’t need for the exchange.',
-          },
-        ],
-      },
-      {
-        code: '10.2',
-        segments: [
-          {
-            text: 'The accommodation is booked exclusively for our exchange, so only participants and accommodation staff will be there. Rooms can be locked.',
-          },
-        ],
-      },
-      {
-        code: '10.3',
-        segments: [
-          {
-            text: 'Nobody may bring anything onto the premises that could endanger other participants (for example toxic or flammable materials, alcohol or weapons). The organisers take such items away and return them on the day of departure. If you refuse to hand them over, you will not be allowed onto the premises.',
-          },
-        ],
-      },
-      {
-        code: '10.4',
-        segments: [
-          { text: 'Erasmus+ requires every participant to have a valid ' },
-          { text: 'European Health Insurance Card', bold: true },
-          { text: ' and valid ' },
-          { text: 'travel insurance', bold: true },
-          {
-            text: ' for the whole activity, travel days included. The cost of the travel insurance counts as your co-funding of the exchange.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'section-11',
-    number: '11',
-    title: 'Code of conduct',
-    points: [
-      {
-        code: '11.1',
-        segments: [
-          {
-            text: 'Alcohol and any mood-altering substances (drugs, stimulants, etc.) are strictly prohibited for the whole duration of the exchange.',
-          },
-        ],
-      },
-      {
-        code: '11.2',
-        segments: [
-          {
-            text: 'Smoking is allowed only in designated places away from others, and never during sessions.',
-          },
-        ],
-      },
-      {
-        code: '11.3',
-        segments: [
-          {
-            text: 'Offensive jokes, swearing and offending other people in any way are not welcome.',
-          },
-        ],
-      },
-      {
-        code: '11.4',
-        segments: [{ text: 'Sitting in open windows is strictly forbidden.' }],
-      },
-      {
-        code: '11.5',
-        segments: [
-          {
-            text: 'Take care of the accommodation and its surroundings. Avoid anything that could break chairs, tables, beds, doors, etc.',
-          },
-        ],
-      },
-      {
-        code: '11.6',
-        segments: [
-          {
-            text: 'Be careful that your actions do not hurt other participants, physically or emotionally, whether on purpose or by accident.',
-          },
-        ],
-      },
-      {
-        code: '11.7',
-        segments: [
-          {
-            text: 'Be respectful and kind, and always try to be the best version of yourself. Put in effort and energy, and you will be highly valued and respected.',
-          },
-        ],
-      },
-      {
-        code: '11.8',
-        segments: [
-          {
-            text: 'Treat others the way you want them to treat you. Be aware of your actions and make sure others feel comfortable around you.',
-          },
-        ],
-      },
-      {
-        code: '11.9',
-        segments: [
-          {
-            text: 'You must stay for the whole exchange and attend all sessions to be entitled to reimbursement.',
-          },
-        ],
-      },
-      {
-        code: '11.10',
-        segments: [
-          {
-            text: 'Be on time for every planned activity. If you are late, the organisers may count you as absent from that activity.',
-          },
-        ],
-      },
-      {
-        code: '11.11',
-        segments: [
-          {
-            text: 'Have fun, and share your experience with friends and family so that others also get the chance to join our future exchanges.',
-          },
-        ],
-      },
-      {
-        code: '11.12',
-        segments: [
-          { text: 'Breaking the code of conduct. ', bold: true },
-          {
-            text: 'The first time, you get a warning. The second time, you will be asked to leave the exchange immediately and will not be considered for future projects. You then pay in full the travel costs so far and any extra travel costs of the early departure, and none of it is reimbursed.',
-          },
-        ],
-      },
-    ],
-  },
-  {
-    id: 'section-12',
-    number: '12',
-    title: 'Final provisions',
-    points: [
-      {
-        code: '12.1',
-        segments: [
-          {
-            text: 'Under Erasmus+ rules, every participant (including group leaders, youth workers, teachers, etc.) commits to fill in the individual report that the European Commission sends by email, and any other evaluation questionnaire sent as a result of taking part in the project.',
-          },
-        ],
-      },
-      {
-        code: '12.2',
-        segments: [
-          {
-            text: 'Every participant fully consents to being photographed and filmed during the exchange, and to the photos and videos being used publicly by the beneficiary organisation, its partners, the National Agency and EACEA.',
-          },
-        ],
-      },
-      {
-        code: '12.3',
-        segments: [
-          {
-            text: 'Every participant commits to help promote and share the results of the project after returning home.',
-          },
-        ],
-      },
-      {
-        code: '12.4',
-        segments: [
-          {
-            text: 'Every participant fully consents to providing all personal data required for the Erasmus+ project, and to it being processed and stored in accordance with European Commission regulations. The data is stored and processed by the programme’s beneficiary organisations and the National Agency under Regulation (EU) 2016/679, the General Data Protection Regulation (GDPR). The National Agency stores and processes it according to Regulation (EU) 2018/1725 on the protection of natural persons with regard to the processing of personal data by the Union institutions, bodies, offices and agencies and on the free movement of such data.',
-          },
+        kind: 'note',
+        label: 'Questions or consent withdrawal',
+        runs: [
+          'Write directly to ',
+          { text: 'zeid@orionyouth.eu', email: 'zeid@orionyouth.eu' },
+          ' if you want to ask about a rule, access or erase personal data, or withdraw photo consent.',
         ],
       },
     ],
   },
 ];
+
+export const TERMS_TOC_ITEMS: TermsTocItem[] = TERMS_SECTIONS.map((section) => ({
+  id: section.id,
+  number: section.number,
+  label: section.tocLabel,
+}));

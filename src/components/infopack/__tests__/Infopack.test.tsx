@@ -292,6 +292,14 @@ describe('Infopack components & page', () => {
         screen.getByText(/engage in dissemination after the project/i)
       ).toBeInTheDocument();
 
+      // Funding disclaimer names the granting authority in the grant agreement
+      expect(
+        screen.getByText(
+          /those of the European Union or Tempus Public Foundation\. Neither the European Union nor the granting authority can be held responsible/i
+        )
+      ).toBeInTheDocument();
+      expect(container.textContent).not.toContain('EACEA');
+
       // Multiple Apply CTAs distributed across the single scroll + floating pill
       const applyLinks = screen.getAllByRole('link', {
         name: /Apply on Coyote Network/i,

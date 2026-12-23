@@ -222,7 +222,7 @@ describe('Terms and Conditions page', () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Funded by the European Union\. Views and opinions expressed are however those of the author\(s\) only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency \(EACEA\)\. Neither the European Union nor the granting authority can be held responsible for them\./i
+        /Funded by the European Union\. Views and opinions expressed are however those of the author\(s\) only and do not necessarily reflect those of the European Union or Tempus Public Foundation\. Neither the European Union nor the granting authority can be held responsible for them\./i
       )
     ).toBeInTheDocument();
 

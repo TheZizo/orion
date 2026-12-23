@@ -405,11 +405,7 @@ export default function TermsPage() {
               Co-funded by the European Union
             </h2>
             <p className="font-body text-[15.5px] sm:text-base leading-[1.68] text-[rgba(248,249,250,0.84)] text-pretty">
-              Funded by the European Union. Views and opinions expressed are
-              however those of the author(s) only and do not necessarily reflect
-              those of the European Union or the European Education and Culture
-              Executive Agency (EACEA). Neither the European Union nor the
-              granting authority can be held responsible for them.
+              {ORION_ORG.erasmusDisclaimer}
             </p>
           </div>
         </Container>

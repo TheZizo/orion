@@ -14,6 +14,19 @@ vi.mock('resend', () => ({
 
 import { POST, resetContactRateLimit } from '../route';
 
+interface ContactApiResponse {
+  ok: boolean;
+  error?: string;
+  errors?: Record<string, string>;
+  code?: string;
+  recipient?: string;
+  delivery?: string;
+  emailId?: string;
+}
+
+const parseJson = (res: Response): Promise<ContactApiResponse> =>
+  res.json() as Promise<ContactApiResponse>;
+
 describe('POST /api/contact', () => {
   const originalEnv = process.env;
 
@@ -47,13 +60,13 @@ describe('POST /api/contact', () => {
     });
 
     const res = await POST(req);
-    const data = await res.json();
+    const data = await parseJson(res);
 
     expect(res.status).toBe(400);
     expect(data.ok).toBe(false);
     expect(data.errors).toBeDefined();
-    expect(data.errors.name).toBeDefined();
-    expect(data.errors.email).toBeDefined();
+    expect(data.errors?.name).toBeDefined();
+    expect(data.errors?.email).toBeDefined();
   });
 
   it('returns 400 when partner payload validation fails', async () => {
@@ -72,11 +85,11 @@ describe('POST /api/contact', () => {
     });
 
     const res = await POST(req);
-    const data = await res.json();
+    const data = await parseJson(res);
 
     expect(res.status).toBe(400);
     expect(data.ok).toBe(false);
-    expect(data.errors.organizationName).toBe('Organisation name is required.');
+    expect(data.errors?.organizationName).toBe('Organisation name is required.');
   });
 
   it('returns 400 when honeypot field is populated', async () => {
@@ -95,7 +108,7 @@ describe('POST /api/contact', () => {
     });
 
     const res = await POST(req);
-    const data = await res.json();
+    const data = await parseJson(res);
 
     expect(res.status).toBe(400);
     expect(data.ok).toBe(false);
@@ -126,7 +139,7 @@ describe('POST /api/contact', () => {
     }
 
     const limitedRes = await POST(makeReq());
-    const limitedData = await limitedRes.json();
+    const limitedData = await parseJson(limitedRes);
 
     expect(limitedRes.status).toBe(429);
     expect(limitedData.ok).toBe(false);
@@ -155,7 +168,7 @@ describe('POST /api/contact', () => {
     });
 
     const res = await POST(req);
-    const data = await res.json();
+    const data = await parseJson(res);
 
     expect(res.status).toBe(503);
     expect(data.ok).toBe(false);
@@ -184,7 +197,7 @@ describe('POST /api/contact', () => {
     });
 
     const evilRes = await POST(evilReq);
-    const evilData = await evilRes.json();
+    const evilData = await parseJson(evilRes);
 
     expect(evilRes.status).toBe(403);
     expect(evilData.ok).toBe(false);
@@ -222,7 +235,7 @@ describe('POST /api/contact', () => {
     });
 
     const res = await POST(req);
-    const data = await res.json();
+    const data = await parseJson(res);
 
     expect(res.status).toBe(200);
     expect(data.ok).toBe(true);
@@ -254,7 +267,7 @@ describe('POST /api/contact', () => {
     });
 
     const res = await POST(req);
-    const data = await res.json();
+    const data = await parseJson(res);
 
     expect(res.status).toBe(200);
     expect(data.ok).toBe(true);
@@ -302,7 +315,7 @@ describe('POST /api/contact', () => {
     });
 
     const res = await POST(req);
-    const data = await res.json();
+    const data = await parseJson(res);
 
     expect(res.status).toBe(502);
     expect(data.ok).toBe(false);

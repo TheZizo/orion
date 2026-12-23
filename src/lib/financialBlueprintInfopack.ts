@@ -20,7 +20,7 @@ export const COUNTRY_TRAVEL_DATA: CountryTravelInfo[] = [
     maxReimbursementEUR: 56,
     depositHeadline: '€50 refundable deposit',
     depositDetail:
-      'Participants from Hungary pay a €50 refundable deposit to confirm their place. Payment details are shared after selection, and deposits are returned once the project is completed.',
+      'Participants from Hungary pay a €50 refundable deposit to confirm their place. Payment details are shared after selection, and travel and deposit are refunded after the finalization of the exchange for each individual participant, including their dissemination.',
     spotsLabel: '10 participants',
   },
   {
@@ -84,6 +84,7 @@ export const VENUE_PHOTO_SLOTS: VenuePhotoSlot[] = [
     caption: 'Vineyard slopes and country roads around Bodrogkeresztúr in northeast Hungary.',
     alt: 'Sunset view over the vineyard hills and country road in the Tokaj wine region, Hungary',
     location: 'Bodrogkeresztúr, Tokaj region',
+    hasFile: true,
   },
   {
     id: 'accommodation-1',
@@ -93,6 +94,7 @@ export const VENUE_PHOTO_SLOTS: VenuePhotoSlot[] = [
     caption: 'Separate apartments for women and men with wooden bunk beds, bed linen, and private apartment bathrooms.',
     alt: 'Shared room with wooden bunk beds inside Betlehem Evangélikus Pihenőház in Bodrogkeresztúr',
     location: 'Betlehem Evangélikus Pihenőház',
+    hasFile: true,
   },
   {
     id: 'accommodation-2',
@@ -102,6 +104,7 @@ export const VENUE_PHOTO_SLOTS: VenuePhotoSlot[] = [
     caption: 'On-site dining room at Betlehem Evangélikus Pihenőház where breakfast, lunch, and dinner are served daily.',
     alt: 'Warm wooden tables inside the dining hall of Betlehem Evangélikus Pihenőház guesthouse',
     location: 'Betlehem Evangélikus Pihenőház',
+    hasFile: true,
   },
   {
     id: 'tokaj-2',
@@ -111,6 +114,7 @@ export const VENUE_PHOTO_SLOTS: VenuePhotoSlot[] = [
     caption: 'Historic central European architecture and town squares in the wider Tokaj and Košice region.',
     alt: 'Aerial view over a historic central European town square surrounded by trees and hills',
     location: 'Wider region',
+    hasFile: true,
   },
 ];
 

@@ -179,18 +179,27 @@ const PACKING_GROUPS = [
 const PHOTO_EXTENSIONS = ['.jpg', '.jpeg', '.webp', '.png'] as const;
 
 function resolveVenuePhotos(): VenuePhotoSlot[] {
-  const publicDir = path.join(process.cwd(), 'public');
-  return VENUE_PHOTO_SLOTS.map((slot) => {
-    const baseWithoutExt = slot.src.replace(/\.[^/.]+$/, '');
-    for (const ext of PHOTO_EXTENSIONS) {
-      const candidateSrc = `${baseWithoutExt}${ext}`;
-      const diskPath = path.join(publicDir, candidateSrc.replace(/^\//, ''));
-      if (fs.existsSync(diskPath)) {
-        return { ...slot, src: candidateSrc, hasFile: true };
-      }
+  try {
+    const publicDir = path.join(process.cwd(), 'public');
+    // On Cloudflare Workers (workerd), public/ is served via the ASSETS binding rather than local disk.
+    if (!fs.existsSync(publicDir)) {
+      return VENUE_PHOTO_SLOTS;
     }
-    return { ...slot, hasFile: false };
-  });
+
+    return VENUE_PHOTO_SLOTS.map((slot) => {
+      const baseWithoutExt = slot.src.replace(/\.[^/.]+$/, '');
+      for (const ext of PHOTO_EXTENSIONS) {
+        const candidateSrc = `${baseWithoutExt}${ext}`;
+        const diskPath = path.join(publicDir, candidateSrc.replace(/^\//, ''));
+        if (fs.existsSync(diskPath)) {
+          return { ...slot, src: candidateSrc, hasFile: true };
+        }
+      }
+      return { ...slot, hasFile: false };
+    });
+  } catch {
+    return VENUE_PHOTO_SLOTS;
+  }
 }
 
 export default function FinancialBlueprintInfopackPage() {
@@ -542,7 +551,7 @@ export default function FinancialBlueprintInfopackPage() {
                   </h2>
                 </div>
                 <p className="lg:col-span-7 lg:pt-6 type-body text-[#0B132B]/78 leading-relaxed max-w-[58ch] m-0">
-                  Once selected, we help you pick the best route to Tokaj and track every step on the Coyote Network Portal. Travel is refunded after the exchange up to your country’s limit (keep your tickets, invoices, and boarding passes).
+                  Once selected, we help you pick the best route to Tokaj and track every step on the Coyote Network Portal. Travel and deposit are refunded after the finalization of the exchange for each individual participant, including their dissemination, up to your country’s limit (keep your tickets, invoices, and boarding passes).
                 </p>
               </div>
 
@@ -594,7 +603,7 @@ export default function FinancialBlueprintInfopackPage() {
                         </span>
                         <span className="text-xs text-[#0B132B]/65">
                           {item.id === 'hu'
-                            ? 'Returned after you complete the exchange.'
+                            ? 'Returned after finalization, including dissemination.'
                             : 'Your booked travel tickets confirm your spot.'}
                         </span>
                       </div>

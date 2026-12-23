@@ -36,8 +36,10 @@ export const ORION_ORG = {
     'Orion Fiatalok Informális Csoportja is an international youth initiative based in Debrecen, Hungary, that turns participation into memories, growth, and cross-cultural leadership. Guided by the idea of a constellation of young changemakers, we design high-impact Erasmus+ KA1 youth exchanges and non-formal educational mobilities.',
   boilerplateLong:
     'Orion Fiatalok Informális Csoportja is an international youth initiative based in Debrecen, Hungary, that turns participation into memories, growth, and cross-cultural leadership. Guided by the idea of a constellation of young changemakers, we design high-impact Erasmus+ KA1 youth exchanges and non-formal educational mobilities.',
+  // English version of the disclaimer required by article 17.3 of the grant agreement.
+  // Tempus Public Foundation is the granting authority, not EACEA.
   erasmusDisclaimer:
-    'Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Education and Culture Executive Agency (EACEA). Neither the European Union nor EACEA can be held responsible for them.',
+    'Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or Tempus Public Foundation. Neither the European Union nor the granting authority can be held responsible for them.',
   impactStats: [
     { label: 'First partnership completed', value: 'ReForest ’26' },
     { label: 'Next hosted exchange', value: 'The Financial Blueprint' },
